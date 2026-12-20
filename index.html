@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>會考刷題系統｜115 數學科</title>
-  <!-- 引入 KaTeX 渲染數學公式 -->
+  <title>國中會考五科刷題系統</title>
+  <!-- 引入 KaTeX 渲染數學與理化公式 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -35,13 +35,13 @@
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
+      padding: 14px 20px;
       position: sticky;
       top: 0;
       z-index: 10;
     }
     .header-inner {
-      max-width: 900px;
+      max-width: 920px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -49,7 +49,7 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-    .title { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    .title { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
     .stats { font-size: 0.9rem; color: var(--muted); display: flex; gap: 12px; align-items: center; }
     .badge {
       background: #eff6ff;
@@ -60,19 +60,46 @@
       font-size: 0.85rem;
     }
     main {
-      max-width: 900px;
-      margin: 24px auto;
+      max-width: 920px;
+      margin: 20px auto;
       padding: 0 16px 60px;
+    }
+    /* 五科頁籤列 */
+    .subject-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 72px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--primary); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
     .controls {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 20px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
     }
     select, button {
@@ -234,7 +261,7 @@
 <body>
   <header>
     <div class="header-inner">
-      <div class="title">會考刷題系統｜115 數學科</div>
+      <div class="title" id="header-title">會考五科刷題系統</div>
       <div class="stats">
         <span class="badge" id="stat-progress">載入中...</span>
         <span id="stat-wrong">錯題數：0</span>
@@ -243,13 +270,18 @@
   </header>
 
   <main>
+    <!-- 五科切換頁籤 -->
+    <div class="subject-tabs">
+      <button class="tab-btn active" data-subj="chi">國文</button>
+      <button class="tab-btn" data-subj="eng">英文</button>
+      <button class="tab-btn" data-subj="math">數學</button>
+      <button class="tab-btn" data-subj="sci">自然</button>
+      <button class="tab-btn" data-subj="soc">社會</button>
+    </div>
+
     <div class="controls">
       <select id="filter-category">
         <option value="ALL">全部領域</option>
-        <option value="數與量">數與量</option>
-        <option value="代數">代數</option>
-        <option value="幾何">幾何</option>
-        <option value="統計與機率">統計與機率</option>
       </select>
       <select id="filter-unit">
         <option value="ALL">全部單元</option>
@@ -259,7 +291,7 @@
     </div>
 
     <div id="quiz-container" class="card">
-      <div class="empty">正在讀取 <code>115_math.json</code> 題庫...</div>
+      <div class="empty">正在讀取題庫...</div>
     </div>
   </main>
 
@@ -268,15 +300,32 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "cap_115_math_state_v1";
+    const SUBJECT_NAMES = {
+      chi: "國文科",
+      eng: "英文科",
+      math: "數學科",
+      sci: "自然科",
+      soc: "社會科"
+    };
+
+    let currentSubj = "chi";
     let allQuestions = [];
     let filteredQuestions = [];
     let currentIndex = 0;
     let wrongMode = false;
+    let state = { wrongIds: [], answered: {} };
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"wrongIds":[],"answered":{}}');
+    // 依科目分開讀寫 localStorage
+    function getStorageKey(subj) {
+      return `cap_exam_${subj}_state_v1`;
+    }
+
+    function loadState(subj) {
+      state = JSON.parse(localStorage.getItem(getStorageKey(subj)) || '{"wrongIds":[],"answered":{}}');
+    }
+
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(getStorageKey(currentSubj), JSON.stringify(state));
       updateStats();
     }
 
@@ -286,21 +335,49 @@
       document.getElementById("stat-progress").textContent = `已作答 ${done} / ${allQuestions.length} 題`;
     }
 
-    fetch("115_math.json?v=" + Date.now())
-      .then(res => {
-        if (!res.ok) throw new Error("找不到 115_math.json");
-        return res.json();
-      })
-      .then(data => {
-        allQuestions = data;
-        populateUnitDropdown();
-        applyFilter();
-        updateStats();
-      })
-      .catch(err => {
-        document.getElementById("quiz-container").innerHTML =
-          `<div class="empty">❌ 讀取題庫失敗：${err.message}<br>請確認 <code>115_math.json</code> 和 <code>index.html</code> 放在同一個 GitHub 資料夾裡。</div>`;
+    // 動態載入指定科目的 JSON
+    function loadSubject(subj) {
+      currentSubj = subj;
+      wrongMode = false;
+      document.getElementById("btn-wrong-mode").className = "";
+      document.getElementById("header-title").textContent = `會考刷題系統｜${SUBJECT_NAMES[subj]}`;
+      document.getElementById("quiz-container").innerHTML =
+        `<div class="empty">正在讀取 <code>${subj}.json</code> 題庫...</div>`;
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.subj === subj);
       });
+
+      loadState(subj);
+
+      fetch(`${subj}.json?v=${Date.now()}`)
+        .then(res => {
+          if (!res.ok) throw new Error(`找不到 ${subj}.json`);
+          return res.json();
+        })
+        .then(data => {
+          allQuestions = data;
+          populateCategoryDropdown();
+          populateUnitDropdown();
+          applyFilter();
+          updateStats();
+        })
+        .catch(err => {
+          allQuestions = [];
+          updateStats();
+          document.getElementById("quiz-container").innerHTML =
+            `<div class="empty">❌ 讀取題庫失敗：${err.message}<br>請確認 <code>${subj}.json</code> 和 <code>index.html</code> 放在同一個 GitHub 資料夾裡。</div>`;
+        });
+    }
+
+    function populateCategoryDropdown() {
+      const catSelect = document.getElementById("filter-category");
+      const cats = [...new Set(
+        allQuestions.map(q => q.sub_subject).filter(Boolean)
+      )];
+      catSelect.innerHTML = `<option value="ALL">全部領域</option>` +
+        cats.map(c => `<option value="${c}">${c}</option>`).join("");
+    }
 
     function populateUnitDropdown() {
       const cat = document.getElementById("filter-category").value;
@@ -309,6 +386,7 @@
         allQuestions
           .filter(q => cat === "ALL" || q.sub_subject === cat)
           .map(q => q.unit)
+          .filter(Boolean)
       )];
       unitSelect.innerHTML = `<option value="ALL">全部單元</option>` +
         units.map(u => `<option value="${u}">${u}</option>`).join("");
@@ -361,7 +439,7 @@
       let html = `
         <div class="meta">
           <span class="tag">${q.id}</span>
-          <span class="tag cat">${q.sub_subject || "數學"}</span>
+          ${q.sub_subject ? `<span class="tag cat">${q.sub_subject}</span>` : ""}
           <span class="tag unit">${q.unit || "未分類"}</span>
           ${(q.tags || []).map(t => `<span class="tag">#${t}</span>`).join("")}
         </div>
@@ -404,7 +482,7 @@
       }
 
       if (userChoice && !hasAnswer) {
-        html += `<div class="notice">已記錄你選擇 <b>(${userChoice})</b>。目前這份 JSON 尚未填入官方標準答案，之後補上 <code>answer</code> 欄位就會自動批改對錯並收進錯題本！</div>`;
+        html += `<div class="notice">已記錄你選擇 <b>(${userChoice})</b>。目前這份 JSON 尚未填入官方標準答案，補上 <code>answer</code> 欄位後就會自動批改對錯並收進錯題本！</div>`;
       }
 
       if (q.explanation && (userChoice || !q.options || q.options.length === 0)) {
@@ -449,6 +527,11 @@
       document.getElementById("img-modal").classList.add("open");
     }
 
+    // 綁定五科頁籤切換
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => loadSubject(btn.dataset.subj));
+    });
+
     document.getElementById("filter-category").addEventListener("change", () => {
       populateUnitDropdown();
       applyFilter();
@@ -468,6 +551,9 @@
       saveState();
       renderQuestion();
     });
+
+    // 預設載入國文科
+    loadSubject("chi");
   </script>
 </body>
 </html>
