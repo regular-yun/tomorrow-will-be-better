@@ -1,1 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>會考刷題系統｜115 數學科</title>
+  <!-- 引入 KaTeX 渲染數學公式 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e5e7eb;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --success-border: #10b981;
+      --error-bg: #fef2f2;
+      --error-text: #991b1b;
+      --error-border: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .title { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    .stats { font-size: 0.9rem; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+    .badge {
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    main {
+      max-width: 900px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+    }
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    select, button {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    button.primary:hover { background: var(--primary-hover); }
+    button.active-tab {
+      background: #fef2f2;
+      color: var(--error-text);
+      border-color: var(--error-border);
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+    }
+    .tag {
+      background: #f3f4f6;
+      color: #374151;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+    .tag.cat { background: #dbeafe; color: #1e40af; }
+    .tag.unit { background: #fef3c7; color: #92400e; }
+    .group-text {
+      background: #f9fafb;
+      border-left: 4px solid #9ca3af;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      border-radius: 4px;
+      font-size: 0.95rem;
+    }
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+      white-space: pre-wrap;
+    }
+    .image-box {
+      margin-bottom: 18px;
+      text-align: center;
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .image-box img {
+      max-width: 100%;
+      max-height: 460px;
+      border-radius: 6px;
+      cursor: zoom-in;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      transition: all 0.15s;
+      font-size: 1rem;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+    .opt-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+    .notice {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+    .explanation {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .empty {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+    /* 圖片放大檢視視窗 */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .modal img {
+      max-width: 95%;
+      max-height: 95%;
+      border-radius: 8px;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title">會考刷題系統｜115 數學科</div>
+      <div class="stats">
+        <span class="badge" id="stat-progress">載入中...</span>
+        <span id="stat-wrong">錯題數：0</span>
+      </div>
+    </div>
+  </header>
 
+  <main>
+    <div class="controls">
+      <select id="filter-category">
+        <option value="ALL">全部領域</option>
+        <option value="數與量">數與量</option>
+        <option value="代數">代數</option>
+        <option value="幾何">幾何</option>
+        <option value="統計與機率">統計與機率</option>
+      </select>
+      <select id="filter-unit">
+        <option value="ALL">全部單元</option>
+      </select>
+      <button id="btn-wrong-mode">🔥 錯題本模式</button>
+      <button id="btn-mark-wrong" style="margin-left:auto;">加入錯題本</button>
+    </div>
+
+    <div id="quiz-container" class="card">
+      <div class="empty">正在讀取 <code>115_math.json</code> 題庫...</div>
+    </div>
+  </main>
+
+  <div id="img-modal" class="modal" onclick="this.classList.remove('open')">
+    <img id="modal-img" src="" alt="放大考卷圖片" />
+  </div>
+
+  <script>
+    const STORAGE_KEY = "cap_115_math_state_v1";
+    let allQuestions = [];
+    let filteredQuestions = [];
+    let currentIndex = 0;
+    let wrongMode = false;
+
+    // 讀取 localStorage 進度
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"wrongIds":[],"answered":{}}');
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateStats();
+    }
+
+    function updateStats() {
+      document.getElementById("stat-wrong").textContent = `錯題數：${state.wrongIds.length}`;
+      const done = Object.keys(state.answered).length;
+      document.getElementById("stat-progress").textContent = `已作答 ${done} / ${allQuestions.length} 題`;
+    }
+
+    // 載入 JSON
+    fetch("115_math.json")
+      .then(res => {
+        if (!res.ok) throw new Error("找不到 115_math.json");
+        return res.json();
+      })
+      .then(data => {
+        allQuestions = data;
+        populateUnitDropdown();
+        applyFilter();
+        updateStats();
+      })
+      .catch(err => {
+        document.getElementById("quiz-container").innerHTML =
+          `<div class="empty">❌ 讀取題庫失敗：${err.message}<br>請確認 <code>115_math.json</code> 和 <code>index.html</code> 放在同一個 GitHub 資料夾裡。</div>`;
+      });
+
+    function populateUnitDropdown() {
+      const cat = document.getElementById("filter-category").value;
+      const unitSelect = document.getElementById("filter-unit");
+      const units = [...new Set(
+        allQuestions
+          .filter(q => cat === "ALL" || q.sub_subject === cat)
+          .map(q => q.unit)
+      )];
+      unitSelect.innerHTML = `<option value="ALL">全部單元</option>` +
+        units.map(u => `<option value="${u}">${u}</option>`).join("");
+    }
+
+    function applyFilter() {
+      const cat = document.getElementById("filter-category").value;
+      const unit = document.getElementById("filter-unit").value;
+      filteredQuestions = allQuestions.filter(q => {
+        if (wrongMode && !state.wrongIds.includes(q.id)) return false;
+        if (cat !== "ALL" && q.sub_subject !== cat) return false;
+        if (unit !== "ALL" && q.unit !== unit) return false;
+        return true;
+      });
+      currentIndex = 0;
+      renderQuestion();
+    }
+
+    function renderMath() {
+      if (typeof renderMathInElement === "function") {
+        renderMathInElement(document.getElementById("quiz-container"), {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function renderQuestion() {
+      const box = document.getElementById("quiz-container");
+      const btnMark = document.getElementById("btn-mark-wrong");
+
+      if (filteredQuestions.length === 0) {
+        box.innerHTML = `<div class="empty">${wrongMode ? "🎉 錯題本目前是空的！" : "此篩選條件下沒有題目。"}</div>`;
+        btnMark.style.display = "none";
+        return;
+      }
+
+      btnMark.style.display = "inline-block";
+      const q = filteredQuestions[currentIndex];
+      const isWrong = state.wrongIds.includes(q.id);
+      btnMark.textContent = isWrong ? "移出錯題本" : "加入錯題本";
+      btnMark.className = isWrong ? "active-tab" : "";
+
+      const userChoice = state.answered[q.id];
+      const hasAnswer = q.answer && q.answer.trim() !== "";
+
+      let html = `
+        <div class="meta">
+          <span class="tag">${q.id}</span>
+          <span class="tag cat">${q.sub_subject || "數學"}</span>
+          <span class="tag unit">${q.unit || "未分類"}</span>
+          ${(q.tags || []).map(t => `<span class="tag">#${t}</span>`).join("")}
+        </div>
+      `;
+
+      if (q.group_text) {
+        html += `<div class="group-text">${q.group_text}</div>`;
+      }
+
+      html += `<div class="question-text">${q.question}</div>`;
+
+      if (q.image) {
+        html += `
+          <div class="image-box">
+            <img src="${q.image}" alt="考題圖片" onclick="openModal('${q.image}')" />
+            <div style="font-size:0.8rem;color:#6b7280;margin-top:4px;">點擊圖片可放大檢視</div>
+          </div>
+        `;
+      }
+
+      if (q.options && q.options.length > 0) {
+        html += `<div class="options">`;
+        const letters = ["A", "B", "C", "D"];
+        q.options.forEach((opt, idx) => {
+          const letter = letters[idx] || "";
+          let cls = "opt-btn";
+          if (userChoice) {
+            if (hasAnswer) {
+              if (letter === q.answer.trim().toUpperCase()) cls += " correct";
+              else if (letter === userChoice) cls += " wrong";
+            } else if (letter === userChoice) {
+              cls += " correct";
+            }
+          }
+          html += `<button class="${cls}" onclick="selectOption('${q.id}', '${letter}')">${opt}</button>`;
+        });
+        html += `</div>`;
+      } else {
+        html += `<div class="notice">此題為非選擇題，請直接參考上方原卷圖片作答。</div>`;
+      }
+
+      if (userChoice && !hasAnswer) {
+        html += `<div class="notice">已記錄你選擇 <b>(${userChoice})</b>。目前這份 JSON 尚未填入官方標準答案，之後補上 <code>answer</code> 欄位就會自動批改對錯並收進錯題本！</div>`;
+      }
+
+      if (q.explanation && userChoice) {
+        html += `<div class="explanation"><strong>詳解：</strong><br>${q.explanation}</div>`;
+      }
+
+      html += `
+        <div class="nav-bar">
+          <button onclick="move(-1)" ${currentIndex === 0 ? "disabled" : ""}>← 上一題</button>
+          <span style="color:#6b7280;font-size:0.9rem;">第 ${currentIndex + 1} / ${filteredQuestions.length} 題</span>
+          <button class="primary" onclick="move(1)" ${currentIndex === filteredQuestions.length - 1 ? "disabled" : ""}>下一題 →</button>
+        </div>
+      `;
+
+      box.innerHTML = html;
+      renderMath();
+    }
+
+    function selectOption(qId, letter) {
+      const q = allQuestions.find(item => item.id === qId);
+      state.answered[qId] = letter;
+      if (q && q.answer && q.answer.trim() !== "") {
+        if (letter !== q.answer.trim().toUpperCase()) {
+          if (!state.wrongIds.includes(qId)) state.wrongIds.push(qId);
+        }
+      }
+      saveState();
+      renderQuestion();
+    }
+
+    function move(delta) {
+      const next = currentIndex + delta;
+      if (next >= 0 && next < filteredQuestions.length) {
+        currentIndex = next;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    function openModal(src) {
+      document.getElementById("modal-img").src = src;
+      document.getElementById("img-modal").classList.add("open");
+    }
+
+    document.getElementById("filter-category").addEventListener("change", () => {
+      populateUnitDropdown();
+      applyFilter();
+    });
+    document.getElementById("filter-unit").addEventListener("change", applyFilter);
+    document.getElementById("btn-wrong-mode").addEventListener("click", (e) => {
+      wrongMode = !wrongMode;
+      e.target.className = wrongMode ? "active-tab" : "";
+      applyFilter();
+    });
+    document.getElementById("btn-mark-wrong").addEventListener("click", () => {
+      const q = filteredQuestions[currentIndex];
+      if (!q) return;
+      const idx = state.wrongIds.indexOf(q.id);
+      if (idx === -1) state.wrongIds.push(q.id);
+      else state.wrongIds.splice(idx, 1);
+      saveState();
+      renderQuestion();
+    });
+  </script>
+</body>
+</html>
