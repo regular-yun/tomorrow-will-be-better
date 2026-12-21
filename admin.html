@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>管理員後台｜國中會考刷題系統</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --danger: #dc2626;
+      --ok: #059669;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      padding: 20px 16px 48px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .topbar h1 { margin: 0; font-size: 1.4rem; color: var(--primary); }
+    .topbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .badge.ok { background: #d1fae5; color: #065f46; }
+    .badge.used { background: #e5e7eb; color: #374151; }
+    .badge.disabled { background: #fee2e2; color: #991b1b; }
+    .badge.admin { background: #dbeafe; color: #1e40af; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 { margin: 0 0 14px; font-size: 1.12rem; }
+    .gen-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    input[type="number"] {
+      width: 90px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+    }
+    button:hover { background: var(--primary-hover); }
+    button.secondary { background: #e5e7eb; color: #1f2937; }
+    button.secondary:hover { background: #d1d5db; }
+    button.danger { background: var(--danger); }
+    button.ok { background: var(--ok); }
+    button.sm { padding: 5px 10px; font-size: 0.82rem; }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th { background: #f9fafb; font-weight: 600; color: var(--muted); }
+    .created-box {
+      padding: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.92rem;
+      display: none;
+    }
+    .status-msg {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <h1>管理員後台</h1>
+      <div class="topbar-actions">
+        <span id="admin-info" class="status-msg" style="margin:0;">驗證中...</span>
+        <button class="secondary sm" onclick="location.href='index.html'">前往刷題頁</button>
+        <button class="secondary sm" onclick="logout()">登出</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>邀請碼管理（一碼一用）</h2>
+      <div class="gen-row">
+        <label for="gen-count">產生數量（1～20）：</label>
+        <input type="number" id="gen-count" min="1" max="20" value="3" />
+        <button onclick="generateCodes()">產生新邀請碼</button>
+        <button class="secondary" onclick="loadInviteCodes()">重新整理</button>
+      </div>
+      <div id="created-box" class="created-box"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>邀請碼</th>
+              <th>狀態</th>
+              <th>使用者</th>
+              <th>建立時間 (UTC)</th>
+            </tr>
+          </thead>
+          <tbody id="codes-tbody">
+            <tr><td colspan="4" style="color:var(--muted);">載入中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>帳號管理</h2>
+      <div class="gen-row">
+        <button class="secondary" onclick="loadUsers()">重新整理帳號列表</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>帳號</th>
+              <th>角色</th>
+              <th>狀態</th>
+              <th>註冊邀請碼</th>
+              <th>建立時間 (UTC)</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody">
+            <tr><td colspan="6" style="color:var(--muted);">載入中...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "https://cap-exam-api.yunxingzhuang.workers.dev";
+    const TOKEN_KEY = "cap_session_token";
+    const USER_KEY = "cap_user_info";
+    let myUserId = null;
+
+    function getToken() {
+      return localStorage.getItem(TOKEN_KEY) || "";
+    }
+
+    async function apiFetch(path, options = {}) {
+      const token = getToken();
+      const res = await fetch(`${API_BASE}${path}`, {
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+          ...(options.headers || {}),
+        },
+      });
+      if (res.status === 401 || res.status === 403) {
+        alert("登入已過期或沒有管理員權限，請重新登入。");
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(USER_KEY);
+        location.href = "login.html";
+        throw new Error("Unauthorized");
+      }
+      return res;
+    }
+
+    async function init() {
+      if (!getToken()) {
+        location.href = "login.html";
+        return;
+      }
+      try {
+        const res = await apiFetch("/api/auth/me");
+        const data = await res.json();
+        if (!data.user || data.user.role !== "admin") {
+          alert("此帳號不是管理員，將導回刷題頁面。");
+          location.href = "index.html";
+          return;
+        }
+        myUserId = data.user.id;
+        document.getElementById("admin-info").textContent = `目前管理員：${data.user.username}`;
+        await Promise.all([loadInviteCodes(), loadUsers()]);
+      } catch (_) {}
+    }
+
+    async function loadInviteCodes() {
+      const tbody = document.getElementById("codes-tbody");
+      try {
+        const res = await apiFetch("/api/admin/invite-codes");
+        const data = await res.json();
+        const list = data.codes || [];
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="4" style="color:var(--muted);">目前沒有邀請碼</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map((c) => `
+          <tr>
+            <td><strong>${c.code}</strong></td>
+            <td>${c.is_used ? '<span class="badge used">已使用</span>' : '<span class="badge ok">未使用</span>'}</td>
+            <td>${c.used_by_username || "-"}</td>
+            <td>${c.created_at || "-"}</td>
+          </tr>
+        `).join("");
+      } catch (_) {}
+    }
+
+    async function generateCodes() {
+      const count = parseInt(document.getElementById("gen-count").value || "1", 10);
+      try {
+        const res = await apiFetch("/api/admin/invite-codes", {
+          method: "POST",
+          body: JSON.stringify({ count }),
+        });
+        const data = await res.json();
+        if (res.ok && data.created) {
+          const box = document.getElementById("created-box");
+          box.style.display = "block";
+          box.textContent = "已產生新邀請碼：\n" + data.created.join("  ");
+          await loadInviteCodes();
+        }
+      } catch (_) {}
+    }
+
+    async function loadUsers() {
+      const tbody = document.getElementById("users-tbody");
+      try {
+        const res = await apiFetch("/api/admin/users");
+        const data = await res.json();
+        const list = data.users || [];
+        if (!list.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted);">目前沒有帳號</td></tr>';
+          return;
+        }
+        tbody.innerHTML = list.map((u) => {
+          const isMe = u.id === myUserId;
+          const nextStatus = u.status === "active" ? "disabled" : "active";
+          const btnLabel = u.status === "active" ? "停用" : "啟用";
+          const btnClass = u.status === "active" ? "danger sm" : "ok sm";
+          return `
+            <tr>
+              <td><strong>${u.username}</strong>${isMe ? "（你）" : ""}</td>
+              <td>${u.role === "admin" ? '<span class="badge admin">admin</span>' : "student"}</td>
+              <td>${u.status === "active" ? '<span class="badge ok">啟用中</span>' : '<span class="badge disabled">已停用</span>'}</td>
+              <td>${u.invite_code_used || "-"}</td>
+              <td>${u.created_at || "-"}</td>
+              <td>${isMe ? "-" : `<button class="${btnClass}" onclick="toggleUserStatus('${u.id}', '${nextStatus}')">${btnLabel}</button>`}</td>
+            </tr>
+          `;
+        }).join("");
+      } catch (_) {}
+    }
+
+    async function toggleUserStatus(userId, newStatus) {
+      const text = newStatus === "disabled" ? "確定要停用此帳號並強制登出嗎？" : "確定要重新啟用此帳號嗎？";
+      if (!confirm(text)) return;
+      try {
+        const res = await apiFetch(`/api/admin/users/${userId}/status`, {
+          method: "PATCH",
+          body: JSON.stringify({ status: newStatus }),
+        });
+        if (res.ok) {
+          await loadUsers();
+        } else {
+          const data = await res.json().catch(() => ({}));
+          alert(data.error || "操作失敗");
+        }
+      } catch (_) {}
+    }
+
+    async function logout() {
+      try {
+        await fetch(`${API_BASE}/api/auth/logout`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${getToken()}` },
+        });
+      } catch (_) {}
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+      location.href = "login.html";
+    }
+
+    init();
+  </script>
+</body>
+</html>
