@@ -139,13 +139,14 @@
       display: inline-flex;
       align-items: center;
     }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     button.primary, a.btn-link.primary {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
       font-weight: 600;
     }
-    button.primary:hover, a.btn-link.primary:hover { background: var(--primary-hover); }
+    button.primary:hover:not(:disabled), a.btn-link.primary:hover { background: var(--primary-hover); }
     button.active-tab {
       background: #fef2f2;
       color: var(--error-text);
@@ -350,7 +351,6 @@
   </div>
 
   <script>
-    // Cloudflare Workers API 網址
     const API_BASE = "https://cap-exam-api.yunxingzhuang.workers.dev";
     const TOKEN_KEY = "cap_session_token";
     const USER_KEY = "cap_user_info";
@@ -369,12 +369,19 @@
     let currentIndex = 0;
     let wrongMode = false;
     let revealedNonChoice = new Set();
+    let loadSeq = 0;
+    let submittingAnswer = false;
 
-    // 全域雲端/本地混合狀態
     let state = { wrongIds: [], answered: {} };
     let sessionToken = localStorage.getItem(TOKEN_KEY) || "";
     let currentUser = null;
     try { currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null"); } catch (e) {}
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
 
     function setSyncStatus(msg) {
       const el = document.getElementById("sync-status");
@@ -385,7 +392,7 @@
       const bar = document.getElementById("auth-bar");
       if (sessionToken && currentUser) {
         bar.innerHTML = `
-          <span>👤 ${currentUser.username}</span>
+          <span>👤 ${escapeHtml(currentUser.username)}</span>
           <span class="sync-status" id="sync-status">雲端已連線</span>
           ${currentUser.role === "admin" ? `<a href="admin.html" class="btn-link">後台</a>` : ""}
           <button onclick="logout()">登出</button>
@@ -393,6 +400,17 @@
       } else {
         bar.innerHTML = `<a href="login.html" class="btn-link primary">登入同步進度</a>`;
       }
+    }
+
+    function clearSession() {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+      sessionToken = "";
+      currentUser = null;
+      renderAuthBar();
+      loadLocalState(currentSubj);
+      applyFilter();
+      updateStats();
     }
 
     async function logout() {
@@ -404,14 +422,7 @@
           });
         } catch (e) {}
       }
-      localStorage.removeItem(TOKEN_KEY);
-      localStorage.removeItem(USER_KEY);
-      sessionToken = "";
-      currentUser = null;
-      renderAuthBar();
-      loadLocalState(currentSubj);
-      renderQuestion();
-      updateStats();
+      clearSession();
     }
 
     function getStorageKey(subj) {
@@ -419,45 +430,48 @@
     }
 
     function loadLocalState(subj) {
-      state = JSON.parse(localStorage.getItem(getStorageKey(subj)) || '{"wrongIds":[],"answered":{}}');
+      let saved = null;
+      try { saved = JSON.parse(localStorage.getItem(getStorageKey(subj))); } catch (e) {}
+      state = {
+        wrongIds: Array.isArray(saved?.wrongIds) ? saved.wrongIds : [],
+        answered: saved?.answered && typeof saved.answered === "object" ? saved.answered : {}
+      };
     }
 
     function saveLocalState() {
-      localStorage.setItem(getStorageKey(currentSubj), JSON.stringify(state));
+      if (allQuestions.length) {
+        localStorage.setItem(getStorageKey(currentSubj), JSON.stringify(state));
+      }
       updateStats();
     }
 
-    // 從雲端 D1 拉取個人進度與錯題本
     async function syncFromCloud() {
       if (!sessionToken) return;
       setSyncStatus("同步中...");
+      const token = sessionToken;
       try {
         const res = await fetch(`${API_BASE}/api/state`, {
-          headers: { "Authorization": `Bearer ${sessionToken}` }
+          headers: { "Authorization": `Bearer ${token}` }
         });
+        if (token !== sessionToken) return;
         if (res.status === 401) {
-          // Session 過期，清掉憑證
-          localStorage.removeItem(TOKEN_KEY);
-          localStorage.removeItem(USER_KEY);
-          sessionToken = "";
-          currentUser = null;
-          renderAuthBar();
+          clearSession();
           return;
         }
         if (!res.ok) throw new Error("無法讀取雲端狀態");
         const data = await res.json();
+        if (token !== sessionToken) return;
         state.wrongIds = Array.isArray(data.wrongIds) ? data.wrongIds : [];
         state.answered = data.answered && typeof data.answered === "object" ? data.answered : {};
         saveLocalState();
         setSyncStatus("已同步 ✔");
-        renderQuestion();
+        if (wrongMode) applyFilter(); else renderQuestion();
       } catch (err) {
         console.warn("雲端讀取失敗，暫用本地紀錄：", err);
         setSyncStatus("離線（本地暫存）");
       }
     }
 
-    // 送出單題作答紀錄至雲端
     async function pushAnswerToCloud(questionId, userAnswer, isCorrect) {
       if (!sessionToken) return;
       setSyncStatus("儲存中...");
@@ -476,6 +490,7 @@
             is_correct: isCorrect ? 1 : 0
           })
         });
+        if (res.status === 401) return clearSession();
         if (!res.ok) throw new Error("作答同步失敗");
         setSyncStatus("已同步 ✔");
       } catch (err) {
@@ -484,7 +499,6 @@
       }
     }
 
-    // 切換錯題本狀態至雲端
     async function pushToggleWrongToCloud(questionId, isWrong) {
       if (!sessionToken) return;
       setSyncStatus("儲存中...");
@@ -501,6 +515,7 @@
             value: isWrong ? 1 : 0
           })
         });
+        if (res.status === 401) return clearSession();
         if (!res.ok) throw new Error("狀態同步失敗");
         setSyncStatus("已同步 ✔");
       } catch (err) {
@@ -510,17 +525,21 @@
     }
 
     function updateStats() {
-      const subjIds = new Set(allQuestions.map(q => q.id));
-      const subjWrongCount = state.wrongIds.filter(id => subjIds.has(id)).length;
+      const subjIds = new Set(allQuestions.map(q => String(q.id)));
+      const subjWrongCount = state.wrongIds.filter(id => subjIds.has(String(id))).length;
       const subjDoneCount = Object.keys(state.answered).filter(id => subjIds.has(id)).length;
       document.getElementById("stat-wrong").textContent = `錯題數：${subjWrongCount}`;
       document.getElementById("stat-progress").textContent = `已作答 ${subjDoneCount} / ${allQuestions.length}`;
     }
 
     function loadSubject(subj) {
+      const seq = ++loadSeq;
       currentSubj = subj;
       wrongMode = false;
       revealedNonChoice.clear();
+      allQuestions = [];
+      filteredQuestions = [];
+      currentIndex = 0;
       document.getElementById("btn-wrong-mode").className = "";
       document.getElementById("header-title").textContent = `會考刷題系統｜${SUBJECT_NAMES[subj]}`;
       document.getElementById("subject-summary").textContent = "載入題庫資訊中...";
@@ -531,7 +550,8 @@
         btn.classList.toggle("active", btn.dataset.subj === subj);
       });
 
-      if (!sessionToken) loadLocalState(subj);
+      loadLocalState(subj);
+      updateStats();
 
       fetch(`${subj}.json?v=${Date.now()}`)
         .then(res => {
@@ -539,21 +559,24 @@
           return res.json();
         })
         .then(data => {
-          allQuestions = data;
-          const years = [...new Set(data.map(q => q.year).filter(Boolean))].sort();
+          if (seq !== loadSeq) return;
+          allQuestions = Array.isArray(data) ? data : [];
+          const years = [...new Set(allQuestions.map(q => q.year).filter(Boolean))].sort();
           document.getElementById("subject-summary").textContent =
-            `${SUBJECT_NAMES[subj]}｜收錄 ${years.length ? years.join("、") + " 年" : "歷屆"}，共 ${data.length} 題`;
+            `${SUBJECT_NAMES[subj]}｜收錄 ${years.length ? years.join("、") + " 年" : "歷屆"}，共 ${allQuestions.length} 題`;
           populateCategoryDropdown();
           populateUnitDropdown();
           applyFilter();
           updateStats();
+          if (sessionToken) syncFromCloud();
         })
         .catch(err => {
+          if (seq !== loadSeq) return;
           allQuestions = [];
           document.getElementById("subject-summary").textContent = `${SUBJECT_NAMES[subj]}｜載入失敗`;
           updateStats();
           document.getElementById("quiz-container").innerHTML =
-            `<div class="empty">❌ 讀取題庫失敗：${err.message}</div>`;
+            `<div class="empty">❌ 讀取題庫失敗：${escapeHtml(err.message)}</div>`;
         });
     }
 
@@ -561,7 +584,7 @@
       const catSelect = document.getElementById("filter-category");
       const cats = [...new Set(allQuestions.map(q => q.sub_subject).filter(Boolean))];
       catSelect.innerHTML = `<option value="ALL">全部領域</option>` +
-        cats.map(c => `<option value="${c}">${c}</option>`).join("");
+        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
     }
 
     function populateUnitDropdown() {
@@ -574,7 +597,7 @@
           .filter(Boolean)
       )];
       unitSelect.innerHTML = `<option value="ALL">全部單元</option>` +
-        units.map(u => `<option value="${u}">${u}</option>`).join("");
+        units.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("");
     }
 
     function applyFilter() {
@@ -607,6 +630,7 @@
       const btnMark = document.getElementById("btn-mark-wrong");
 
       if (filteredQuestions.length === 0) {
+        if (!allQuestions.length) return;
         box.innerHTML = `<div class="empty">${wrongMode ? "🎉 這科的錯題本目前是空的！" : "此篩選條件下沒有題目。"}</div>`;
         btnMark.style.display = "none";
         return;
@@ -618,26 +642,27 @@
       btnMark.textContent = isWrong ? "移出錯題本" : "加入錯題本";
       btnMark.className = isWrong ? "active-tab" : "";
 
-      const isChoice = q.options && q.options.length > 0;
-      const userChoice = state.answered[q.id];
-      const hasAnswer = q.answer && q.answer.trim() !== "";
+      const isChoice = Array.isArray(q.options) && q.options.length > 0;
+      const userChoice = state.answered[String(q.id)];
+      const hasAnswer = typeof q.answer === "string" && q.answer.trim() !== "";
 
       let html = `
         <div class="meta">
-          <span class="tag">${q.id}</span>
-          ${q.sub_subject ? `<span class="tag cat">${q.sub_subject}</span>` : ""}
-          <span class="tag unit">${q.unit || "未分類"}</span>
-          ${(q.tags || []).map(t => `<span class="tag">#${t}</span>`).join("")}
+          <span class="tag">${escapeHtml(q.id)}</span>
+          ${q.sub_subject ? `<span class="tag cat">${escapeHtml(q.sub_subject)}</span>` : ""}
+          <span class="tag unit">${escapeHtml(q.unit || "未分類")}</span>
+          ${(q.tags || []).map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("")}
         </div>
       `;
 
-      if (q.group_text) html += `<div class="group-text">${q.group_text}</div>`;
-      html += `<div class="question-text">${q.question}</div>`;
+      if (q.group_text) html += `<div class="group-text">${escapeHtml(q.group_text)}</div>`;
+      html += `<div class="question-text">${escapeHtml(q.question)}</div>`;
 
       if (q.image) {
+        const safeImg = escapeHtml(q.image);
         html += `
           <div class="image-box">
-            <img src="${q.image}" alt="考題圖片" onclick="openModal('${q.image}')" />
+            <img src="${safeImg}" alt="考題圖片" onclick="openModal(this.src)" />
             <div style="font-size:0.8rem;color:#6b7280;margin-top:4px;">點擊圖片可放大檢視</div>
           </div>
         `;
@@ -645,9 +670,8 @@
 
       if (isChoice) {
         html += `<div class="options">`;
-        const letters = ["A", "B", "C", "D"];
         q.options.forEach((opt, idx) => {
-          const letter = letters[idx] || "";
+          const letter = String.fromCharCode(65 + idx);
           let cls = "opt-btn";
           if (userChoice) {
             if (hasAnswer) {
@@ -657,19 +681,19 @@
               cls += " selected-neutral";
             }
           }
-          html += `<button class="${cls}" onclick="selectOption('${q.id}', '${letter}')">${opt}</button>`;
+          html += `<button class="${cls}" ${submittingAnswer ? "disabled" : ""} onclick="selectOption('${escapeHtml(q.id)}', '${letter}')">${escapeHtml(opt)}</button>`;
         });
         html += `</div>`;
 
         if (userChoice && q.explanation) {
-          html += `<div class="explanation"><strong>詳解：</strong><br>${q.explanation}</div>`;
+          html += `<div class="explanation"><strong>詳解：</strong><br>${escapeHtml(q.explanation)}</div>`;
         }
       } else {
         html += `<div class="notice">此題為非選擇題，請先自行思考作答後再展開參考詳解。</div>`;
         const isShown = revealedNonChoice.has(q.id);
-        html += `<button class="primary" onclick="toggleNonChoice('${q.id}')">${isShown ? "隱藏答案／詳解" : "顯示答案／詳解"}</button>`;
-        if (isShown && q.explanation) {
-          html += `<div class="explanation"><strong>答案／詳解：</strong><br>${q.explanation}</div>`;
+        html += `<button class="primary" onclick="toggleNonChoice('${escapeHtml(q.id)}')">${isShown ? "隱藏答案／詳解" : "顯示答案／詳解"}</button>`;
+        if (isShown) {
+          html += `<div class="explanation"><strong>答案／詳解：</strong><br>${escapeHtml(q.explanation || q.answer || "本題尚未提供答案。")}</div>`;
         }
       }
 
@@ -686,24 +710,34 @@
     }
 
     function toggleNonChoice(qId) {
-      if (revealedNonChoice.has(qId)) revealedNonChoice.delete(qId);
-      else revealedNonChoice.add(qId);
+      const q = allQuestions.find(item => String(item.id) === String(qId));
+      if (!q) return;
+      if (revealedNonChoice.has(q.id)) revealedNonChoice.delete(q.id);
+      else revealedNonChoice.add(q.id);
       renderQuestion();
     }
 
-    function selectOption(qId, letter) {
-      const q = allQuestions.find(item => item.id === qId);
-      const hasAnswer = q && q.answer && q.answer.trim() !== "";
+    async function selectOption(qId, letter) {
+      if (submittingAnswer) return;
+      const q = allQuestions.find(item => String(item.id) === String(qId));
+      if (!q) return;
+      const hasAnswer = typeof q.answer === "string" && q.answer.trim() !== "";
       const isCorrect = hasAnswer ? (letter === q.answer.trim().toUpperCase()) : false;
 
-      state.answered[qId] = letter;
-      if (hasAnswer && !isCorrect && !state.wrongIds.includes(qId)) {
-        state.wrongIds.push(qId);
+      submittingAnswer = true;
+      state.answered[String(q.id)] = letter;
+      if (hasAnswer && !isCorrect && !state.wrongIds.includes(q.id)) {
+        state.wrongIds.push(q.id);
       }
 
       saveLocalState();
       renderQuestion();
-      pushAnswerToCloud(qId, letter, isCorrect);
+      try {
+        await pushAnswerToCloud(q.id, letter, isCorrect);
+      } finally {
+        submittingAnswer = false;
+        renderQuestion();
+      }
     }
 
     function move(delta) {
@@ -720,6 +754,10 @@
       document.getElementById("img-modal").classList.add("open");
     }
 
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") document.getElementById("img-modal").classList.remove("open");
+    });
+
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => loadSubject(btn.dataset.subj));
     });
@@ -729,8 +767,9 @@
     });
     document.getElementById("filter-unit").addEventListener("change", applyFilter);
     document.getElementById("btn-wrong-mode").addEventListener("click", (e) => {
+      if (!allQuestions.length) return;
       wrongMode = !wrongMode;
-      e.target.className = wrongMode ? "active-tab" : "";
+      e.currentTarget.className = wrongMode ? "active-tab" : "";
       applyFilter();
     });
     document.getElementById("btn-mark-wrong").addEventListener("click", () => {
@@ -741,14 +780,18 @@
       if (nowWrong) state.wrongIds.push(q.id);
       else state.wrongIds.splice(idx, 1);
       saveLocalState();
+      if (wrongMode && !nowWrong) {
+        filteredQuestions.splice(currentIndex, 1);
+        currentIndex = Math.max(0, Math.min(currentIndex, filteredQuestions.length - 1));
+      }
       renderQuestion();
       pushToggleWrongToCloud(q.id, nowWrong);
     });
 
-    // 初始化
+    window.addEventListener("load", renderMath);
+
     renderAuthBar();
     loadSubject("chi");
-    if (sessionToken) syncFromCloud();
   </script>
 </body>
 </html>
