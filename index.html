@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>國中會考五科刷題系統（測試版）</title>
-  <!-- 引入 KaTeX 渲染數學與理化公式 -->
+  <title>國中會考五科刷題系統</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
@@ -23,9 +22,6 @@
       --error-bg: #fef2f2;
       --error-text: #991b1b;
       --error-border: #ef4444;
-      --warn-bg: #fffbeb;
-      --warn-border: #fcd34d;
-      --warn-text: #92400e;
     }
     * { box-sizing: border-box; }
     body {
@@ -34,14 +30,11 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+      padding: 12px 20px;
       position: sticky;
       top: 0;
       z-index: 10;
@@ -55,26 +48,14 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-    .title-wrap {
+    .title { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
+    .sub-info { font-size: 0.85rem; color: var(--muted); }
+    .header-right {
       display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .subtitle {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .stats {
-      font-size: 0.9rem;
-      color: var(--muted);
-      display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
     }
     .badge {
       background: #eff6ff;
@@ -82,28 +63,36 @@
       padding: 4px 10px;
       border-radius: 999px;
       font-weight: 600;
+      font-size: 0.83rem;
+    }
+    .auth-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 0.85rem;
     }
+    .sync-status {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
     .beta-banner {
-      background: var(--warn-bg);
-      border-bottom: 1px solid var(--warn-border);
-      color: var(--warn-text);
+      background: #fffbeb;
+      border-bottom: 1px solid #fde68a;
+      color: #92400e;
       text-align: center;
-      padding: 8px 16px;
+      padding: 6px 12px;
       font-size: 0.88rem;
       font-weight: 500;
     }
     main {
       max-width: 920px;
-      width: 100%;
       margin: 20px auto;
-      padding: 0 16px 40px;
-      flex: 1;
+      padding: 0 16px 60px;
     }
     .subject-tabs {
       display: flex;
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       overflow-x: auto;
       padding-bottom: 4px;
     }
@@ -130,30 +119,33 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
     }
-    select, button {
+    select, button, a.btn-link {
       font-family: inherit;
-      font-size: 0.95rem;
-      padding: 8px 14px;
+      font-size: 0.92rem;
+      padding: 7px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text);
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
-    button.primary {
+    button.primary, a.btn-link.primary {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
       font-weight: 600;
     }
-    button.primary:hover { background: var(--primary-hover); }
+    button.primary:hover, a.btn-link.primary:hover { background: var(--primary-hover); }
     button.active-tab {
       background: #fef2f2;
       color: var(--error-text);
@@ -231,12 +223,6 @@
       border-color: var(--primary);
       background: #f8fafc;
     }
-    .opt-btn.selected-neutral {
-      border-color: var(--primary);
-      background: #eff6ff;
-      color: var(--primary);
-      font-weight: 600;
-    }
     .opt-btn.correct {
       background: var(--success-bg);
       border-color: var(--success-border);
@@ -248,34 +234,27 @@
       border-color: var(--error-border);
       color: var(--error-text);
     }
+    .opt-btn.selected-neutral {
+      background: #eff6ff;
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
     .notice {
       background: #f3f4f6;
       border: 1px solid #d1d5db;
       color: #374151;
-      padding: 12px 14px;
+      padding: 10px 14px;
       border-radius: 8px;
-      margin-bottom: 16px;
-      font-size: 0.92rem;
-    }
-    .reveal-btn {
-      display: inline-block;
       margin-bottom: 14px;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      color: #1e293b;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 8px;
-    }
-    .reveal-btn:hover {
-      background: #e2e8f0;
+      font-size: 0.92rem;
     }
     .explanation {
       background: #f0f9ff;
       border: 1px solid #bae6fd;
       border-radius: 10px;
       padding: 14px 16px;
-      margin-bottom: 20px;
+      margin: 12px 0 20px;
       font-size: 0.95rem;
       white-space: pre-wrap;
     }
@@ -294,9 +273,9 @@
     }
     footer {
       text-align: center;
-      padding: 16px 20px 28px;
+      font-size: 0.82rem;
       color: var(--muted);
-      font-size: 0.85rem;
+      padding: 18px 16px 32px;
     }
     .modal {
       display: none;
@@ -320,17 +299,19 @@
 <body>
   <header>
     <div class="header-inner">
-      <div class="title-wrap">
-        <div class="title" id="header-title">會考五科刷題系統</div>
-        <div class="subtitle" id="header-subtitle">讀取中...</div>
+      <div>
+        <div class="title" id="header-title">國中會考五科刷題系統</div>
+        <div class="sub-info" id="subject-summary">載入題庫資訊中...</div>
       </div>
-      <div class="stats">
-        <span class="badge" id="stat-progress">載入中...</span>
+      <div class="header-right">
+        <span class="badge" id="stat-progress">已作答 0 / 0</span>
         <span id="stat-wrong">錯題數：0</span>
+        <div class="auth-bar" id="auth-bar">
+          <a href="login.html" class="btn-link primary">登入同步進度</a>
+        </div>
       </div>
     </div>
   </header>
-
   <div class="beta-banner">
     ⚠️ 測試版，題庫尚未完成校對，請勿作為正式作答依據。
   </div>
@@ -360,8 +341,8 @@
     </div>
   </main>
 
-  <footer>
-    作答進度與錯題本僅儲存於目前裝置與瀏覽器，更換裝置或清除瀏覽器資料後不會保留。
+  <footer id="storage-note">
+    作答進度與錯題本僅儲存於目前裝置與瀏覽器，更換裝置或清除瀏覽器資料後不會保留。登入帳號後將自動同步至雲端。
   </footer>
 
   <div id="img-modal" class="modal" onclick="this.classList.remove('open')">
@@ -369,6 +350,11 @@
   </div>
 
   <script>
+    // Cloudflare Workers API 網址
+    const API_BASE = "https://cap-exam-api.yunxingzhuang.workers.dev";
+    const TOKEN_KEY = "cap_session_token";
+    const USER_KEY = "cap_user_info";
+
     const SUBJECT_NAMES = {
       chi: "國文科",
       eng: "英文科",
@@ -382,46 +368,162 @@
     let filteredQuestions = [];
     let currentIndex = 0;
     let wrongMode = false;
-    let revealedNonChoice = {};
+    let revealedNonChoice = new Set();
+
+    // 全域雲端/本地混合狀態
     let state = { wrongIds: [], answered: {} };
+    let sessionToken = localStorage.getItem(TOKEN_KEY) || "";
+    let currentUser = null;
+    try { currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null"); } catch (e) {}
+
+    function setSyncStatus(msg) {
+      const el = document.getElementById("sync-status");
+      if (el) el.textContent = msg;
+    }
+
+    function renderAuthBar() {
+      const bar = document.getElementById("auth-bar");
+      if (sessionToken && currentUser) {
+        bar.innerHTML = `
+          <span>👤 ${currentUser.username}</span>
+          <span class="sync-status" id="sync-status">雲端已連線</span>
+          ${currentUser.role === "admin" ? `<a href="admin.html" class="btn-link">後台</a>` : ""}
+          <button onclick="logout()">登出</button>
+        `;
+      } else {
+        bar.innerHTML = `<a href="login.html" class="btn-link primary">登入同步進度</a>`;
+      }
+    }
+
+    async function logout() {
+      if (sessionToken) {
+        try {
+          await fetch(`${API_BASE}/api/logout`, {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${sessionToken}` }
+          });
+        } catch (e) {}
+      }
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+      sessionToken = "";
+      currentUser = null;
+      renderAuthBar();
+      loadLocalState(currentSubj);
+      renderQuestion();
+      updateStats();
+    }
 
     function getStorageKey(subj) {
       return `cap_exam_${subj}_state_v1`;
     }
 
-    function loadState(subj) {
+    function loadLocalState(subj) {
       state = JSON.parse(localStorage.getItem(getStorageKey(subj)) || '{"wrongIds":[],"answered":{}}');
     }
 
-    function saveState() {
+    function saveLocalState() {
       localStorage.setItem(getStorageKey(currentSubj), JSON.stringify(state));
       updateStats();
     }
 
-    function updateStats() {
-      document.getElementById("stat-wrong").textContent = `錯題數：${state.wrongIds.length}`;
-      const done = Object.keys(state.answered).length;
-      document.getElementById("stat-progress").textContent = `已作答 ${done} / ${allQuestions.length} 題`;
+    // 從雲端 D1 拉取個人進度與錯題本
+    async function syncFromCloud() {
+      if (!sessionToken) return;
+      setSyncStatus("同步中...");
+      try {
+        const res = await fetch(`${API_BASE}/api/state`, {
+          headers: { "Authorization": `Bearer ${sessionToken}` }
+        });
+        if (res.status === 401) {
+          // Session 過期，清掉憑證
+          localStorage.removeItem(TOKEN_KEY);
+          localStorage.removeItem(USER_KEY);
+          sessionToken = "";
+          currentUser = null;
+          renderAuthBar();
+          return;
+        }
+        if (!res.ok) throw new Error("無法讀取雲端狀態");
+        const data = await res.json();
+        state.wrongIds = Array.isArray(data.wrongIds) ? data.wrongIds : [];
+        state.answered = data.answered && typeof data.answered === "object" ? data.answered : {};
+        saveLocalState();
+        setSyncStatus("已同步 ✔");
+        renderQuestion();
+      } catch (err) {
+        console.warn("雲端讀取失敗，暫用本地紀錄：", err);
+        setSyncStatus("離線（本地暫存）");
+      }
     }
 
-    function updateSubtitle() {
-      const subEl = document.getElementById("header-subtitle");
-      if (!allQuestions.length) {
-        subEl.textContent = "目前尚無題目資料";
-        return;
+    // 送出單題作答紀錄至雲端
+    async function pushAnswerToCloud(questionId, userAnswer, isCorrect) {
+      if (!sessionToken) return;
+      setSyncStatus("儲存中...");
+      const requestId = (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}_${Math.random().toString(36).slice(2)}`);
+      try {
+        const res = await fetch(`${API_BASE}/api/answer`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${sessionToken}`
+          },
+          body: JSON.stringify({
+            request_id: requestId,
+            question_id: questionId,
+            user_answer: userAnswer,
+            is_correct: isCorrect ? 1 : 0
+          })
+        });
+        if (!res.ok) throw new Error("作答同步失敗");
+        setSyncStatus("已同步 ✔");
+      } catch (err) {
+        console.warn("作答同步失敗：", err);
+        setSyncStatus("待重新連線");
       }
-      const years = [...new Set(allQuestions.map(q => q.year).filter(Boolean))].sort();
-      const yearText = years.length ? `收錄 ${years.join("、")} 年` : "歷屆試題";
-      subEl.textContent = `${SUBJECT_NAMES[currentSubj]}｜${yearText}，共 ${allQuestions.length} 題`;
+    }
+
+    // 切換錯題本狀態至雲端
+    async function pushToggleWrongToCloud(questionId, isWrong) {
+      if (!sessionToken) return;
+      setSyncStatus("儲存中...");
+      try {
+        const res = await fetch(`${API_BASE}/api/state/toggle`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${sessionToken}`
+          },
+          body: JSON.stringify({
+            question_id: questionId,
+            field: "is_wrong",
+            value: isWrong ? 1 : 0
+          })
+        });
+        if (!res.ok) throw new Error("狀態同步失敗");
+        setSyncStatus("已同步 ✔");
+      } catch (err) {
+        console.warn("錯題狀態同步失敗：", err);
+        setSyncStatus("待重新連線");
+      }
+    }
+
+    function updateStats() {
+      const subjIds = new Set(allQuestions.map(q => q.id));
+      const subjWrongCount = state.wrongIds.filter(id => subjIds.has(id)).length;
+      const subjDoneCount = Object.keys(state.answered).filter(id => subjIds.has(id)).length;
+      document.getElementById("stat-wrong").textContent = `錯題數：${subjWrongCount}`;
+      document.getElementById("stat-progress").textContent = `已作答 ${subjDoneCount} / ${allQuestions.length}`;
     }
 
     function loadSubject(subj) {
       currentSubj = subj;
       wrongMode = false;
-      revealedNonChoice = {};
+      revealedNonChoice.clear();
       document.getElementById("btn-wrong-mode").className = "";
       document.getElementById("header-title").textContent = `會考刷題系統｜${SUBJECT_NAMES[subj]}`;
-      document.getElementById("header-subtitle").textContent = "正在讀取題庫...";
+      document.getElementById("subject-summary").textContent = "載入題庫資訊中...";
       document.getElementById("quiz-container").innerHTML =
         `<div class="empty">正在讀取 <code>${subj}.json</code> 題庫...</div>`;
 
@@ -429,7 +531,7 @@
         btn.classList.toggle("active", btn.dataset.subj === subj);
       });
 
-      loadState(subj);
+      if (!sessionToken) loadLocalState(subj);
 
       fetch(`${subj}.json?v=${Date.now()}`)
         .then(res => {
@@ -437,8 +539,10 @@
           return res.json();
         })
         .then(data => {
-          allQuestions = Array.isArray(data) ? data : [];
-          updateSubtitle();
+          allQuestions = data;
+          const years = [...new Set(data.map(q => q.year).filter(Boolean))].sort();
+          document.getElementById("subject-summary").textContent =
+            `${SUBJECT_NAMES[subj]}｜收錄 ${years.length ? years.join("、") + " 年" : "歷屆"}，共 ${data.length} 題`;
           populateCategoryDropdown();
           populateUnitDropdown();
           applyFilter();
@@ -446,10 +550,10 @@
         })
         .catch(err => {
           allQuestions = [];
-          updateSubtitle();
+          document.getElementById("subject-summary").textContent = `${SUBJECT_NAMES[subj]}｜載入失敗`;
           updateStats();
           document.getElementById("quiz-container").innerHTML =
-            `<div class="empty">❌ 讀取題庫失敗：${err.message}<br>請確認 <code>${subj}.json</code> 和 <code>index.html</code> 放在同一個 GitHub 資料夾裡。</div>`;
+            `<div class="empty">❌ 讀取題庫失敗：${err.message}</div>`;
         });
     }
 
@@ -503,7 +607,7 @@
       const btnMark = document.getElementById("btn-mark-wrong");
 
       if (filteredQuestions.length === 0) {
-        box.innerHTML = `<div class="empty">${wrongMode ? "🎉 錯題本目前是空的！" : "此篩選條件下沒有題目。"}</div>`;
+        box.innerHTML = `<div class="empty">${wrongMode ? "🎉 這科的錯題本目前是空的！" : "此篩選條件下沒有題目。"}</div>`;
         btnMark.style.display = "none";
         return;
       }
@@ -514,10 +618,9 @@
       btnMark.textContent = isWrong ? "移出錯題本" : "加入錯題本";
       btnMark.className = isWrong ? "active-tab" : "";
 
-      const isMultipleChoice = Array.isArray(q.options) && q.options.length > 0;
+      const isChoice = q.options && q.options.length > 0;
       const userChoice = state.answered[q.id];
       const hasAnswer = q.answer && q.answer.trim() !== "";
-      const isRevealed = !!revealedNonChoice[q.id];
 
       let html = `
         <div class="meta">
@@ -528,10 +631,7 @@
         </div>
       `;
 
-      if (q.group_text) {
-        html += `<div class="group-text">${q.group_text}</div>`;
-      }
-
+      if (q.group_text) html += `<div class="group-text">${q.group_text}</div>`;
       html += `<div class="question-text">${q.question}</div>`;
 
       if (q.image) {
@@ -543,7 +643,7 @@
         `;
       }
 
-      if (isMultipleChoice) {
+      if (isChoice) {
         html += `<div class="options">`;
         const letters = ["A", "B", "C", "D"];
         q.options.forEach((opt, idx) => {
@@ -565,12 +665,11 @@
           html += `<div class="explanation"><strong>詳解：</strong><br>${q.explanation}</div>`;
         }
       } else {
-        html += `<div class="notice">此題為非選擇題，請先自行思考或於紙上作答後，再點擊下方按鈕對照參考內容。</div>`;
-        html += `<button class="reveal-btn" onclick="toggleReveal('${q.id}')">${isRevealed ? "隱藏答案／詳解" : "顯示答案／詳解"}</button>`;
-        if (isRevealed) {
-          const ansPart = hasAnswer ? `<div><strong>參考答案：</strong>${q.answer}</div>` : "";
-          const expPart = q.explanation ? `<div style="margin-top:${hasAnswer ? '8px' : '0'};"><strong>詳解：</strong><br>${q.explanation}</div>` : "";
-          html += `<div class="explanation">${ansPart}${expPart || "目前尚無詳解內容。"}</div>`;
+        html += `<div class="notice">此題為非選擇題，請先自行思考作答後再展開參考詳解。</div>`;
+        const isShown = revealedNonChoice.has(q.id);
+        html += `<button class="primary" onclick="toggleNonChoice('${q.id}')">${isShown ? "隱藏答案／詳解" : "顯示答案／詳解"}</button>`;
+        if (isShown && q.explanation) {
+          html += `<div class="explanation"><strong>答案／詳解：</strong><br>${q.explanation}</div>`;
         }
       }
 
@@ -586,21 +685,25 @@
       renderMath();
     }
 
-    function selectOption(qId, letter) {
-      const q = allQuestions.find(item => item.id === qId);
-      state.answered[qId] = letter;
-      if (q && q.answer && q.answer.trim() !== "") {
-        if (letter !== q.answer.trim().toUpperCase()) {
-          if (!state.wrongIds.includes(qId)) state.wrongIds.push(qId);
-        }
-      }
-      saveState();
+    function toggleNonChoice(qId) {
+      if (revealedNonChoice.has(qId)) revealedNonChoice.delete(qId);
+      else revealedNonChoice.add(qId);
       renderQuestion();
     }
 
-    function toggleReveal(qId) {
-      revealedNonChoice[qId] = !revealedNonChoice[qId];
+    function selectOption(qId, letter) {
+      const q = allQuestions.find(item => item.id === qId);
+      const hasAnswer = q && q.answer && q.answer.trim() !== "";
+      const isCorrect = hasAnswer ? (letter === q.answer.trim().toUpperCase()) : false;
+
+      state.answered[qId] = letter;
+      if (hasAnswer && !isCorrect && !state.wrongIds.includes(qId)) {
+        state.wrongIds.push(qId);
+      }
+
+      saveLocalState();
       renderQuestion();
+      pushAnswerToCloud(qId, letter, isCorrect);
     }
 
     function move(delta) {
@@ -620,7 +723,6 @@
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => loadSubject(btn.dataset.subj));
     });
-
     document.getElementById("filter-category").addEventListener("change", () => {
       populateUnitDropdown();
       applyFilter();
@@ -635,13 +737,18 @@
       const q = filteredQuestions[currentIndex];
       if (!q) return;
       const idx = state.wrongIds.indexOf(q.id);
-      if (idx === -1) state.wrongIds.push(q.id);
+      const nowWrong = idx === -1;
+      if (nowWrong) state.wrongIds.push(q.id);
       else state.wrongIds.splice(idx, 1);
-      saveState();
+      saveLocalState();
       renderQuestion();
+      pushToggleWrongToCloud(q.id, nowWrong);
     });
 
+    // 初始化
+    renderAuthBar();
     loadSubject("chi");
+    if (sessionToken) syncFromCloud();
   </script>
 </body>
 </html>
