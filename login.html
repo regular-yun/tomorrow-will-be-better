@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登入／註冊｜國中會考刷題系統</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --border: #e5e7eb;
+      --err-bg: #fef2f2;
+      --err-text: #991b1b;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+      text-align: center;
+      color: var(--primary);
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px 0;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      transition: 0.15s;
+    }
+    .tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    button {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .msg {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .msg.error { display: block; background: var(--err-bg); color: var(--err-text); }
+    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+    .hint {
+      margin-top: 16px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>國中會考刷題系統</h1>
+    <p class="subtitle">個人作答紀錄與錯題本雲端同步</p>
+
+    <div class="tabs">
+      <div class="tab active" id="tab-login" onclick="switchTab('login')">登入</div>
+      <div class="tab" id="tab-register" onclick="switchTab('register')">註冊（需邀請碼）</div>
+    </div>
+
+    <form id="auth-form">
+      <label for="username">帳號（3～20 碼英數字或底線）</label>
+      <input type="text" id="username" placeholder="例如 student01" autocomplete="username" required />
+
+      <label for="password">密碼（至少 6 碼）</label>
+      <input type="password" id="password" placeholder="請輸入密碼" autocomplete="current-password" required />
+
+      <div id="invite-wrap" class="hidden">
+        <label for="invite-code">邀請碼（一碼一用）</label>
+        <input type="text" id="invite-code" placeholder="例如 CAP2026-A1" />
+      </div>
+
+      <button type="submit" id="submit-btn">登入</button>
+    </form>
+
+    <div id="msg-box" class="msg"></div>
+    <p class="hint" id="mode-hint">還沒有帳號嗎？請點上方「註冊」並輸入管理員發放的邀請碼。</p>
+  </div>
+
+  <script>
+    const API_BASE = "https://cap-exam-api.yunxingzhuang.workers.dev";
+    const TOKEN_KEY = "cap_session_token";
+    const USER_KEY = "cap_user_info";
+
+    let currentMode = "login";
+
+    function showMsg(text, type = "error") {
+      const box = document.getElementById("msg-box");
+      box.textContent = text;
+      box.className = "msg " + type;
+    }
+
+    function clearMsg() {
+      const box = document.getElementById("msg-box");
+      box.className = "msg";
+      box.textContent = "";
+    }
+
+    function switchTab(mode) {
+      currentMode = mode;
+      clearMsg();
+      document.getElementById("tab-login").classList.toggle("active", mode === "login");
+      document.getElementById("tab-register").classList.toggle("active", mode === "register");
+      document.getElementById("invite-wrap").classList.toggle("hidden", mode === "login");
+      document.getElementById("submit-btn").textContent = mode === "login" ? "登入" : "建立帳號";
+      document.getElementById("invite-code").required = (mode === "register");
+      document.getElementById("mode-hint").textContent =
+        mode === "login"
+          ? "還沒有帳號嗎？請點上方「註冊」並輸入管理員發放的邀請碼。"
+          : "每個邀請碼僅能註冊一次，註冊後帳號預設為一般學生權限。";
+    }
+
+    // 若已有有效 Session，直接導向對應頁面
+    async function checkExistingSession() {
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (!token) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/auth/me`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+          window.location.href = data.user.role === "admin" ? "admin.html" : "index.html";
+        } else {
+          localStorage.removeItem(TOKEN_KEY);
+          localStorage.removeItem(USER_KEY);
+        }
+      } catch (_) {}
+    }
+
+    document.getElementById("auth-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearMsg();
+
+      const btn = document.getElementById("submit-btn");
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+      const inviteCode = document.getElementById("invite-code").value.trim().toUpperCase();
+
+      btn.disabled = true;
+      btn.textContent = currentMode === "login" ? "登入中..." : "註冊中...";
+
+      try {
+        if (currentMode === "register") {
+          const res = await fetch(`${API_BASE}/api/auth/register`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password, invite_code: inviteCode }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showMsg(data.error || "註冊失敗，請檢查欄位", "error");
+          } else {
+            showMsg("註冊成功！請直接使用剛建立的帳號密碼登入。", "ok");
+            switchTab("login");
+            document.getElementById("username").value = username;
+            document.getElementById("password").value = "";
+            document.getElementById("invite-code").value = "";
+          }
+        } else {
+          const res = await fetch(`${API_BASE}/api/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ username, password }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showMsg(data.error || "帳號或密碼錯誤", "error");
+          } else {
+            localStorage.setItem(TOKEN_KEY, data.token);
+            localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+            showMsg("登入成功，正在進入系統...", "ok");
+            setTimeout(() => {
+              window.location.href = data.user.role === "admin" ? "admin.html" : "index.html";
+            }, 400);
+          }
+        }
+      } catch (err) {
+        showMsg("無法連線至伺服器，請稍後再試", "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = currentMode === "login" ? "登入" : "建立帳號";
+      }
+    });
+
+    checkExistingSession();
+  </script>
+</body>
+</html>
