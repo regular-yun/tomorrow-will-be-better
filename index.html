@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>國中會考五科刷題系統</title>
+  <title>國中會考五科刷題系統（測試版）</title>
   <!-- 引入 KaTeX 渲染數學與理化公式 -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
@@ -23,6 +23,9 @@
       --error-bg: #fef2f2;
       --error-text: #991b1b;
       --error-border: #ef4444;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
     }
     * { box-sizing: border-box; }
     body {
@@ -31,6 +34,9 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
     header {
       background: var(--card);
@@ -49,8 +55,27 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-    .title { font-size: 1.2rem; font-weight: 700; color: var(--primary); }
-    .stats { font-size: 0.9rem; color: var(--muted); display: flex; gap: 12px; align-items: center; }
+    .title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .stats {
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
     .badge {
       background: #eff6ff;
       color: var(--primary);
@@ -59,12 +84,22 @@
       font-weight: 600;
       font-size: 0.85rem;
     }
+    .beta-banner {
+      background: var(--warn-bg);
+      border-bottom: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
     main {
       max-width: 920px;
+      width: 100%;
       margin: 20px auto;
-      padding: 0 16px 60px;
+      padding: 0 16px 40px;
+      flex: 1;
     }
-    /* 五科頁籤列 */
     .subject-tabs {
       display: flex;
       gap: 8px;
@@ -196,6 +231,12 @@
       border-color: var(--primary);
       background: #f8fafc;
     }
+    .opt-btn.selected-neutral {
+      border-color: var(--primary);
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 600;
+    }
     .opt-btn.correct {
       background: var(--success-bg);
       border-color: var(--success-border);
@@ -208,13 +249,26 @@
       color: var(--error-text);
     }
     .notice {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      color: #92400e;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      color: #374151;
       padding: 12px 14px;
       border-radius: 8px;
       margin-bottom: 16px;
       font-size: 0.92rem;
+    }
+    .reveal-btn {
+      display: inline-block;
+      margin-bottom: 14px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: #1e293b;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    .reveal-btn:hover {
+      background: #e2e8f0;
     }
     .explanation {
       background: #f0f9ff;
@@ -238,7 +292,12 @@
       padding: 40px 20px;
       color: var(--muted);
     }
-    /* 圖片放大檢視視窗 */
+    footer {
+      text-align: center;
+      padding: 16px 20px 28px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
     .modal {
       display: none;
       position: fixed;
@@ -261,7 +320,10 @@
 <body>
   <header>
     <div class="header-inner">
-      <div class="title" id="header-title">會考五科刷題系統</div>
+      <div class="title-wrap">
+        <div class="title" id="header-title">會考五科刷題系統</div>
+        <div class="subtitle" id="header-subtitle">讀取中...</div>
+      </div>
       <div class="stats">
         <span class="badge" id="stat-progress">載入中...</span>
         <span id="stat-wrong">錯題數：0</span>
@@ -269,8 +331,11 @@
     </div>
   </header>
 
+  <div class="beta-banner">
+    ⚠️ 測試版，題庫尚未完成校對，請勿作為正式作答依據。
+  </div>
+
   <main>
-    <!-- 五科切換頁籤 -->
     <div class="subject-tabs">
       <button class="tab-btn active" data-subj="chi">國文</button>
       <button class="tab-btn" data-subj="eng">英文</button>
@@ -295,6 +360,10 @@
     </div>
   </main>
 
+  <footer>
+    作答進度與錯題本僅儲存於目前裝置與瀏覽器，更換裝置或清除瀏覽器資料後不會保留。
+  </footer>
+
   <div id="img-modal" class="modal" onclick="this.classList.remove('open')">
     <img id="modal-img" src="" alt="放大考卷圖片" />
   </div>
@@ -313,9 +382,9 @@
     let filteredQuestions = [];
     let currentIndex = 0;
     let wrongMode = false;
+    let revealedNonChoice = {};
     let state = { wrongIds: [], answered: {} };
 
-    // 依科目分開讀寫 localStorage
     function getStorageKey(subj) {
       return `cap_exam_${subj}_state_v1`;
     }
@@ -335,12 +404,24 @@
       document.getElementById("stat-progress").textContent = `已作答 ${done} / ${allQuestions.length} 題`;
     }
 
-    // 動態載入指定科目的 JSON
+    function updateSubtitle() {
+      const subEl = document.getElementById("header-subtitle");
+      if (!allQuestions.length) {
+        subEl.textContent = "目前尚無題目資料";
+        return;
+      }
+      const years = [...new Set(allQuestions.map(q => q.year).filter(Boolean))].sort();
+      const yearText = years.length ? `收錄 ${years.join("、")} 年` : "歷屆試題";
+      subEl.textContent = `${SUBJECT_NAMES[currentSubj]}｜${yearText}，共 ${allQuestions.length} 題`;
+    }
+
     function loadSubject(subj) {
       currentSubj = subj;
       wrongMode = false;
+      revealedNonChoice = {};
       document.getElementById("btn-wrong-mode").className = "";
       document.getElementById("header-title").textContent = `會考刷題系統｜${SUBJECT_NAMES[subj]}`;
+      document.getElementById("header-subtitle").textContent = "正在讀取題庫...";
       document.getElementById("quiz-container").innerHTML =
         `<div class="empty">正在讀取 <code>${subj}.json</code> 題庫...</div>`;
 
@@ -356,7 +437,8 @@
           return res.json();
         })
         .then(data => {
-          allQuestions = data;
+          allQuestions = Array.isArray(data) ? data : [];
+          updateSubtitle();
           populateCategoryDropdown();
           populateUnitDropdown();
           applyFilter();
@@ -364,6 +446,7 @@
         })
         .catch(err => {
           allQuestions = [];
+          updateSubtitle();
           updateStats();
           document.getElementById("quiz-container").innerHTML =
             `<div class="empty">❌ 讀取題庫失敗：${err.message}<br>請確認 <code>${subj}.json</code> 和 <code>index.html</code> 放在同一個 GitHub 資料夾裡。</div>`;
@@ -372,9 +455,7 @@
 
     function populateCategoryDropdown() {
       const catSelect = document.getElementById("filter-category");
-      const cats = [...new Set(
-        allQuestions.map(q => q.sub_subject).filter(Boolean)
-      )];
+      const cats = [...new Set(allQuestions.map(q => q.sub_subject).filter(Boolean))];
       catSelect.innerHTML = `<option value="ALL">全部領域</option>` +
         cats.map(c => `<option value="${c}">${c}</option>`).join("");
     }
@@ -433,8 +514,10 @@
       btnMark.textContent = isWrong ? "移出錯題本" : "加入錯題本";
       btnMark.className = isWrong ? "active-tab" : "";
 
+      const isMultipleChoice = Array.isArray(q.options) && q.options.length > 0;
       const userChoice = state.answered[q.id];
       const hasAnswer = q.answer && q.answer.trim() !== "";
+      const isRevealed = !!revealedNonChoice[q.id];
 
       let html = `
         <div class="meta">
@@ -460,7 +543,7 @@
         `;
       }
 
-      if (q.options && q.options.length > 0) {
+      if (isMultipleChoice) {
         html += `<div class="options">`;
         const letters = ["A", "B", "C", "D"];
         q.options.forEach((opt, idx) => {
@@ -471,22 +554,24 @@
               if (letter === q.answer.trim().toUpperCase()) cls += " correct";
               else if (letter === userChoice) cls += " wrong";
             } else if (letter === userChoice) {
-              cls += " correct";
+              cls += " selected-neutral";
             }
           }
           html += `<button class="${cls}" onclick="selectOption('${q.id}', '${letter}')">${opt}</button>`;
         });
         html += `</div>`;
+
+        if (userChoice && q.explanation) {
+          html += `<div class="explanation"><strong>詳解：</strong><br>${q.explanation}</div>`;
+        }
       } else {
-        html += `<div class="notice">此題為非選擇題，請直接參考上方原卷圖片作答。</div>`;
-      }
-
-      if (userChoice && !hasAnswer) {
-        html += `<div class="notice">已記錄你選擇 <b>(${userChoice})</b>。目前這份 JSON 尚未填入官方標準答案，補上 <code>answer</code> 欄位後就會自動批改對錯並收進錯題本！</div>`;
-      }
-
-      if (q.explanation && (userChoice || !q.options || q.options.length === 0)) {
-        html += `<div class="explanation"><strong>詳解：</strong><br>${q.explanation}</div>`;
+        html += `<div class="notice">此題為非選擇題，請先自行思考或於紙上作答後，再點擊下方按鈕對照參考內容。</div>`;
+        html += `<button class="reveal-btn" onclick="toggleReveal('${q.id}')">${isRevealed ? "隱藏答案／詳解" : "顯示答案／詳解"}</button>`;
+        if (isRevealed) {
+          const ansPart = hasAnswer ? `<div><strong>參考答案：</strong>${q.answer}</div>` : "";
+          const expPart = q.explanation ? `<div style="margin-top:${hasAnswer ? '8px' : '0'};"><strong>詳解：</strong><br>${q.explanation}</div>` : "";
+          html += `<div class="explanation">${ansPart}${expPart || "目前尚無詳解內容。"}</div>`;
+        }
       }
 
       html += `
@@ -513,6 +598,11 @@
       renderQuestion();
     }
 
+    function toggleReveal(qId) {
+      revealedNonChoice[qId] = !revealedNonChoice[qId];
+      renderQuestion();
+    }
+
     function move(delta) {
       const next = currentIndex + delta;
       if (next >= 0 && next < filteredQuestions.length) {
@@ -527,7 +617,6 @@
       document.getElementById("img-modal").classList.add("open");
     }
 
-    // 綁定五科頁籤切換
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => loadSubject(btn.dataset.subj));
     });
@@ -552,7 +641,6 @@
       renderQuestion();
     });
 
-    // 預設載入國文科
     loadSubject("chi");
   </script>
 </body>
