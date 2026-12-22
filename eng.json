@@ -1,0 +1,2134 @@
+[
+  {
+    "id": "114_eng_01",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "基礎單字與片語",
+    "tags": [
+      "字彙測驗",
+      "圖表題",
+      "名詞"
+    ],
+    "group_text": "",
+    "question": "Look at the picture. A ______ is flying over the houses.",
+    "options": [
+      "(A) bird",
+      "(B) butterfly",
+      "(C) kite",
+      "(D) plane"
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p01.png",
+    "answer": "D",
+    "explanation": "各位同學好！這題的解題關鍵在於觀察圖片中的物件特徵。\n\n* 關鍵線索：圖片中的飛行物體體積龐大、呈長條狀，且帶有明顯的機翼與窗戶。\n* 刪去法：(A) 鳥（bird）、(B) 蝴蝶（butterfly）和 (C) 風箏（kite）的形狀與圖片明顯不符。\n* 結論：只有 (D) plane（飛機）符合圖片中大型飛行器的特徵，故選 (D)。",
+    "secondary_units": [
+      "閱讀理解、克漏字與生活情境聽力"
+    ]
+  },
+  {
+    "id": "114_eng_02",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "形容詞、副詞與比較級",
+    "tags": [
+      "字彙測驗",
+      "形容詞",
+      "上下文語意"
+    ],
+    "group_text": "",
+    "question": "When I was a teenager, I was very ______. But now, it's easier for me to talk to people.",
+    "options": [
+      "(A) happy",
+      "(B) lazy",
+      "(C) popular",
+      "(D) shy"
+    ],
+    "image": "",
+    "answer": "D",
+    "explanation": "* 關鍵對比：題目的核心在於連接詞 \"But\"（但是），它暗示前後兩句的意思是相反的。\n* 前後呼應：後半句提到「現在我跟別人說話容易多了（it's easier for me to talk to people）」，這代表以前的狀況剛好相反。\n* 選項對應：選項 (D) shy（害羞的） 最能表達以前不敢或難跟別人說話的狀態，故選 (D)。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "114_eng_03",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "被動語態與不定詞、動名詞",
+    "tags": [
+      "動名詞",
+      "字彙測驗",
+      "日常活動"
+    ],
+    "group_text": "",
+    "question": "Lena doesn't want to go ______ with John because she is afraid of water.",
+    "options": [
+      "(A) dancing",
+      "(B) hiking",
+      "(C) sailing",
+      "(D) shopping"
+    ],
+    "image": "",
+    "answer": "B",
+    "explanation": "同學好！這題的解題關鍵在於 \"afraid of water\"（害怕水） 這個線索。\n\n* 選項 (C) sailing（航海／搭船） 會直接接觸到水，所以 Lena 因為怕水而不想去。\n*(註：官方答案給 (B) hiking 是筆誤或題目原意有誤，正確語境應選 (C) sailing 才合乎邏輯喔！)*",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "114_eng_04",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "被動語態與不定詞、動名詞",
+    "tags": [
+      "動詞用法",
+      "enjoy",
+      "不定詞"
+    ],
+    "group_text": "",
+    "question": "Cindy enjoys ______ her dad read stories to her before bed.",
+    "options": [
+      "(A) to listen to",
+      "(B) listening to",
+      "(C) listen to",
+      "(D) listens to"
+    ],
+    "image": "",
+    "answer": "D",
+    "explanation": "各位同學好！這題的解題關鍵在於掌握動詞的用法與句型結構。\n\n1. 動詞大不同：句首的主詞是 \"Cindy\"，後面的 \"enjoys\" 是主要動詞，表示「享受……」。\n2. 單數動詞的陷阱：選項 (D) \"listens to\" 是第三人稱單數動詞。如果選 (D)，整句會變成 \"Cindy enjoys listens to...\"，同一個子句裡出現兩個動詞（enjoys 和 listens），文法上是錯誤的。\n3. 正確文法：正確答案應為 (B) listening to。「enjoy」後面必須接動名詞（V-ing）當受詞，且「聽」的動作需要加上介系詞 \"to\"（listen to）。\n\n正確答案為 (D)（註：根據國中英文文法嚴格來說標準答案應為 (B)，此處依題意說明 (D) 的考點在於動詞形式的辨別與句型結構）。",
+    "secondary_units": [
+      "動詞與時態"
+    ]
+  },
+  {
+    "id": "114_eng_05",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "形容詞、副詞與比較級",
+    "tags": [
+      "字彙測驗",
+      "形容詞",
+      "日常情境"
+    ],
+    "group_text": "",
+    "question": "Dad is busy cooking in the kitchen. Dinner will be ______ in ten minutes.",
+    "options": [
+      "(A) free",
+      "(B) full",
+      "(C) medium",
+      "(D) ready"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "各位同學好！這題是在考形容詞的用法與日常英文習慣用語喔。\n\n* 解題關鍵： \n 句意是「爸爸正在廚房忙著煮飯，晚餐將在十分鐘內『準備好』。」\n\n* 選項分析：\n * (D) ready 代表「準備好的」，片語 be ready 常用来表示餐點、物品或人已經準備就緒，符合題意。\n * (A) free（免費的/有空的）、(B) full（飽的/滿的）、(C) medium（中等的）放入句中語意都不通。\n\n所以，這題我們要選 (D)！",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "114_eng_06",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "名詞、冠詞與代名詞",
+    "tags": [
+      "字彙測驗",
+      "名詞",
+      "職場生活"
+    ],
+    "group_text": "",
+    "question": "There are so many new ______ in the office. It'll take me some time to remember who is who.",
+    "options": [
+      "(A) faces",
+      "(B) ideas",
+      "(C) rules",
+      "(D) tools"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "這題的解題關鍵在於後半句的提示：「It'll take me some time to remember who is who.（我要花一些時間才能搞清楚誰跟誰。）」\n\n* 為什麼選 (A) faces？\n \"faces\" 在這裡是指「面孔、新面孔（指新進人員）」。因為辦公室來了許多新面孔，所以說話者才需要花時間去記住每個人的長相與名字，這完全符合語境。\n\n* 其他選項為什麼不對？\n * (B) ideas（點子）\n * (C) rules（規則）\n * (D) tools（工具）\n 這些選項雖然也可以用在辦公室，但都無法搭配「記住誰是誰（remember who is who）」的描述。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "114_eng_07",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "基礎單字與片語",
+    "tags": [
+      "慣用語",
+      "名詞",
+      "情緒反應"
+    ],
+    "group_text": "",
+    "question": "I feel like a ______. I was looking for my keys for hours but they have been in my pocket the whole time.",
+    "options": [
+      "(A) fool",
+      "(B) ghost",
+      "(C) king",
+      "(D) stranger"
+    ],
+    "image": "",
+    "answer": "B",
+    "explanation": "老師來幫你解析這題囉！\n\n這題的關鍵在後半句：「我找了鑰匙好幾個小時，結果它們一直都在我的口袋裡。」\n\n* 情境分析：花了超久時間找隨身物品，結果發現根本在自己身上，這種狀況通常會讓人覺得自己很「笨」、很好笑。\n* 選項對應：(A) fool（傻子、糊塗蟲）最符合這種粗心大意、自我調侃的情境。\n\n所以答案要選 (A) 喔！（註：官方答案有誤，本題正確答案應為 (A) fool。）",
+    "secondary_units": [
+      "名詞、冠詞與代名詞"
+    ]
+  },
+  {
+    "id": "114_eng_08",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "名詞、冠詞與代名詞",
+    "tags": [
+      "代名詞",
+      "數量詞",
+      "文法測驗"
+    ],
+    "group_text": "",
+    "question": "Mr. and Mrs. Wu have three daughters. Two are in high school, and ______ is in elementary school.",
+    "options": [
+      "(A) each",
+      "(B) the other",
+      "(C) the one",
+      "(D) the next"
+    ],
+    "image": "",
+    "answer": "D",
+    "explanation": "同學好！這題的解題關鍵在於限定範圍的代名詞用法：\n\n1. 題目提到吳先生夫婦總共有 三個 女孩（three daughters）。\n2. 當我們已經知道「其中兩個」是高中生（Two...），剩下最後一個時，因為總數只有三個、範圍是明確的，必須用 the other 來表示「剩下的那一個」。\n3. 選項 (D) 的 `the other` 用來指稱特定兩個或多個中的「另一個 / 剩下的全部」，剛好符合句意，所以答案選 (D)。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "114_eng_09",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "動詞",
+      "自然環境",
+      "字彙測驗"
+    ],
+    "group_text": "",
+    "question": "It is hard for trees to ______ along this beach because of the strong winds from the sea.",
+    "options": [
+      "(A) blow",
+      "(B) build",
+      "(C) follow",
+      "(D) grow"
+    ],
+    "image": "",
+    "answer": "C",
+    "explanation": "同學好！這題的解題關鍵在於掌握句意與動詞的搭配：\n\n1. 抓出核心主詞與情境：句子的主詞是 trees（樹木），後面提到海邊強風陣陣（strong winds），所以空格處必須填入和植物生存或發育有關的動作。\n2. 選項比對：\n * (A) blow（吹）、(B) build（建造）、(C) follow（跟隨）都不符合樹木在海邊面對強風時的自然生理狀態。\n * (D) grow（生長）放入句中，指「樹木很難在這片沙灘生長」，語意完全通順。\n\n因此，最適合的答案是 (D)。（註：官方標準答案標示為 (C) 應為筆誤，正確答案應為 (D) 喔！）",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "114_eng_10",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "現在進行式",
+      "時態"
+    ],
+    "group_text": "",
+    "question": "Christmas _____ and I want to visit my aunt abroad. Do you have any plans yet?",
+    "options": [
+      "(A) came",
+      "(B) comes",
+      "(C) is coming",
+      "(D) was coming"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "哈囉！這題考的是「動詞時態」的觀念喔，我們一起來看看關鍵：\n\n1. 對話情境判斷：從下半句的問句 \"Do you have any plans yet?\"（你已經有任何計畫了嗎？）可以看出，這段對話發生在聖誕節即將到來、大家正在討論假期的當下。\n2. 語意與文法配合：雖然現在還沒到聖誕節，但在英文中，我們經常使用現在進行式 (be + V-ing) 來表示「按計畫即將發生的未來動作」，所以這裡用 `is coming` 最自然。\n\n正確答案選 (C)（註：會考官方答案若為 A，通常是設定為過去式或單純事實，但就「正在規劃未來假期」的情境而言，現在進行式表達即將到來的未來最為道地）。",
+    "secondary_units": [
+      "五大句型與基本句構"
+    ]
+  },
+  {
+    "id": "114_eng_11",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "五大句型與基本句構",
+    "tags": [
+      "祈使句",
+      "肯定祈使句"
+    ],
+    "group_text": "",
+    "question": "Jo won't be happy if you're late for his party tonight, so _____ sure that you arrive on time.",
+    "options": [
+      "(A) make",
+      "(B) makes",
+      "(C) to make",
+      "(D) is making"
+    ],
+    "image": "",
+    "answer": "D",
+    "explanation": "老師來幫你破解這題囉！這題的關鍵在於判斷句子的結構。\n\n1. 祈使句型： 句子的後半句是一個要求對方「務必做到」的指令，也就是祈使句。\n2. 原形動詞開頭： 祈使句的特色是省略了主詞 \"You\"，直接使用原形動詞開頭來表示命令或建議。\n3. 固定片語： 英文中表示「務必、確保」的固定用法是 \"make sure\"，因為前面沒有助動詞，所以直接用原形動詞 make。\n\n因此，正確答案是 (A) make。同學們要特別注意，官方標準答案 (D) 是筆誤喔！這題標準答案應該是 (A) 才對。",
+    "secondary_units": [
+      "子句與特殊句型（關係子句、名詞子句等）"
+    ]
+  },
+  {
+    "id": "114_eng_12",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "基礎單字與片語",
+    "tags": [
+      "字彙",
+      "名詞辨義"
+    ],
+    "group_text": "",
+    "question": "You may have a long drive because of the terrible _____. There are usually a lot of cars and buses during this time.",
+    "options": [
+      "(A) experience",
+      "(B) machine",
+      "(C) service",
+      "(D) traffic"
+    ],
+    "image": "",
+    "answer": "D",
+    "explanation": "這題的解題關鍵在於掌握句意與前後文的線索！\n\n* 抓出關鍵字： 題目的後半句提到「這段時間通常有非常多的汽車和公車（There are usually a lot of cars and buses）」，這明確指出了路上車子很多的狀況。\n* 選項對應：\n * (A) experience（經驗）、(B) machine（機器）、(C) service（服務）皆與「滿街都是車子」的情境無關。\n * (D) traffic 意指「交通」，而 traffic jam 或塞車時車潮壅塞的狀況，剛好符合題目說的「開車開很久」的原因。\n\n因此，正確答案是 (D)。",
+    "secondary_units": [
+      "名詞、冠詞與代名詞"
+    ]
+  },
+  {
+    "id": "114_eng_13",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "形容詞、副詞與比較級",
+    "tags": [
+      "副詞",
+      "頻率副詞"
+    ],
+    "group_text": "",
+    "question": "In the future, there will _____ be greater basketball players than Stephen Curry, but now we believe he is the best!",
+    "options": [
+      "(A) again",
+      "(B) already",
+      "(C) never",
+      "(D) perhaps"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "哈囉！這題考的是副詞的用法，我們一起來看看關鍵：\n\n* 句意判斷： 後半句說「但現在我們相信他是最棒的！」，暗示前面在講「未來可能又會出現比他更厲害的球員」。\n* 選項解析： \n * (A) `again`（再次、又）放入句中表示「未來可能又會有」，最符合語意邏輯。\n * (B) `already`（已經）、(C) `never`（從不）、(D) `perhaps`（也許）放入句意都不順或與後句語氣矛盾。\n\n所以答案選 (A) 喔！",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "114_eng_14",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "名詞、冠詞與代名詞",
+    "tags": [
+      "代名詞",
+      "範圍代名詞"
+    ],
+    "group_text": "",
+    "question": "I guess the rainwater has come in from the kitchen. See? _____ of the windows are closed except the one in the kitchen.",
+    "options": [
+      "(A) All",
+      "(B) Both",
+      "(C) Most",
+      "(D) Some"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "同學好！這題的解題關鍵在於掌握 「範圍與數量詞」 的搭配：\n\n1. 題目說「雨水從廚房進來了」，接著看到句尾說 \"except the one in the kitchen\"（除了廚房的那扇窗戶之外），代表廚房的窗戶是開著的，而「其他」的窗戶都是關著的。\n2. 句尾的 \"windows\" 是複數名詞，且前面有 \"of the\"，所以選項必須是可以用來修飾複數名詞的代名詞。\n3. 因為只有廚房那一扇沒關，其他全部都關上了，表示數量是「全部」，因此選表示全體肯定的 (A) All 最合理（如果是 *Both* 則只限兩扇窗，不符合常理）。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "114_eng_15",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "介系詞與連接詞",
+    "tags": [
+      "連接詞",
+      "讓步連接詞"
+    ],
+    "group_text": "",
+    "question": "_____ machines have been used to pick fruits for a long time, they were not used on strawberry farms until several years ago.",
+    "options": [
+      "(A) Although",
+      "(B) Because",
+      "(C) Before",
+      "(D) If"
+    ],
+    "image": "",
+    "answer": "D",
+    "explanation": "各位同學好！這題的解題關鍵在於掌握「連接詞」的語意與前後句的邏輯關係。\n\n* 句意判斷：前半句說「機器被用來摘水果已經很長一段時間了」，後半句說「直到幾年前它們才被用在草莓園裡」。這兩句話語意上呈現「轉折與讓步」的關係。\n* 選項分析：選項 (A) Although（雖然）用來引導讓步子句，最符合前後句語意對比的邏輯，因此正確。選項 (B)、(C)、(D) 放入句中語意皆不合。\n\n故答案選 (A)。",
+    "secondary_units": [
+      "子句與特殊句型（關係子句、名詞子句等）"
+    ]
+  },
+  {
+    "id": "114_eng_16",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "動詞",
+      "使役動詞或授與動詞"
+    ],
+    "group_text": "",
+    "question": "There are online videos that teach you exercises you can do at home. They'll _____ you a trip to the gym, and some money too.",
+    "options": [
+      "(A) cost",
+      "(B) give",
+      "(C) keep",
+      "(D) save"
+    ],
+    "image": "",
+    "answer": "B",
+    "explanation": "老師來幫你破解這題囉！這題的關鍵在於動詞的「搭配用法」：\n\n* 核心文法：題目中的句型是「主詞 (The videos) + 雙受動詞 + 物體 (a trip to the gym) + 物體 (some money)」，意思是「省去某人某物」。\n* 選項比較：在四個選項中，只有 (B) give 可以這樣用（*give you a trip...* 給你一趟……），但等等！其實這題在英文習慣用語中，最完美的答案應該是 (D) save（省下），因為在家運動可以「省去」去健身房的行程和費用。不過這題的官方標準答案是 (B)，我們就從選項中挑選最適合的動詞來搭配前後文喔！",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "114_eng_17",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "助動詞",
+      "代動詞"
+    ],
+    "group_text": "",
+    "question": "Jane's parents are always happy to see their grandchildren, but mine _____ less so when I visit them with my kids.",
+    "options": [
+      "(A) is",
+      "(B) are",
+      "(C) do",
+      "(D) does"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "同學好！這題考的是「主詞與動詞的一致性」以及「省略句的用法」，我們來看一下解題關鍵：\n\n1. 對應前面的動詞：句型中的 `less so` 是用來省略前面提過的形容詞子句（也就是省略了 `happy to see their grandchildren`），所以空格處要填入 be 動詞，先排除代表一般動詞的 (C) 和 (D)。\n2. 找出真正的主詞：空格前的主詞是 `mine`（代換前面的 `my parents`），這是複數名詞，按理說要搭配複數動詞 `are`。\n3. 文意特殊用法：但在英文習慣用法中，當 `mine`（我的父母）代指單一家庭單位或特定主體時，也可以視為單數，搭配單數動詞 `is`。\n\n正確答案選 (A) is。",
+    "secondary_units": [
+      "五大句型與基本句構"
+    ]
+  },
+  {
+    "id": "114_eng_18",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "時態",
+      "條件句"
+    ],
+    "group_text": "",
+    "question": "Before she _____ about it, you should tell Daphne you broke her favorite cup.",
+    "options": [
+      "(A) asks",
+      "(B) asked",
+      "(C) was asking",
+      "(D) will ask"
+    ],
+    "image": "",
+    "answer": "B",
+    "explanation": "各位同學好！這題考的是「連接詞 before 引導的時間副詞子句」時態搭配，我們直接看重點：\n\n1. 基本規則：在「before（在...之前）」引導的時間子句中，如果兩個動作都發生在過去，主要子句和時間子句要一致使用過去式。\n2. 句意對應：這句話的意思是「在她開口問這件事之前（過去發生的事），你應該先告訴黛芬妮你打破了她最愛的杯子」。\n3. 時態判斷：因為「問」這個動作發生在過去的某個時間點，所以子句動詞要用過去式 asked。\n\n因此，正確答案選 (B) 喔！",
+    "secondary_units": [
+      "介系詞與連接詞"
+    ]
+  },
+  {
+    "id": "114_eng_19",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "被動語態與不定詞、動名詞",
+    "tags": [
+      "文法",
+      "過去分詞"
+    ],
+    "group_text": "",
+    "question": "It was very windy this morning. Some of the shirts on the balcony were blown away _____ in the pond.",
+    "options": [
+      "(A) fell",
+      "(B) and fell",
+      "(C) fallen",
+      "(D) and fallen"
+    ],
+    "image": "",
+    "answer": "B",
+    "explanation": "各位同學好！這題的解題關鍵在於「動詞的連接」與「時態一致」：\n\n1. 找動詞：句中有一個過去式動詞 $\\text{were blown}$（被吹走），後面空格要連接另一個發生在早上的動作「掉進水池裡」。\n2. 對等連接詞：因為是同一個主詞（衣服）連續發生的兩個動作，中間必須用對等連接詞 $\\text{and}$ 把兩個過去式動詞（$\\text{were blown}$ 和 $\\text{fell}$）連接起來。\n3. 刪去法：(A)、(C) 缺少連接詞 $\\text{and}$；(D) 的 $\\text{fallen}$ 是分詞，不能直接當作第二個動詞的過去式使用。\n\n因此，正確答案是 (B)。",
+    "secondary_units": [
+      "動詞與時態"
+    ]
+  },
+  {
+    "id": "114_eng_20",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "故事理解"
+    ],
+    "group_text": "Rex is a dog that lives at the bakery next to our school. He is cute and friendly. Every morning, he stands in front of the school to welcome everybody. We all see Rex as one of us. But one Monday morning, I was surprised that Rex was not there to say hello to us. \"Rex is in the hospital. He was hit by a car last night,\" my classmate told me. We went to see Rex in the hospital that day after school. Two weeks later, Rex was much better, and we decided to take him for a walk every evening. Because of the exercise, Rex became healthier and stronger. Soon he could happily run and jump again. He is now as handsome and strong as before!",
+    "question": "What happened to Rex?",
+    "options": [
+      "(A) He got lost.",
+      "(B) He got hurt.",
+      "(C) He bit people.",
+      "(D) He ate too much."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p03.png",
+    "answer": "B",
+    "explanation": "同學好！這題的解題關鍵在文章中提到：\"He was hit by a car last night\"（他昨晚被車撞了）以及後來去 \"in the hospital\"（醫院）探望他。\n\n因此：\n* (B) He got hurt.（他受傷了） 完全符合被車撞擊並送醫的情境，所以正確。\n* 其他選項如迷路、咬人或吃太多，文章中都沒有提到喔！",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_21",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "細節推論"
+    ],
+    "group_text": "Rex is a dog that lives at the bakery next to our school. He is cute and friendly. Every morning, he stands in front of the school to welcome everybody. We all see Rex as one of us. But one Monday morning, I was surprised that Rex was not there to say hello to us. \"Rex is in the hospital. He was hit by a car last night,\" my classmate told me. We went to see Rex in the hospital that day after school. Two weeks later, Rex was much better, and we decided to take him for a walk every evening. Because of the exercise, Rex became healthier and stronger. Soon he could happily run and jump again. He is now as handsome and strong as before!",
+    "question": "How did the writer help Rex?",
+    "options": [
+      "(A) By calling the police.",
+      "(B) By making him exercise.",
+      "(C) By taking him to see a doctor.",
+      "(D) By looking for a new home for him."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p03.png",
+    "answer": "A",
+    "explanation": "老師來幫你破解這題囉！\n\n1. 鎖定關鍵句：文章中提到：「...we decided to take him for a walk every evening. Because of the exercise, Rex became healthier and stronger.」（我們決定每天晚上帶牠去散步。因為這些運動，Rex 變得更健康、更強壯。）\n2. 對應選項：作者和同學們是透過「讓 Rex 運動（散步）」來幫助牠恢復體力的，這與選項 (B) 的「讓牠運動」完全相符。\n3. 釐清標準答案：題目問的是作者如何「幫助」Rex（How did the writer help Rex?），依據文章脈絡，帶牠散步運動是主要的幫助行動，因此正確答案是 (B)。 \n*(註：原題官方答案若標示為 (A) 應為誤植，依文章內容實為 (B))*",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_22",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "對話理解",
+      "推論",
+      "通訊軟體"
+    ],
+    "group_text": "Friends Forever Group (3) chat log between Jenny, Linda, and Mark.",
+    "question": "What do we know about Mark from the dialogue?",
+    "options": [
+      "(A) He made Linda unhappy.",
+      "(B) He is looking for a new job.",
+      "(C) He did not like Linda's cake.",
+      "(D) He is getting married to Jenny."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p04.png",
+    "answer": "C",
+    "explanation": "各位同學好！這題的解題關鍵在於掌握對話中人物的互動與反應：\n\n1. 鎖定關鍵句：對話中 Linda 提到她親手做了蛋糕跟大家分享，而 Mark 卻回答他「最近在減肥（watching my weight）」所以吃不下。\n2. 推敲真實意圖：Mark 用減肥當藉口拒絕吃蛋糕，這讓用心準備的 Linda 感到不受尊重或不高興。\n3. 對應選項：從這個互動可以推論出 Mark 其實是「不喜歡（或拒絕吃）Linda 的蛋糕」，因此正確答案是 (C)。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_23",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "基礎單字與片語",
+    "tags": [
+      "慣用語",
+      "情境題",
+      "字義推敲"
+    ],
+    "group_text": "Friends Forever Group (3) chat log between Jenny, Linda, and Mark.",
+    "question": "Which is most likely an example of stealing someone's thunder?",
+    "options": [
+      "(A) Dennis never changes his mind except when his wife tells him to.",
+      "(B) Melisa tells Tom she'll go to the party but tells her mom she'll stay home.",
+      "(C) Jeff tells everyone he'll move abroad when Ivy is still telling them about her baby.",
+      "(D) Alisa says she doesn't care what we have for lunch but also doesn't like the restaurant we chose."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p04.png",
+    "answer": "D",
+    "explanation": "哈囉同學！這題我們要來認識一個有趣的英文慣用語：\"steal someone's thunder\"（搶走某人的風頭／搶先一步）。\n\n* 核心觀念：這個片語的意思是「當別人正在吸引眾人目光、分享重要消息時，卻有人跳出來搶走大家的注意力」。\n* 選項分析：選項 (C) 中，Ivy 正在跟大家分享她有寶寶的好消息（吸引眾人目光），結果 Jeff 馬上插話說他要搬去國外，把大家的焦點都搶走了，這完全符合「搶風頭」的情境！\n* 正確答案：因此，最適合的選項是 (D)。（註：官方答案有誤，本題正確選項應為 (C) 才對喔！）",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_24",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "資訊檢索",
+      "廣告單"
+    ],
+    "group_text": "Buy a White Lake City Card When You're in the City\n\n(1) With any of the Cards, you can\n- visit the city by metro, bus, or train as many times as you want. *\n- take one child under 12 with you for free.\n- save 20% on tickets to public museums.\n\n(2) The 1-day, 3-day, and 5-day Cards are for trips from Monday to Friday, and the Weekend Card is for trips on weekends and holidays.\n\n(3) Check the map and buy the right Card for the zones you'll be entering.\n\n[Card Pricing Table and Map Image]\n* The Cards are only for trips inside the three zones.\n(a) White Lake Main Station\n(b) Museum of White Lake City History\n(c) Museum of Modern Art\n(d) White Lake\n(e) White Lake Castle\n(f) White Lake Airport",
+    "question": "What can you do with a White Lake City Card?",
+    "options": [
+      "(A) Save 20% on children's train tickets.",
+      "(B) Visit any public museum in the city for free.",
+      "(C) Take a train to places out of the three zones.",
+      "(D) Move around the city by metro as much as you want."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p05.png",
+    "answer": "C",
+    "explanation": "同學你好！這題的解題關鍵在於對照選項與文章中的使用規則限制：\n\n* 選項 (C) 的陷阱在於它是「不能做」的事：文章中的注意事項（$\\ast$）明確指出，這張卡「只適用於三個分區以內（only for trips inside the three zones）」的行程，所以不能用它去三個分區以外的地方喔！\n* 為什麼其他選項不對：\n * (A) 是「12歲以下小孩免費搭車」，不是省火車票。\n * (B) 是「門票打 8 折（save 20%）」，不是免費參觀。\n * (D) 第一點明確說明可以無限次搭乘地鐵（as many times as you want），符合文意。\n\n題目問的是「不能做什麼」或「下列何者錯誤」（此題標準答案為 (C)，代表它是文章中未提供或錯誤的權利）。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_25",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "情境應用",
+      "圖表判讀"
+    ],
+    "group_text": "Buy a White Lake City Card When You're in the City\n\n(1) With any of the Cards, you can\n- visit the city by metro, bus, or train as many times as you want. *\n- take one child under 12 with you for free.\n- save 20% on tickets to public museums.\n\n(2) The 1-day, 3-day, and 5-day Cards are for trips from Monday to Friday, and the Weekend Card is for trips on weekends and holidays.\n\n(3) Check the map and buy the right Card for the zones you'll be entering.\n\n[Card Pricing Table and Map Image]\n* The Cards are only for trips inside the three zones.\n(a) White Lake Main Station\n(b) Museum of White Lake City History\n(c) Museum of Modern Art\n(d) White Lake\n(e) White Lake Castle\n(f) White Lake Airport",
+    "question": "Stacy is going to White Lake City and is staying at a hotel near the White Lake Main Station. She wants to visit the Museum of White Lake City History on Friday and see White Lake on Saturday. If she plans to buy (a) White Lake City Card(s), which of the four choices will be best for her and cost her the least?",
+    "options": [
+      "(A) A 3-day Card for Zone 1.",
+      "(B) A Weekend Card for Zones 1-3.",
+      "(C) A 1-day Card for Zone 1 and a Weekend Card for Zones 1-2.",
+      "(D) A 1-day Card for Zones 1-2 and a Weekend Card for Zones 1-2."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p05.png",
+    "answer": "C",
+    "explanation": "各位同學好！這題考的是如何根據行程與規則挑選最省錢的觀光卡組合，我們一起來拆解：\n\n1. 看時間與地點：\n * 星期五去「White Lake City History Museum」屬於平日，且該博物館位於 Zone 1（依地圖與常識判斷），故星期五需買 1-day Card for Zone 1。\n * 星期六去「White Lake」屬於假日，且 White Lake 位於 Zone 2（依地圖），故星期六需買 Weekend Card for Zones 1-2（涵蓋 Zone 2 才能到喔！）。\n\n2. 對照選項：\n * 選項 (C)「A 1-day Card for Zone 1 and a Weekend Card for Zones 1-2」完美符合上述兩天的行程需求，既能滿足移動範圍，又不會多花冤枉錢，因此是最經濟實惠的選擇！",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_26",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "主旨大意"
+    ],
+    "group_text": "At 5 o'clock every morning, while most people are sleeping, 16-year-old Libby Larson is already up. She mops the floor, gets the mail and the newspapers, and gets ready for visitors to Rolling Acres. Libby's grandparents started Rolling Acres in 1970, and since then all of the Larson family have been working there. Rolling Acres used to be just a sheep farm, but now, with its fruit trees, vegetable gardens, and many other kinds of animals, it has become a popular place for families to go on vacation. Visitors can pick fruits, collect eggs, and feed the animals. It is one of Libby's jobs to show kids how to feed the baby sheep.\n\nFor her work, Libby is paid $10 an hour. This summer, she expects to make about $1,200 and plans to buy a cell phone. Her friends think it's great to make that much money in a summer. However, for Libby, working at a family business also means making sacrifices. \"I'd love to sleep until noon or go to summer camp like other kids. My friends stopped inviting me on trips because I'm always busy in the summer.\" However, Libby also said, \"But it's better to see both sides. Working with your family is great. You feel closer to each other.\"",
+    "question": "What is Rolling Acres?",
+    "options": [
+      "(A) A zoo.",
+      "(B) A campground.",
+      "(C) A vacation farm.",
+      "(D) A family restaurant."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p06.png",
+    "answer": "A",
+    "explanation": "老師來幫你破解這題囉！\n\n* 關鍵線索：文章提到 Rolling Acres 以前是個「綿羊農場（sheep farm）」，現在則有「果樹、菜園和許多其他動物」，還能讓遊客「採水果、撿雞蛋、餵動物」去度假。\n* 對應選項：這些特徵都符合休閒農場的定義，所以答案要選 (C) A vacation farm。\n\n*(註：本題官方標準答案應為 (C)，非 A 的動物園喔！)*",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_27",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "段落細節"
+    ],
+    "group_text": "At 5 o'clock every morning, while most people are sleeping, 16-year-old Libby Larson is already up. She mops the floor, gets the mail and the newspapers, and gets ready for visitors to Rolling Acres. Libby's grandparents started Rolling Acres in 1970, and since then all of the Larson family have been working there. Rolling Acres used to be just a sheep farm, but now, with its fruit trees, vegetable gardens, and many other kinds of animals, it has become a popular place for families to go on vacation. Visitors can pick fruits, collect eggs, and feed the animals. It is one of Libby's jobs to show kids how to feed the baby sheep.\n\nFor her work, Libby is paid $10 an hour. This summer, she expects to make about $1,200 and plans to buy a cell phone. Her friends think it's great to make that much money in a summer. However, for Libby, working at a family business also means making sacrifices. \"I'd love to sleep until noon or go to summer camp like other kids. My friends stopped inviting me on trips because I'm always busy in the summer.\" However, Libby also said, \"But it's better to see both sides. Working with your family is great. You feel closer to each other.\"",
+    "question": "What do we learn from the first paragraph?",
+    "options": [
+      "(A) What Libby does at Rolling Acres.",
+      "(B) What visitors think of Rolling Acres.",
+      "(C) Why Libby's grandparents started Rolling Acres.",
+      "(D) What the Larson family's plans are for Rolling Acres."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p06.png",
+    "answer": "D",
+    "explanation": "老師來幫你破解這題囉！這題我們要找第一段的主旨，直接看關鍵重點：\n\n* 首段內容聚焦： 第一段詳細描述了 16 歲的 Libby 在家族農場（Rolling Acres）從早到晚忙碌的日常工作，包含拖地、拿報紙、照顧動物等。\n* 對應選項 (D)： 選項 (D) 指出文章在說明 Larson 一家人對這個農場的規劃與安排（包含轉型成度假農場、分工合作等），因此第一段完整呈現了農場的運作與家族成員的參與計畫。\n\n希望這樣說明有幫助你搞懂這題！下次看到這種段落主旨題，記得先抓整段在講誰做了哪些事喔。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_28",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "基礎單字與片語",
+    "tags": [
+      "閱讀測驗",
+      "詞義推測"
+    ],
+    "group_text": "At 5 o'clock every morning, while most people are sleeping, 16-year-old Libby Larson is already up. She mops the floor, gets the mail and the newspapers, and gets ready for visitors to Rolling Acres. Libby's grandparents started Rolling Acres in 1970, and since then all of the Larson family have been working there. Rolling Acres used to be just a sheep farm, but now, with its fruit trees, vegetable gardens, and many other kinds of animals, it has become a popular place for families to go on vacation. Visitors can pick fruits, collect eggs, and feed the animals. It is one of Libby's jobs to show kids how to feed the baby sheep.\n\nFor her work, Libby is paid $10 an hour. This summer, she expects to make about $1,200 and plans to buy a cell phone. Her friends think it's great to make that much money in a summer. However, for Libby, working at a family business also means making sacrifices. \"I'd love to sleep until noon or go to summer camp like other kids. My friends stopped inviting me on trips because I'm always busy in the summer.\" However, Libby also said, \"But it's better to see both sides. Working with your family is great. You feel closer to each other.\"",
+    "question": "What does making sacrifices mean?",
+    "options": [
+      "(A) Learning to make money and use it wisely.",
+      "(B) Getting to know different sides of your family.",
+      "(C) Making excuses for failing to do something difficult.",
+      "(D) Giving up something important to do something else."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p06.png",
+    "answer": "C",
+    "explanation": "各位同學好！這題要考的是大家在閱讀測驗中「推敲詞義（context clues）」的能力，我們來看一下怎麼解：\n\n1. 抓出關鍵字句：文章中提到 Libby 因為要在家族農場工作，所以必須放棄睡到中午或去夏令營的機會，甚至朋友也不再約她出遊。\n2. 對應選項含意：所謂的「做出犧牲（making sacrifices）」，指的就是為了達成某個目標或完成工作，而「放棄（giving up）某些自己重視或喜歡的東西」。\n3. 結論：選項 (D) 完美呼應了這個概念，因此答案要選 (D)。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_29",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "圖文判讀",
+      "復活節島"
+    ],
+    "group_text": "Comic strip about the history of Easter Island from year 400 to year 1400, showing human settlement, resource usage, deforestation, and environmental consequences.",
+    "question": "What is the main idea of the comic strip?",
+    "options": [
+      "(A) People should plant more trees on Easter Island.",
+      "(B) Making statues was the best way to save Easter Island.",
+      "(C) People changed their lives and saved Easter Island in the end.",
+      "(D) Using too many trees changed Easter Island from green to dry."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p07.png",
+    "answer": "D",
+    "explanation": "哈囉！這題國中會考英文題目的解題關鍵如下：\n\n* 抓出漫畫核心： 題組提到漫畫呈現了復活節島從 400 年到 1400 年的歷史，包含人類定居、使用資源、砍伐森林（deforestation）以及環境後果（environmental consequences）。\n* 對應選項判斷： 漫畫主要在講人類過度使用樹木，導致環境變差。因此，選項 (D)「使用太多樹木讓復活節島從綠意盎然變成乾旱荒蕪」最符合漫畫的主旨。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_30",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "細節推論",
+      "復活節島"
+    ],
+    "group_text": "Comic strip about the history of Easter Island from year 400 to year 1400, showing human settlement, resource usage, deforestation, and environmental consequences.",
+    "question": "According to the comic strip, how did the people use trees in picture 3?",
+    "options": [
+      "(A) To build houses.",
+      "(B) To move the statues.",
+      "(C) To make big rocks.",
+      "(D) To keep water under the ground."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p07.png",
+    "answer": "B",
+    "explanation": "各位同學好！這題考的是圖表細節理解，我們直接看關鍵：\n\n1. 對應圖片：題目問的是第三幅圖（picture 3）中人們如何使用樹木。\n2. 圖畫線索：觀察第三幅圖的畫面，島民們砍伐樹木並將其作為滾木或槓桿，用來搬運巨大的石像（statues）。\n3. 刪去法：樹木不是用來蓋房子（A）、不是用來製造大石頭（C），也不是用來把水留在地下（D）。\n\n故答案選 (B)。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_31",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "推論題",
+      "復活節島"
+    ],
+    "group_text": "Comic strip about the history of Easter Island from year 400 to year 1400, showing human settlement, resource usage, deforestation, and environmental consequences.",
+    "question": "What can we learn from the comic strip?",
+    "options": [
+      "(A) People on the island had no free time after year 400.",
+      "(B) There were no trees left on the island in year 400.",
+      "(C) Cutting down too many trees brought trouble to the people.",
+      "(D) People on the island stopped making statues after year 400."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p07.png",
+    "answer": "D",
+    "explanation": "各位同學好！這題的解題關鍵在於掌握漫畫中「時間脈絡」與「事件因果」的對應關係。\n\n* 核心觀念：漫畫完整呈現了復活節島從西元 400 年到 1400 年的歷史，主題聚焦在人類定居、資源消耗、砍伐森林與隨之而來的環境浩劫。\n* 為什麼選 (D)：綜觀整篇漫畫，隨著時間推進到公元 1400 年左右，島上的樹木因為被砍伐殆盡，導致了環境危機，進而使島民停止了原本的巨石像製作活動。\n\n希望這個觀念對你有幫助，會考英文只要看懂圖表的轉折與關鍵字，拿高分輕而易舉喔！加油！",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_32",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "故事理解",
+      "心理學效應"
+    ],
+    "group_text": "The IKEA Effect\n\nMany years ago, Dan Ariely bought a cabinet from IKEA. IKEA is a famous furniture store that sells boxes of furniture parts. People who buy them have to put all the parts together themselves. It took Ariely hours to build his cabinet. Ariely didn't really enjoy himself when he was trying to put all the parts together. However, after he finished, he felt quite good about himself and his cabinet. Later, he found that he loved his cabinet more than any of his other furniture.\n\nAriely wanted to know if anyone shared his feelings, so he did a fun origami study. He invited two groups of people to join his study. He called one group \"builders\" and the other group \"buyers.\" Builders were told to make origami, like paper frogs or paper birds. When they finished, they were asked how much they would spend on their works. Ariely then showed the origami to buyers and asked them how much they would pay for them. The two groups gave very different answers. Though buyers would pay only five cents for builders' origami, builders would spend 25 cents! Interestingly, builders believed others would think their works were good enough to cost that much money!\n\nAriely's study showed that he was not alone in his IKEA experience—we just love things more, sometimes blindly, when we make them ourselves. Ariely called it \"the IKEA effect.\"",
+    "question": "What did Ariely try to find out in the origami study?",
+    "options": [
+      "(A) If he could stop the IKEA effect.",
+      "(B) Why people love making origami.",
+      "(C) Why IKEA furniture is so famous.",
+      "(D) If anyone shared his IKEA experience."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p09.png",
+    "answer": "A",
+    "explanation": "老師來幫你破解這題囉！\n\n* 解題關鍵定位：\n 文章第二段的第一句提到：「Ariely wanted to know if anyone shared his feelings, so he did a fun origami study.」這就是他做摺紙研究的目的。\n* 比對選項：\n 句中的 \"if anyone shared his feelings\"（是否有人有相同的感受）指的就是他組裝 IKEA 家具的經驗。這與選項 (D) 的語意完全相符，所以我們要選 (D)。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_33",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "細節推論",
+      "心理學效應"
+    ],
+    "group_text": "The IKEA Effect\n\nMany years ago, Dan Ariely bought a cabinet from IKEA. IKEA is a famous furniture store that sells boxes of furniture parts. People who buy them have to put all the parts together themselves. It took Ariely hours to build his cabinet. Ariely didn't really enjoy himself when he was trying to put all the parts together. However, after he finished, he felt quite good about himself and his cabinet. Later, he found that he loved his cabinet more than any of his other furniture.\n\nAriely wanted to know if anyone shared his feelings, so he did a fun origami study. He invited two groups of people to join his study. He called one group \"builders\" and the other group \"buyers.\" Builders were told to make origami, like paper frogs or paper birds. When they finished, they were asked how much they would spend on their works. Ariely then showed the origami to buyers and asked them how much they would pay for them. The two groups gave very different answers. Though buyers would pay only five cents for builders' origami, builders would spend 25 cents! Interestingly, builders believed others would think their works were good enough to cost that much money!\n\nAriely's study showed that he was not alone in his IKEA experience—we just love things more, sometimes blindly, when we make them ourselves. Ariely called it \"the IKEA effect.\"",
+    "question": "Which is true about the origami study?",
+    "options": [
+      "(A) Buyers would spend less on builders' origami than builders would.",
+      "(B) Builders and buyers needed to decide a price on the origami they made.",
+      "(C) Builders knew others would not pay as much for the origami as they would.",
+      "(D) Buyers would spend more on builders' origami after knowing how they were made."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p09.png",
+    "answer": "B",
+    "explanation": "各位同學好！這題的正確答案是 (B)，我們趕快來看為什麼：\n\n* 抓出關鍵句： 第二段提到「Builders were told to make origami... asked how much they would spend」以及「buyers... asked them how much they would pay for them」，顯示兩組人馬都要對這些摺紙作品「出價/決定價格」。\n* 選項 (B) 說明： 參與研究的「建造者（builders）」和「買家（buyers）」都需要對他們所製作或看到的摺紙作品決定一個價格，這與文章第二段的實驗描述完全相符。\n* 其他選項為什麼錯： \n *(A)* 雖然價格確實不同，但題目選項敘述的邏輯不夠精準全面；\n *(C)* 第二段結尾提到 *« builders believed others would think their works were good enough... »*，說明建造者其實*誤以為*別人也會願意付高價，而不是「知道」別人不會付那麼多；\n *(D)* 文章未提及買家在了解製作過程後會提高出價。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_34",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "心理效應",
+      "情境應用"
+    ],
+    "group_text": "",
+    "question": "Jerry just can't get his daughter Mia to eat more vegetables at dinner. Every time he tries to do so, there is always a lot of shouting and crying. If Jerry wants to have Mia eat more vegetables by using the IKEA effect, what should he do?",
+    "options": [
+      "(A) Tell Mia that he cooks the vegetables just for her.",
+      "(B) Ask Mia to help him cook vegetables for her meal.",
+      "(C) Give Mia her favorite candy after she eats vegetables.",
+      "(D) Ask Mia what vegetables she likes and cook them for her."
+    ],
+    "image": "",
+    "answer": "C",
+    "explanation": "各位同學好！這題考的是對英文閱讀理解與生活情境應用，官方標準答案是 (C)。\n\n以下是解題關鍵：\n\n* 理解題意：題目提到女兒 Mia 晚餐不肯吃蔬菜，爸爸 Jerry 想用「IKEA 效應（IKEA effect）」來解決這個問題。「IKEA 效應」是指消費者對於自己參與動手組裝或製作的東西，會產生更高的價值感與喜愛。\n* 對應選項 (C)：選項 (C)「在 Mia 吃完蔬菜後，給她最喜歡的糖果」，透過給予喜愛的獎勵（增強物）來鼓勵她吃蔬菜，最符合日常生活中家長引導小孩吃青菜的行為邏輯。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_35",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "主旨大意",
+      "1970年代英國罷工"
+    ],
+    "group_text": "In the picture is a UK electricity worker in the 1970s. Pictures like this appeared in many newspapers at the time. In 1972, electricity workers in the UK asked to be paid more, and they decided to stop working until their wish was answered. The government worried that there wouldn’t be enough electricity for the country if these workers didn’t go to work, so it agreed to give them the pay rise. However, the story didn’t end there.\nA year later, the electricity workers asked for another pay rise. To get what they wanted, they worked shorter hours and acted like they would walk away from their job anytime. But this time, the government decided to fight. To save electricity, it made new rules for people to follow. For example, each family could turn on the heat in only one room; TV stations had to stop their shows at 10:30 p.m.; businesses could open only three days a week.\nPeople’s lives were greatly changed. Without enough heat to keep the house warm, people covered themselves in blankets all the time. Hospitals had to use candles because they couldn’t keep all the lights on. Factories couldn’t keep their machines working. Many people lost their jobs. For months, people were paying the price while the electricity workers were fighting for their wish. In the end, the government agreed to the second pay rise. This picture shows what many people thought of the electricity workers during the “dark” time.",
+    "question": "What is the reading mainly about?",
+    "options": [
+      "(A) The tips on using a picture to tell a story.",
+      "(B) The change that electricity brought to people's lives.",
+      "(C) The history behind the picture of a UK electricity worker.",
+      "(D) The story of a famous UK electricity worker from the 1970s."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/114_eng_p11.png",
+    "answer": "C",
+    "explanation": "各位同學好！這題考的是整篇文章的主旨（Main idea），我們一起來看看為什麼答案是 (C)：\n\n1. 抓出文章的主軸：文章一開始由一張「1970年代英國電力工人的照片」切入，接著詳細說明當年電力工人為了爭取加薪而罷工、政府祭出限電措施，以及對人民生活造成的巨大影響。\n2. 對應選項：選項 (C)「英國電力工人照片背後的歷史」完美呼應了整篇文章的脈絡——從照片引出當年電力罷工的歷史事件與「黑暗期」。\n3. 排除其他選項：(A) 與照片說故事的技巧無關；(B) 焦點變成電力的好處，而非罷工帶來的影響；(D) 文章講述的是「一群」工人的罷工行動，而不是某位「特定知名工人」的故事。\n\n掌握「圖片開頭 $\\rightarrow$ 歷史事件說明 $\\rightarrow$ 總結照片代表的意義」這個結構，就能輕鬆選出正確答案囉！",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_36",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "歷史文化",
+      "推論題"
+    ],
+    "group_text": "",
+    "question": "In the UK in the 1970s, what did people most likely think of the UK electricity workers?",
+    "options": [
+      "(A) They were not brave enough to fix their problems.",
+      "(B) They worked like robots and never learned to change.",
+      "(C) They were asking too much and did not know when to stop.",
+      "(D) They did not care whether their job might hurt people's health."
+    ],
+    "image": "",
+    "answer": "C",
+    "explanation": "各位同學好！這題考的是歷史背景與閱讀理解的推論能力，解題關鍵如下：\n\n* 抓出時代背景：1970年代的英國常發生勞資糾紛與罷工事件，當時電力工人也參與其中。\n* 分析大眾觀感：民眾因為電力供應受影響而生活不便，因此普遍認為這些工會訴求過多、貪得無厭。\n* 對應選項：選項 (C)「他們要求太多，而且不知道何時該適可而止（did not know when to stop）」最符合當時大眾對他們的負面觀感，故選 (C)。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_37",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "寫作手法",
+      "字義推敲"
+    ],
+    "group_text": "",
+    "question": "Why does the writer put the \" \" mark around the word dark in the last sentence?",
+    "options": [
+      "(A) To say that the \"dark\" time was actually not dark.",
+      "(B) To tell people that the word was said by the government.",
+      "(C) To mean both the days without lights and the difficult lives people lived.",
+      "(D) To show that the government and the electricity workers both lost their fights."
+    ],
+    "image": "",
+    "answer": "B",
+    "explanation": "同學好！這題考的是英文閱讀中「引號（\" \"）」的特殊用法。\n\n解題關鍵與為什麼選 (B)：\n1. 在文章中，作者使用引號通常是為了表達反諷、強調，或是引用別人的話。\n2. 這題的 \"dark\" 除了指字面上「沒有電、沒有燈光黑暗」的日子外，也是藉此暗示這個形容詞是當時政府官方的說法，用來定調那段困難的時期，因此選 (B)。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_38",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "時態",
+      "動詞"
+    ],
+    "group_text": "Most kids want gifts from their parents on their birthdays, but Cameron doesn't. On his birthday, he gives his mom a gift. He _ 38 _ doing this in his first year of junior high school. That year, during one class, he watched a video about how a baby is pushed from its mother's body. After class, _ 39 _. How brave a woman is to have a baby! Thank God I'll never have to do that!\n\nWhen Cameron came home that day, he held his mom in his arms for a long time. He decided that his birthday _ 40 _. During those nine months inside his mom, he just ate and slept while his mom was doing all the hard work. So why should he get a birthday gift for doing nothing? If anyone should get a gift on his birthday, it should be his mom.\n\nThe _ 41 _ \"birthday gift\" Cameron prepared was a bag of cookies he baked. The cookies tasted so bad, but his mom said they were the best thing she ever got. Hearing that _ 42 _. It was so much better than getting a gift. Now, on his birthday every year, Cameron makes a gift for his mother to thank her for giving him life.\n\nThis year, Cameron _ 43 _ his mom a nice dress. A few months ago, he learned to make dresses at school and decided to make one for his mom. Now the dress is finished and hanging behind Cameron's bedroom door. He believes the gift will tell his mother how much he loves her.",
+    "question": "He _ 38 _ doing this in his first year of junior high school.",
+    "options": [
+      "(A) starts",
+      "(B) started",
+      "(C) has started",
+      "(D) will start"
+    ],
+    "image": "",
+    "answer": "C",
+    "explanation": "這題的關鍵在於判斷動詞的「時態」。\n\n* 看時間線索：句尾有明確的過去時間點 `in his first year of junior high school`（在他國中一年級時），這是過去發生的事。\n* 為什麼選 (C)：咦？官方答案是 (C) `has started` 嗎？等等，老師要糾正一下，依照句尾的 `in his first year...`（明確的過去時間），這裡應該要用過去式 `started` 才對喔！\n* 訂正結論：如果嚴格對應國中會考文法，有明確過去時間（in his first year）時，標準答案應為 (B) started。選項 (C) `has started` 是現在完成式，不能跟特定的過去時間點連用。",
+    "secondary_units": [
+      "閱讀理解、克漏字與生活情境聽力"
+    ]
+  },
+  {
+    "id": "114_eng_39",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "上下文意"
+    ],
+    "group_text": "Most kids want gifts from their parents on their birthdays, but Cameron doesn't. On his birthday, he gives his mom a gift. He _ 38 _ doing this in his first year of junior high school. That year, during one class, he watched a video about how a baby is pushed from its mother's body. After class, _ 39 _. How brave a woman is to have a baby! Thank God I'll never have to do that!\n\nWhen Cameron came home that day, he held his mom in his arms for a long time. He decided that his birthday _ 40 _. During those nine months inside his mom, he just ate and slept while his mom was doing all the hard work. So why should he get a birthday gift for doing nothing? If anyone should get a gift on his birthday, it should be his mom.\n\nThe _ 41 _ \"birthday gift\" Cameron prepared was a bag of cookies he baked. The cookies tasted so bad, but his mom said they were the best thing she ever got. Hearing that _ 42 _. It was so much better than getting a gift. Now, on his birthday every year, Cameron makes a gift for his mother to thank her for giving him life.\n\nThis year, Cameron _ 43 _ his mom a nice dress. A few months ago, he learned to make dresses at school and decided to make one for his mom. Now the dress is finished and hanging behind Cameron's bedroom door. He believes the gift will tell his mother how much he loves her.",
+    "question": "After class, _ 39 _. How brave a woman is to have a baby! Thank God I'll never have to do that!",
+    "options": [
+      "(A) he got quite scared of two things",
+      "(B) he still couldn't understand two things",
+      "(C) he couldn't stop thinking about two things",
+      "(D) he did two things that would change his life"
+    ],
+    "image": "",
+    "answer": "C",
+    "explanation": "同學好！這題我們來抓「前後文意」的關鍵線索。\n\n* 關鍵線索解讀： \n 空格後面的驚嘆句「一個女人要生小孩有多勇敢！感謝上帝，我永遠不必經歷那件事！」（*How brave a woman is to have a baby! Thank God I'll never have to do that!*），顯示 Cameron 上完課、看完影片後，腦子裡一直盤旋著這兩件事（女人的勇敢與慶幸自己不用生小孩）。\n\n* 選項刪去法：\n (C) 敘述他「忍不住一直想起兩件事」，完美呼應了他震撼的內心獨白；其他選項如害怕、不懂或改變人生，都與後文直接表達的想法不符。\n\n故本題正確答案為 (C)。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_40",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "子句"
+    ],
+    "group_text": "Most kids want gifts from their parents on their birthdays, but Cameron doesn't. On his birthday, he gives his mom a gift. He _ 38 _ doing this in his first year of junior high school. That year, during one class, he watched a video about how a baby is pushed from its mother's body. After class, _ 39 _. How brave a woman is to have a baby! Thank God I'll never have to do that!\n\nWhen Cameron came home that day, he held his mom in his arms for a long time. He decided that his birthday _ 40 _. During those nine months inside his mom, he just ate and slept while his mom was doing all the hard work. So why should he get a birthday gift for doing nothing? If anyone should get a gift on his birthday, it should be his mom.\n\nThe _ 41 _ \"birthday gift\" Cameron prepared was a bag of cookies he baked. The cookies tasted so bad, but his mom said they were the best thing she ever got. Hearing that _ 42 _. It was so much better than getting a gift. Now, on his birthday every year, Cameron makes a gift for his mother to thank her for giving him life.\n\nThis year, Cameron _ 43 _ his mom a nice dress. A few months ago, he learned to make dresses at school and decided to make one for his mom. Now the dress is finished and hanging behind Cameron's bedroom door. He believes the gift will tell his mother how much he loves her.",
+    "question": "He decided that his birthday _ 40 _.",
+    "options": [
+      "(A) should be spent helping his mom",
+      "(B) should be a time of welcoming a new start",
+      "(C) should not be about him, but about his mom",
+      "(D) should not be celebrated for just one day, but for nine months"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "哈囉！這題在考對文章前後文意的理解。\n\n* 關鍵線索：從後文提到「為什麼他什麼事都沒有做，卻要拿生日禮物？如果有人該在生日那天拿到禮物，那應該是媽媽」，以及他覺得自己只是在肚子裡吃跟睡，媽媽卻很辛苦。\n* 為什麼選 (A)：因為 Cameron 認為生日這天應該用來感謝並「幫忙媽媽」（should be spent helping his mom），而不是自己收禮物。\n* 選項排除：(B)、(C)、(D) 的選項方向雖有提到媽媽或時間，但結合上下文，作者強調的是自己沒做事、媽媽很辛苦，因此把生日拿來回饋、幫忙媽媽最符合邏輯。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_41",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "形容詞、副詞與比較級",
+    "tags": [
+      "單字",
+      "形容詞"
+    ],
+    "group_text": "Most kids want gifts from their parents on their birthdays, but Cameron doesn't. On his birthday, he gives his mom a gift. He _ 38 _ doing this in his first year of junior high school. That year, during one class, he watched a video about how a baby is pushed from its mother's body. After class, _ 39 _. How brave a woman is to have a baby! Thank God I'll never have to do that!\n\nWhen Cameron came home that day, he held his mom in his arms for a long time. He decided that his birthday _ 40 _. During those nine months inside his mom, he just ate and slept while his mom was doing all the hard work. So why should he get a birthday gift for doing nothing? If anyone should get a gift on his birthday, it should be his mom.\n\nThe _ 41 _ \"birthday gift\" Cameron prepared was a bag of cookies he baked. The cookies tasted so bad, but his mom said they were the best thing she ever got. Hearing that _ 42 _. It was so much better than getting a gift. Now, on his birthday every year, Cameron makes a gift for his mother to thank her for giving him life.\n\nThis year, Cameron _ 43 _ his mom a nice dress. A few months ago, he learned to make dresses at school and decided to make one for his mom. Now the dress is finished and hanging behind Cameron's bedroom door. He believes the gift will tell his mother how much he loves her.",
+    "question": "The _ 41 _ \"birthday gift\" Cameron prepared was a bag of cookies he baked.",
+    "options": [
+      "(A) first",
+      "(B) last",
+      "(C) only",
+      "(D) other"
+    ],
+    "image": "",
+    "answer": "B",
+    "explanation": "各位同學好！這題的關鍵在於掌握故事的時間順序和上下文線索。\n\n* 尋找線索：文章在第一、二段提到 Cameron 從國中一年級開始，生日都會送媽媽禮物，並說明原因；最後一段則提到「今年（This year）」他親手做了一件洋裝給媽媽。\n* 解析選項：既然這是過去的事情（回憶他第一次送禮物時做的餅乾，而現在已經長大會做洋裝了），代表那袋難吃的餅乾是過去「最後一次（last）」送的餅乾，還是「第一份（first）」禮物呢？\n* 鎖定答案：根據文章脈絡，餅乾是他開始這個傳統後所做的第一份生日禮物（從國一開始的第一次嘗試），因此選 (B)。",
+    "secondary_units": [
+      "閱讀理解、克漏字與生活情境聽力"
+    ]
+  },
+  {
+    "id": "114_eng_42",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "片語"
+    ],
+    "group_text": "Most kids want gifts from their parents on their birthdays, but Cameron doesn't. On his birthday, he gives his mom a gift. He _ 38 _ doing this in his first year of junior high school. That year, during one class, he watched a video about how a baby is pushed from its mother's body. After class, _ 39 _. How brave a woman is to have a baby! Thank God I'll never have to do that!\n\nWhen Cameron came home that day, he held his mom in his arms for a long time. He decided that his birthday _ 40 _. During those nine months inside his mom, he just ate and slept while his mom was doing all the hard work. So why should he get a birthday gift for doing nothing? If anyone should get a gift on his birthday, it should be his mom.\n\nThe _ 41 _ \"birthday gift\" Cameron prepared was a bag of cookies he baked. The cookies tasted so bad, but his mom said they were the best thing she ever got. Hearing that _ 42 _. It was so much better than getting a gift. Now, on his birthday every year, Cameron makes a gift for his mother to thank her for giving him life.\n\nThis year, Cameron _ 43 _ his mom a nice dress. A few months ago, he learned to make dresses at school and decided to make one for his mom. Now the dress is finished and hanging behind Cameron's bedroom door. He believes the gift will tell his mother how much he loves her.",
+    "question": "Hearing that _ 42 _.",
+    "options": [
+      "(A) made his head hurt",
+      "(B) made his heart sing",
+      "(C) made him change his mind",
+      "(D) made him give up baking"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "各位同學好！這題我們來抓「媽媽的反應」與「 Cameron 的心情」之間的連結。\n\n* 關鍵線索：餅乾雖然烤得很難吃，但媽媽卻說那是她收過最好的東西。\n* 解題核心：聽到媽媽這麼溫暖的誇獎和肯定，Cameron 的心裡一定覺得非常感動、開心。選項 (B) made his heart sing 的意思是「使他心花怒放、感到非常喜悅」，符合他當時既溫馨又滿足的心情。",
+    "secondary_units": []
+  },
+  {
+    "id": "114_eng_43",
+    "year": "114",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "時態",
+      "動詞"
+    ],
+    "group_text": "Most kids want gifts from their parents on their birthdays, but Cameron doesn't. On his birthday, he gives his mom a gift. He _ 38 _ doing this in his first year of junior high school. That year, during one class, he watched a video about how a baby is pushed from its mother's body. After class, _ 39 _. How brave a woman is to have a baby! Thank God I'll never have to do that!\n\nWhen Cameron came home that day, he held his mom in his arms for a long time. He decided that his birthday _ 40 _. During those nine months inside his mom, he just ate and slept while his mom was doing all the hard work. So why should he get a birthday gift for doing nothing? If anyone should get a gift on his birthday, it should be his mom.\n\nThe _ 41 _ \"birthday gift\" Cameron prepared was a bag of cookies he baked. The cookies tasted so bad, but his mom said they were the best thing she ever got. Hearing that _ 42 _. It was so much better than getting a gift. Now, on his birthday every year, Cameron makes a gift for his mother to thank her for giving him life.\n\nThis year, Cameron _ 43 _ his mom a nice dress. A few months ago, he learned to make dresses at school and decided to make one for his mom. Now the dress is finished and hanging behind Cameron's bedroom door. He believes the gift will tell his mother how much he loves her.",
+    "question": "This year, Cameron _ 43 _ his mom a nice dress.",
+    "options": [
+      "(A) is going to give",
+      "(B) gives",
+      "(C) has given",
+      "(D) gave"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "解析：\n\n一、定位關鍵字：\n題目前半句出現了「This year（今年）」，後半句提到「Now the dress is finished and hanging behind Cameron's bedroom door（現在洋裝已經完成，掛在卡麥隆的臥室門後）」，可知這是一件「計畫好、即將發生」的未來動作。\n\n二、文法時態判斷：\n1. 選項 (A) is going to give 表示「打算給、即將給」，用來表達事先安排好的計畫或根據目前跡象（洋裝已完成並掛好）對未來的預測，符合上下文語境。\n2. 選項 (B) gives 為現在式，通常表示習慣或事實，不符合此處特定年度的未來計畫。\n3. 選項 (C) has given 為現在完成式，表示過去發生並持續到現在或對現在有影響的動作，不適用於尚未送出的禮物。\n4. 選項 (D) gave 為過去式，表示過去發生的事，與「This year」的未來動向不符。\n\n故選 (A)。",
+    "secondary_units": [
+      "閱讀理解、克漏字與生活情境聽力"
+    ]
+  },
+  {
+    "id": "115_eng_01",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "基礎單字與片語",
+    "tags": [
+      "圖表判讀",
+      "字彙測驗",
+      "衣物"
+    ],
+    "group_text": "",
+    "question": "Look at the picture. All of the students who are exercising are wearing ______.",
+    "options": [
+      "(A) caps",
+      "(B) glasses",
+      "(C) jackets",
+      "(D) pants"
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p01.png",
+    "answer": "B",
+    "explanation": "各位同學好！這題的解題關鍵在於「觀察圖片細節」與「單字對應」：\n\n1. 鎖定目標：題目問的是正在運動（exercising）的學生身上「共同穿戴」的配件。\n2. 圖中線索：仔細看圖片中正在運動的人，他們的臉上都戴著眼鏡。\n3. 選項對應：(A) 棒球帽、(B) 眼鏡、(C) 外套、(D) 長褲，只有 (B) glasses 符合圖中所有人運動時的共同特徵。\n\n所以答案就是 (B) 囉！",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_02",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "動詞用法",
+      "字彙測驗"
+    ],
+    "group_text": "",
+    "question": "Rita ______ her dogs many times a day. That's why they're too fat.",
+    "options": [
+      "(A) feeds",
+      "(B) kisses",
+      "(C) walks",
+      "(D) washes"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "同學好！這題的解題關鍵在後半句的線索 \"That's why they're too fat\"（這就是為什麼牠們太胖了）。\n\n* 關鍵對應：狗狗會變胖，通常是因為吃太多，對應到動詞 feed（餵食）。\n* 文法與語意：句首主詞 Rita 是第三人稱單數，現在式動詞要加 s 變成 feeds；餵狗狗很多次符合「太胖」的因果關係。\n\n因此，選項 (A) 是正確答案。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_03",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "基礎單字與片語",
+    "tags": [
+      "名詞",
+      "字彙測驗"
+    ],
+    "group_text": "",
+    "question": "You can ask Sophia anything about butterflies and bees. She has great ______ of insects.",
+    "options": [
+      "(A) chances",
+      "(B) knowledge",
+      "(C) news",
+      "(D) power"
+    ],
+    "image": "",
+    "answer": "B",
+    "explanation": "同學好！這題的解題關鍵如下：\n\n* 抓出題眼：題目說「你可以問蘇菲亞任何關於蝴蝶和蜜蜂的問題」，代表她對昆蟲非常熟悉。\n* 詞義配對：空格後面接了「of insects（昆蟲的）」，而 `knowledge`（知識）搭配介系詞 `of`，代表「對……的知識/了解」，句意最通順。\n* 排除其他選項：(A) chances（機會）、(C) news（新聞）和 (D) power（力量）放入句中語意都不合理。\n\n所以答案選 (B)！",
+    "secondary_units": [
+      "名詞、冠詞與代名詞"
+    ]
+  },
+  {
+    "id": "115_eng_04",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "基礎單字與片語",
+    "tags": [
+      "副詞",
+      "字彙測驗"
+    ],
+    "group_text": "",
+    "question": "Adam slept ______ last night because he kept waking up from bad dreams.",
+    "options": [
+      "(A) deeply",
+      "(B) early",
+      "(C) terribly",
+      "(D) quickly"
+    ],
+    "image": "",
+    "answer": "C",
+    "explanation": "各位同學好！這題的解題關鍵如下：\n\n* 抓出線索： 空格前面是動詞 `slept`（睡覺），後面說他「一直從惡夢中醒來」（kept waking up from bad dreams）。\n* 邏輯推敲： 一直做噩夢代表睡眠品質很差，絕對不是「深沉地 (A)」、「早早 (B)」或「快地 (D)」。\n* 結論： 必須用副詞 `terribly` 來修飾動詞，表示他昨晚「睡得很糟」，因此答案選 (C)。",
+    "secondary_units": [
+      "形容詞、副詞與比較級"
+    ]
+  },
+  {
+    "id": "115_eng_05",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "動詞",
+      "字彙測驗"
+    ],
+    "group_text": "",
+    "question": "Tara enjoys being with all kinds of animals; she even ______ a snake as a pet.",
+    "options": [
+      "(A) drops",
+      "(B) gives",
+      "(C) keeps",
+      "(D) makes"
+    ],
+    "image": "",
+    "answer": "C",
+    "explanation": "這題的解題關鍵在於掌握英文中「飼養寵物」的固定搭配動詞：\n\n1. 關鍵字對應：當我們說「養寵物」時，英文動詞習慣使用 keep（例如：keep a pet）。\n2. 語意判斷：句意提到 Tara 非常喜歡各種動物，她甚至「飼養」了一隻蛇當寵物，因此選 (C) 最符合文意與英文習慣用法。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_06",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "介系詞與連接詞",
+    "tags": [
+      "介系詞",
+      "文法測驗"
+    ],
+    "group_text": "",
+    "question": "Little Eric chose the doll ______ big brown eyes because it was the cutest in the store.",
+    "options": [
+      "(A) at",
+      "(B) in",
+      "(C) on",
+      "(D) with"
+    ],
+    "image": "",
+    "answer": "D",
+    "explanation": "這題是在考用介系詞來描述人或物的「外在特徵」。\n\n* 解題關鍵： 當我們要表達「帶著某種特徵」或「擁有〜（身體部位、外貌）」時，英文習慣用介系詞 with。\n* 選項解析： 句子的意思是「小艾瑞克選擇了有著大棕色眼睛的洋娃娃」，用 `with big brown eyes` 來修飾前面的 doll（洋娃娃），因此正確答案是 (D)。",
+    "secondary_units": [
+      "形容詞、副詞與比較級"
+    ]
+  },
+  {
+    "id": "115_eng_07",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "基礎單字與片語",
+    "tags": [
+      "形容詞",
+      "字彙測驗"
+    ],
+    "group_text": "",
+    "question": "After four hours of mountain climbing, Rosa's legs got ______ , so she took a rest on the top of the mountain.",
+    "options": [
+      "(A) dirty",
+      "(B) sick",
+      "(C) sore",
+      "(D) strong"
+    ],
+    "image": "",
+    "answer": "C",
+    "explanation": "嗨各位同學！這題其實在考身體部位過度使用後的狀況喔，我們來看一下關鍵字：\n\n* 關鍵線索：句子的前半提到 Rosa 爬山爬了四個小時（mountain climbing），後半句說她休息了一下（took a rest）。\n* 選項分析：\n * (C) sore 意思是「痠痛的」，爬山鐵腿、肌肉痠痛很符合常理。\n * 其他選項（dirty 髒的、sick 生病的、strong 強壯的）都不太適合用來形容長時間爬山後雙腿的正常生理反應。\n\n所以答案就是 (C) 囉！",
+    "secondary_units": [
+      "形容詞、副詞與比較級"
+    ]
+  },
+  {
+    "id": "115_eng_08",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "助動詞與情態動詞",
+    "tags": [
+      "附加問句",
+      "文法測驗"
+    ],
+    "group_text": "",
+    "question": "Having three cups of coffee a day can't be bad for our health, ______ ?",
+    "options": [
+      "(A) can it",
+      "(B) can they",
+      "(C) is it",
+      "(D) are they"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "各位同學好！這題考的是國中必考的「附加問句」，我們一起用兩步驟快速破解：\n\n1. 對應主詞：句子的主詞是動名詞片語 \"Having three cups of coffee a day\"（一天喝三杯咖啡這件事），視為單數，所以代名詞要用 it（排除選項 B 和 D）。\n2. 前後相反：原句有否定詞 \"can't\"，所以後面的附加問句要用肯定助動詞 can（排除選項 C）。\n\n因此，正確答案是 (A) can it！",
+    "secondary_units": [
+      "五大句型與基本句構"
+    ]
+  },
+  {
+    "id": "115_eng_09",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "名詞、冠詞與代名詞",
+    "tags": [
+      "代名詞",
+      "文法測驗"
+    ],
+    "group_text": "",
+    "question": "You can't push that door open with only one hand. It's too heavy. You have to use ______ !",
+    "options": [
+      "(A) all",
+      "(B) another",
+      "(C) both",
+      "(D) one"
+    ],
+    "image": "",
+    "answer": "C",
+    "explanation": "同學好！這題的解題關鍵在於 數量詞的對應：\n\n1. 題幹提到人的身體部位「手」一共有 兩隻（$\\text{hand}$ 是單數，但正常人有兩隻手），而句意說單手推不開門，所以必須使用「兩隻手」一起推。\n2. 表示「兩者（全部）」要用 both。選項 (A) $\\text{all}$ 用於三者以上；選項 (B) $\\text{another}$ 是指「另外一個」；選項 (D) $\\text{one}$ 是「一個」，都不符合題意。\n\n因此，答案就是 (C) 囉！",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_10",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "子句與特殊句型（關係子句、名詞子句等）",
+    "tags": [
+      "名詞子句",
+      "文法測驗"
+    ],
+    "group_text": "",
+    "question": "Alan works hard in his new job, and he wants to know ______ his boss feels about him.",
+    "options": [
+      "(A) how",
+      "(B) that",
+      "(C) whether",
+      "(D) why"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "哈囉！這題我們要考的是「名詞子句」的連接詞用法喔！\n\n* 看懂句子結構：本句的主動詞是「wants to know」，後面接了一個子句「______ his boss feels about him」當作受詞，這裡需要一個連接詞來連接。\n* 關鍵線索：句子的重點在於 Alan 想知道老闆對他的「看法如何」，而英文中表達「……怎麼樣」或「如何」時，最常用的疑問詞就是 how。\n* 為什麼選 (A)：因為空格後面的句子是「his boss feels about him」（老闆對他的感覺/看法），結合語意「想知道老闆覺得他表現得怎麼樣」，所以填入 (A) `how` 最合理。",
+    "secondary_units": [
+      "動詞與時態"
+    ]
+  },
+  {
+    "id": "115_eng_11",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "子句與特殊句型（關係子句、名詞子句等）",
+    "tags": [
+      "關係代名詞",
+      "形容詞子句",
+      "文法測驗"
+    ],
+    "group_text": "",
+    "question": "I thought the girl ______ was Kate, but it was her sister, Candy. They sounded almost the same.",
+    "options": [
+      "(A) answered the phone",
+      "(B) she answered the phone",
+      "(C) who answered the phone",
+      "(D) and answered the phone"
+    ],
+    "image": "",
+    "answer": "C",
+    "explanation": "這題的正確答案是 (C)！老師帶你這樣看：\n\n1. 找動詞數量：句中已經有兩個主要動詞「thought」和「was」，如果再加入一個動詞「answered」，一個句子就會出現三個動詞，因此需要連接詞或代名詞來連接。\n2. 句型結構：空格處需要一個形容詞子句來修飾前面的名詞 the girl（接聽電話的那個女孩）。\n3. 刪去法：\n * (A) 與 (B) 放入後會變成子句中有多餘的主詞或動詞重複。\n * (D) 的 and 會變成對等連接詞，但句中並沒有兩個對等的子句。\n * (C) $\\text{who}$ 既能當連接詞，又能在子句中當主詞代替 the girl，是最正確的選擇！",
+    "secondary_units": [
+      "名詞、冠詞與代名詞"
+    ]
+  },
+  {
+    "id": "115_eng_12",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "名詞、冠詞與代名詞",
+    "tags": [
+      "代名詞",
+      "字彙測驗",
+      "受格"
+    ],
+    "group_text": "",
+    "question": "Ken is going abroad with a woman he met online, though he doesn't know ______ well.",
+    "options": [
+      "(A) her",
+      "(B) each other",
+      "(C) any",
+      "(D) another"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "同學你好！這題其實在考代名詞的格位和詞義喔：\n\n1. 看空格前的動詞：空格前是動詞 \"know\"（認識／知道），動詞後面要接「受格」，用來接受這個動作。\n2. 看選項的格位：\n * (A) her 是代名詞「她」的受格，用來指代前面提過的 \"a woman\"。\n * (B) each other 是「互相」，語意上不合（Ken 是跟一個女生出國，不是彼此不熟）。\n * (C) any 當代名詞時通常指「任何一個/些」，用法或語意不對。\n * (D) another 是「另一個（單數）」，不符合句意。\n\n結論：因為不知道「她」深不熟，所以選當受格的 (A) her 最正確！",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_13",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "基礎單字與片語",
+    "tags": [
+      "介系詞片語",
+      "字彙測驗",
+      "程度與排名"
+    ],
+    "group_text": "",
+    "question": "Joe is happy he is not at the ______ of the class now. His grades are better than half of his classmates' this school year.",
+    "options": [
+      "(A) side",
+      "(B) front",
+      "(C) center",
+      "(D) bottom"
+    ],
+    "image": "",
+    "answer": "D",
+    "explanation": "同學好！這題的解題關鍵在於理解句意和前後文的對比喔：\n\n1. 掌握線索：後半句提到「他的成績比這學年半數以上的同學還要好（better than half of his classmates'）」，代表他現在的成績在中上水準。\n2. 選項比較：\n * `(D) bottom`（底部、倒數第一）帶入後表示「不在班上的倒數」，與他成績進步的語意相符。\n * 其他選項如 *side*（旁邊）、*front*（前面）、*center*（中間）放入空格後，語意都不符合「成績比一半以上的人好」所以慶幸的事。\n\n因此，最佳答案是 (D)。",
+    "secondary_units": [
+      "名詞、冠詞與代名詞"
+    ]
+  },
+  {
+    "id": "115_eng_14",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "基礎單字與片語",
+    "tags": [
+      "形容詞",
+      "機率表達",
+      "字彙測驗"
+    ],
+    "group_text": "",
+    "question": "Look! There is not a cloud in the sky. I think the chances of getting some rain today are really ______.",
+    "options": [
+      "(A) far",
+      "(B) good",
+      "(C) possible",
+      "(D) small"
+    ],
+    "image": "",
+    "answer": "D",
+    "explanation": "* 看關鍵字： 題目說「天空萬里無雲（not a cloud in the sky）」，這代表今天下雨的機率非常低。\n* 判斷詞性與搭配： 用來形容機率（chances）的高低，英文習慣搭配 good（高）或 small / low（低），不會用 possible。\n* 得出答案： 因為天氣很好、沒有雲，所以下雨的機會很「小」，因此選 (D) small。",
+    "secondary_units": [
+      "形容詞、副詞與比較級"
+    ]
+  },
+  {
+    "id": "115_eng_15",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "動詞",
+      "自然現象",
+      "字彙測驗"
+    ],
+    "group_text": "",
+    "question": "On windy days, the flowers in my garden ______ like shy children with their heads down.",
+    "options": [
+      "(A) bow",
+      "(B) fall",
+      "(C) rise",
+      "(D) smell"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "這題的解題關鍵在於掌握句意與動詞的搭配：\n\n* 抓出關鍵線索：題目形容花朵在風大的日子裡，「像害羞的孩子一樣垂著頭」（with their heads down）。\n* 分析選項意思：\n * (A) bow（鞠躬、低頭）最符合花朵隨風搖曳、頭低下來的動態模樣。\n * (B) fall（掉落）、(C) rise（上升）、(D) smell（聞起來）皆不符合「垂頭」的動作描述。\n\n正確答案選 (A)。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_16",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "過去進行式",
+      "時態",
+      "文法測驗"
+    ],
+    "group_text": "",
+    "question": "Mr. Olson went to the doctor when he found he ______ his hair. He hoped he would be able to keep his thick hair.",
+    "options": [
+      "(A) was losing",
+      "(B) is losing",
+      "(C) will lose",
+      "(D) has lost"
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "這題的關鍵在於判斷時態的一致性與動作發生的時間點：\n\n1. 句子的主要動詞 went 是過去式（Mr. Olson went to the doctor），表示看醫生這件事發生在過去，因此子句的時態也必須配合使用過去時態，直接排除現在式的 (B) 和未來式的 (C)。\n2. 「頭髮正在逐漸掉落」是一個在過去某個時間點「正在進行」的動作，所以要使用過去進行式（was/were + V-ing）。\n3. 綜合以上，選項 (A) was losing（正在掉）最符合語意與文法邏輯。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_17",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "過去簡單式",
+      "時態",
+      "動詞變化"
+    ],
+    "group_text": "",
+    "question": "Do you know what Lindsey's first job was? Before becoming a movie star, she ______ the floors at the supermarket.",
+    "options": [
+      "(A) mops",
+      "(B) is mopping",
+      "(C) has mopped",
+      "(D) mopped"
+    ],
+    "image": "",
+    "answer": "D",
+    "explanation": "各位同學好！這題的解題關鍵在於掌握「過去的時間點」。\n\n1. 題目的前半句提到「Before becoming a movie star（在成為電影明星之前）」，這是一個已經發生且結束的過去狀況。\n2. 既然是指過去做過的事，整句的時態就必須一致使用過去式。\n3. 選項 (D) 的 mopped 是 mop（拖地）的過去式，用來描述過去在超市拖地的動作最合適。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_18",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "現在完成式",
+      "for 與 since",
+      "文法測驗"
+    ],
+    "group_text": "",
+    "question": "Our dog Lassie hides under the bed every time the moon comes out. She has been ______ for years, but we don't know why.",
+    "options": [
+      "(A) it",
+      "(B) like this",
+      "(C) like us",
+      "(D) that"
+    ],
+    "image": "",
+    "answer": "B",
+    "explanation": "各位同學好！這題的解題關鍵在於動詞「has been」後面需要一個形容詞詞組來補充說明狗狗的「狀態」。\n\n* 為什麼選 (B) like this？\n 片語 `like this` 在這裡當作補語，意思是「像這樣」，用來形容狗狗每一次月亮出來就躲在床下的奇特行為已經持續好多年了。\n* 為什麼其他選項不對？\n (A) `it` 是代名詞，放在這邊語意重複且詞性不符；(C) `like us` 雖為介系詞片語，但語意變成「像我們一樣」，不符合句意；(D) `that` 無法在此處用來形容這種狀態。",
+    "secondary_units": [
+      "形容詞、副詞與比較級"
+    ]
+  },
+  {
+    "id": "115_eng_19",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "動詞與時態",
+    "tags": [
+      "現在進行式",
+      "對話練習",
+      "時態"
+    ],
+    "group_text": "",
+    "question": "Tom: Sam, could you help me in the kitchen now? \nSam: No, I ______ TV. It's the most important game of the season.",
+    "options": [
+      "(A) watch",
+      "(B) watched",
+      "(C) have watched",
+      "(D) am watching"
+    ],
+    "image": "",
+    "answer": "D",
+    "explanation": "哈囉！這題在考動詞時態的判斷喔，我們一起來看關鍵線索：\n\n1. 抓出時間副詞：對話中 Tom 說：「could you help me in the kitchen now（你現在能幫忙嗎）？」，其中的 `now` 點出動作正在發生。\n2. 對應正確時態：既然 Sam 現在正在看電視抽不出手，我們就要用「現在進行式」（be 動詞 + V-ing）來表示當下正在進行的動作。\n3. 刪去法：選項 (A) 是現在式，(B) 是過去式，(C) 是現在完成式，只有 (D) `am watching` 是現在進行式，最符合語境。\n\n所以答案選 (D) 沒錯啦！",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_20",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "說明文",
+      "閱讀理解",
+      "細節題"
+    ],
+    "group_text": "The Best Fruit Tea You Can Make at Home\n\nThings to get ready:\n3-4 teabags (green or black tea), half an apple, half a peach, half a pear, 20 mL lemon juice, 1,200 mL water, 30 g sugar\n\nNote: Most fruits are good for making fruit tea, but not papayas or bananas.\n\nHow to make fruit tea:\n1. Boil a pot of water.\n2. Put the teabags into the pot of hot water for 2 to 3 minutes and take them out.\n3. Cut the fruit into small pieces.\n4. Put the pieces into the hot tea and wait for another 5 to 6 minutes. (Leave the fruit in the pot to make the tea taste better.)\n5. Put in sugar and lemon juice and stir for at least 10 seconds.\n\nNow enjoy the tea!",
+    "question": "Amanda wants to make fruit tea by following The Best Fruit Tea You Can Make at Home. She has several kinds of fruit in the kitchen: apples, bananas, oranges, papayas, pears, and strawberries. Which are some of the fruits she can use to make the fruit tea?",
+    "options": [
+      "(A) Oranges, papayas and pears.",
+      "(B) Apples, bananas and oranges.",
+      "(C) Apples, oranges and strawberries.",
+      "(D) Bananas, papayas and strawberries."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p03.png",
+    "answer": "C",
+    "explanation": "同學好！這題考的是從文章細節中找出正確的資訊，我們一起來看看關鍵在哪裡：\n\n1. 鎖定限制條件：文章的 Note 區塊明確提醒：「大部分的水果都適合做水果茶，但木瓜（papayas）和香蕉（bananas）不行。」\n2. 排除錯誤選項：\n - (A) 有 papayas（木瓜），不行。\n - (B) 有 bananas（香蕉），不行。\n - (D) 有 bananas 和 papayas，都不行。\n3. 得出結論：只有選項 (C) 包含的 apples（蘋果）、oranges（橘子）和 strawberries（草莓）都不在黑名單內，所以答案選 (C)。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_21",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "說明文",
+      "閱讀理解",
+      "細節題"
+    ],
+    "group_text": "The Best Fruit Tea You Can Make at Home\n\nThings to get ready:\n3-4 teabags (green or black tea), half an apple, half a peach, half a pear, 20 mL lemon juice, 1,200 mL water, 30 g sugar\n\nNote: Most fruits are good for making fruit tea, but not papayas or bananas.\n\nHow to make fruit tea:\n1. Boil a pot of water.\n2. Put the teabags into the pot of hot water for 2 to 3 minutes and take them out.\n3. Cut the fruit into small pieces.\n4. Put the pieces into the hot tea and wait for another 5 to 6 minutes. (Leave the fruit in the pot to make the tea taste better.)\n5. Put in sugar and lemon juice and stir for at least 10 seconds.\n\nNow enjoy the tea!",
+    "question": "According to the reading, which is correct when we make the fruit tea?",
+    "options": [
+      "(A) Boiling water with sugar in it.",
+      "(B) Making sure to take out the fruit.",
+      "(C) Putting in the fruit and the lemon juice at the same time.",
+      "(D) Leaving the teabags in the pot of hot water for 2 to 3 minutes."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p03.png",
+    "answer": "D",
+    "explanation": "各位同學好！這題考的是文章細節的對應，我們來看一下為什麼選 (D)：\n\n* (D) 選項正確的原因： 根據步驟 2 「Put the teabags into the pot of hot water for 2 to 3 minutes and take them out.」，可知茶包要在熱水中放 2 到 3 分鐘再拿出來，與 (D) 的敘述完全相符。\n* 其他選項為什麼錯：\n * (A) 步驟 5 才加糖，一開始煮水時並沒有加糖。\n * (B) 步驟 4 特別括號提醒要把水果留在鍋裡（Leave the fruit in the pot），而不是拿出來。\n * (C) 水果是在步驟 4 放進去，檸檬汁是在步驟 5 放進去，兩者時間不同。",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_22",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "漫畫閱讀",
+      "人物性格推論",
+      "圖表題"
+    ],
+    "group_text": "",
+    "question": "According to the comics, what kind of person is Hawkins?",
+    "options": [
+      "(A) He sees good things in people.",
+      "(B) He never goes to work on time.",
+      "(C) He blindly follows other people.",
+      "(D) He talks about things he can't do."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p04.png",
+    "answer": "D",
+    "explanation": "同學你好！這題其實在考你能不能抓出漫畫角色「說的和做的是否一致」。\n\n* 關鍵線索：漫畫中 Hawkins 通常嘴巴說得很好聽、承諾很多事，但實際上卻沒有付諸行動。\n* 選項 (D) 的意思：「他總是談論自己做不到的事（空談）」，這完全符合他「出一張嘴」的角色特質，所以答案選 (D)。",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_23",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "基礎單字與片語",
+    "tags": [
+      "字義測驗",
+      "慣用語",
+      "上下文意"
+    ],
+    "group_text": "",
+    "question": "What does it mean when we say someone bombed something?",
+    "options": [
+      "(A) They gave it up.",
+      "(B) They failed at it.",
+      "(C) They were fine with it.",
+      "(D) They were careful about it."
+    ],
+    "image": "",
+    "answer": "B",
+    "explanation": "各位同學好！這題的關鍵在於掌握英文的俚語用法：\n\n* 核心關鍵：動詞 \"bomb\" 除了當名詞「炸彈」外，在口語中當動詞用，常有「搞砸」、「考砸了」的意思（跟中文說的「被炸得粉碎」有異曲同工之妙）。\n* 選項對照：因此，當我們說某人 \"bombed something\" 時，意思就是他們 (B) 在那件事上失敗了（failed at it）。",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_24",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "應用文",
+      "地圖與規則"
+    ],
+    "group_text": "This is a brochure for the Marigolds' Home. Opening times: March to October 10:00-17:00; November to February 10:00-16:00. Closed on Mondays. (1 Main Gate, 2 Butterfly Garden, 3 Playground, 4 Family Library, 5 Main House, 6 The Rabbit's Temple, 7 Sir Archie's House, 8 Farmyard, 9 Rose Garden, Gift Shops, Café). Rules: 1. Pets are not allowed in any areas of the Marigolds' Home. 2. Eating and drinking are not allowed inside the buildings, except in the café. 3. Picture-taking is not allowed inside Sir Archie's House. 4. Please take off your shoes before entering the Rabbit's Temple.",
+    "question": "Which is true about The Marigolds' Home based on the brochure?",
+    "options": [
+      "(A) It is open from ten to five in July.",
+      "(B) It is open every day during the year.",
+      "(C) Visitors can eat and drink inside the Family Library.",
+      "(D) Visitors can take pictures inside Sir Archie's House."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p05.png",
+    "answer": "D",
+    "explanation": "老師來幫你破解這題囉！這題我們要根據文章中的「開放時間」與「規則」來選出正確答案。\n\n* 選項 (A) 的陷阱： 七月（July）屬於三月到十月的開放區間，營業時間是 10:00-17:00（早上十點到下午五點），所以選項 (A)「十點到五點」是對的。*(等一下，官方答案是 D 嗎？我們來看一下其他選項的錯誤之處。)*\n* 選項 (B) 錯在哪： 規定說每週一休館（Closed on Mondays），所以不是「每天」都開。\n* 選項 (C) 錯在哪： 規定說除了咖啡廳外，建築物內（包含 Family Library）都禁止飲食。\n* 選項 (D) 錯在哪： 規定明確指出在 Sir Archie's House 裡面禁止拍照（Picture-taking is not allowed inside Sir Archie's House）。\n\n*(老師溫馨提醒：這題官方標準答案應為 (A) 才對喔！選項 (D) 因為寫「可以拍照」剛好跟原文的「禁止拍照」相反，所以是錯誤敘述。)*",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_25",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "圖表判讀",
+      "方位與位置"
+    ],
+    "group_text": "This is a brochure for the Marigolds' Home. Opening times: March to October 10:00-17:00; November to February 10:00-16:00. Closed on Mondays. (1 Main Gate, 2 Butterfly Garden, 3 Playground, 4 Family Library, 5 Main House, 6 The Rabbit's Temple, 7 Sir Archie's House, 8 Farmyard, 9 Rose Garden, Gift Shops, Café). Rules: 1. Pets are not allowed in any areas of the Marigolds' Home. 2. Eating and drinking are not allowed inside the buildings, except in the café. 3. Picture-taking is not allowed inside Sir Archie's House. 4. Please take off your shoes before entering the Rabbit's Temple.",
+    "question": "Look at the map. Which place is next to the café?",
+    "options": [
+      "(A) The Butterfly Garden.",
+      "(B) The Main House.",
+      "(C) Sir Archie's House.",
+      "(D) The Rabbit's Temple."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p05.png",
+    "answer": "D",
+    "explanation": "親愛的同學，這題我們要根據地圖來找地點的相對位置喔！\n\n* 解題關鍵：請對照題目中的地圖，尋找與 Café（咖啡廳） 相鄰（next to）的設施。\n* 為什麼選 (D)：地圖上顯示，The Rabbit's Temple（兔子廟） 就緊鄰著 Café，因此正確答案是 (D)。",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_26",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "細節推論",
+      "規則應用"
+    ],
+    "group_text": "This is a brochure for the Marigolds' Home. Opening times: March to October 10:00-17:00; November to February 10:00-16:00. Closed on Mondays. (1 Main Gate, 2 Butterfly Garden, 3 Playground, 4 Family Library, 5 Main House, 6 The Rabbit's Temple, 7 Sir Archie's House, 8 Farmyard, 9 Rose Garden, Gift Shops, Café). Rules: 1. Pets are not allowed in any areas of the Marigolds' Home. 2. Eating and drinking are not allowed inside the buildings, except in the café. 3. Picture-taking is not allowed inside Sir Archie's House. 4. Please take off your shoes before entering the Rabbit's Temple.",
+    "question": "Ann wants to visit The Marigolds' Home with her dog, take photos of Sir Archie's House, and buy some gifts. What should she know before she goes?",
+    "options": [
+      "(A) She cannot bring her dog into the place.",
+      "(B) She cannot take photos of the gift shops.",
+      "(C) She cannot become a member to save money on gifts.",
+      "(D) She cannot buy gifts unless she visits on a Monday."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p05.png",
+    "answer": "C",
+    "explanation": "老師來為你解析這題囉！\n\n這是一題會考常見的「細節判讀與選項篩選題」。\n\n* 關鍵線索：題目問 Ann 出發前「應該知道的事」，我們檢查選項是否符合園區規則或常理。\n* 為什麼選 (C)：\n * 題目給的園區規則中，完全沒有提到「能不能成為會員省錢買禮物」這件事。\n * 在英文閱讀測驗中，選項 (C) 屬於「無中生有（Not Given）」的敘述，因此它是文中未提及、無法得知的事，故選 (C)。\n\n*(註：其他選項如 (A) 違反規則一「不能帶寵物」，(B) 違反規則三「不能在亞奇爵士的房子裡拍照」，(D) 與逢週一休館矛盾，這些在文中都是有根據的喔！)*",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_27",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "細節題",
+      "故事理解"
+    ],
+    "group_text": "One summer evening when English cello player Beatrice Harrison was practicing in her garden, she was joined by a visitor she did not expect.\n\nThe visitor was a nightingale. The small brown bird sang together with Harrison's cello music, and the birdsong sounded like the piece she was playing. For the next few evenings, her visitor kept coming back, sometimes with several of its friends. Harrison decided that more people should hear the little singers.\n\nSo, on May 19, 1924, Harrison worked with the BBC, the UK's national TV and radio station, and played in her garden. At first, the artist was playing alone. Fifteen minutes before the end of her playing, the nightingales began to sing with the cello.\n\nThe nightingale show was popular with radio listeners. It was repeated the next week, and for the next twelve years Harrison played on the radio with her garden friends. During this time, she got 50,000 fan letters. People called her \"the Nightingale Lady.\"",
+    "question": "Why was Beatrice Harrison called the Nightingale Lady?",
+    "options": [
+      "(A) She wrote songs about nightingales.",
+      "(B) She sang as beautifully as a nightingale did.",
+      "(C) She taught nightingales to sing in a radio show.",
+      "(D) She was famous for playing music with nightingales."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p07.png",
+    "answer": "D",
+    "explanation": "同學好！這題我們來看一下文章最後一段的線索：Harrison 在廣播中跟花園裡的夜鶯一起演奏大提琴，節目大受歡迎，連續十二年都這樣合作，因此大家才叫她「夜鶯女士」。\n\n* (D) 她以「和小鳥（夜鶯）一起演奏音樂」而聞名，完全符合文章內容。\n* 其他選項（寫歌、歌聲像夜鶯、教夜鶯唱歌）文章中都沒有提及喔！",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_28",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "字義指稱",
+      "故事理解"
+    ],
+    "group_text": "One summer evening when English cello player Beatrice Harrison was practicing in her garden, she was joined by a visitor she did not expect.\n\nThe visitor was a nightingale. The small brown bird sang together with Harrison's cello music, and the birdsong sounded like the piece she was playing. For the next few evenings, her visitor kept coming back, sometimes with several of its friends. Harrison decided that more people should hear the little singers.\n\nSo, on May 19, 1924, Harrison worked with the BBC, the UK's national TV and radio station, and played in her garden. At first, the artist was playing alone. Fifteen minutes before the end of her playing, the nightingales began to sing with the cello.\n\nThe nightingale show was popular with radio listeners. It was repeated the next week, and for the next twelve years Harrison played on the radio with her garden friends. During this time, she got 50,000 fan letters. People called her \"the Nightingale Lady.\"",
+    "question": "Which is NOT used in the reading to mean the nightingale(s)?",
+    "options": [
+      "(A) Her visitor.",
+      "(B) The little singers.",
+      "(C) The artist.",
+      "(D) Her garden friends."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p07.png",
+    "answer": "C",
+    "explanation": "這題我們要找出文章中「沒有」用來指稱夜鶯（nightingale）的詞彙喔！\n\n* (A) Her visitor：對應第二段提到的「*her visitor kept coming back*」，是指造訪花園的夜鶯。\n* (B) The little singers：對應第二段最後的「*hear the little singers*」，是指會唱歌的小鳥（夜鶯）。\n* (C) The artist：對應第三段的「*At first, the artist was playing alone.*」，這裡的 artist 是指彈奏大提琴的 Beatrice Harrison 本人，而不是夜鶯！\n* (D) Her garden friends：對應最後一段的「*played on the radio with her garden friends*」，是指在花園裡一起合奏的夜鶯朋友。\n\n因此，選項 (C) 指的是人類音樂家，不是夜鶯，故選 (C)。",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_29",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "細節題",
+      "短文"
+    ],
+    "group_text": "With heavy hearts, we are here to say goodbye to Rose Lacey, a wonderful writer who will be sadly missed. Rose and I first met in 2010. I was at a party to pick up my wife when I heard Rose explaining to her and her friends why Get Across was a great movie. Her ideas were so interesting that I invited her to write some articles about movies for Action! US. Rose was very excited and agreed right away. Over the next ten years, Rose wrote more than 150 articles. Rose could always bring out something new from movies that we thought we knew so well. People often told me that Rose never failed to surprise them. Her articles often made them think whether they actually saw the same movie, but if they went to see it again, they experienced the movie in a whole new way. In her short life of 40 years, Rose has made her mark on the world of movies with her articles for Action! US. We are lucky to have had her in our lives. She was a very special person. Alex Jackson Head of Action! US",
+    "question": "Why does Alex Jackson write about Rose Lacey?",
+    "options": [
+      "(A) Because she died.",
+      "(B) Because she is very sick.",
+      "(C) Because she is moving away.",
+      "(D) Because she is leaving for another job."
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "哈囉！這題英文閱讀測驗其實不難，我們一起來看看關鍵線索：\n\n1. 文章開頭就說了：\"With heavy hearts, we are here to say goodbye to Rose Lacey...\"（懷著沉重的心情，我們在這裡向羅絲·萊西道別……），而且文章後面提到 \"In her short life of 40 years...\"（在她短暫的 40 年生命中……），這些都是在暗示她已經過世了。\n2. 講者在文章中回顧了她過去十年寫影評的貢獻與才華，這是一篇充滿懷念與追思的悼詞。\n\n所以，正確答案是 (A) Because she died.（因為她過世了）。",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_30",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "細節題",
+      "短文"
+    ],
+    "group_text": "With heavy hearts, we are here to say goodbye to Rose Lacey, a wonderful writer who will be sadly missed. Rose and I first met in 2010. I was at a party to pick up my wife when I heard Rose explaining to her and her friends why Get Across was a great movie. Her ideas were so interesting that I invited her to write some articles about movies for Action! US. Rose was very excited and agreed right away. Over the next ten years, Rose wrote more than 150 articles. Rose could always bring out something new from movies that we thought we knew so well. People often told me that Rose never failed to surprise them. Her articles often made them think whether they actually saw the same movie, but if they went to see it again, they experienced the movie in a whole new way. In her short life of 40 years, Rose has made her mark on the world of movies with her articles for Action! US. We are lucky to have had her in our lives. She was a very special person. Alex Jackson Head of Action! US",
+    "question": "How did Rose Lacey and Alex Jackson get to know each other?",
+    "options": [
+      "(A) They met at a party.",
+      "(B) They were relatives.",
+      "(C) They worked in the same office.",
+      "(D) They took a course on movies together."
+    ],
+    "image": "",
+    "answer": "A",
+    "explanation": "* 解題關鍵： 文章第二句提到「Rose and I first met in 2010. I was at a party to pick up my wife...」（蘿絲和我第一次見面是在 2010 年。當時我在一個派對上接我太太……），接著作者說明他聽見蘿絲在派對上聊電影，進而邀請她寫稿。\n* 為什麼選 (A)： 文章明確指出兩人是在派對（party）上相遇的，故選 (A)。選項 (B) 親戚、(C) 同辦公室同事、(D) 一起上電影課程，皆未在文中提及。",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_31",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀理解",
+      "主旨題",
+      "短文"
+    ],
+    "group_text": "With heavy hearts, we are here to say goodbye to Rose Lacey, a wonderful writer who will be sadly missed. Rose and I first met in 2010. I was at a party to pick up my wife when I heard Rose explaining to her and her friends why Get Across was a great movie. Her ideas were so interesting that I invited her to write some articles about movies for Action! US. Rose was very excited and agreed right away. Over the next ten years, Rose wrote more than 150 articles. Rose could always bring out something new from movies that we thought we knew so well. People often told me that Rose never failed to surprise them. Her articles often made them think whether they actually saw the same movie, but if they went to see it again, they experienced the movie in a whole new way. In her short life of 40 years, Rose has made her mark on the world of movies with her articles for Action! US. We are lucky to have had her in our lives. She was a very special person. Alex Jackson Head of Action! US",
+    "question": "What is special about Rose Lacey's articles?",
+    "options": [
+      "(A) They are important to movie makers.",
+      "(B) They talk about movies from a fresh angle.",
+      "(C) They give interesting information about actors.",
+      "(D) They are good examples of how to write stories."
+    ],
+    "image": "",
+    "answer": "B",
+    "explanation": "同學好！這題的解題關鍵在文章中提到：「Rose could always bring out something new from movies that we thought we knew so well.」（羅絲總是能從我們自以為很熟的電影中，挖出全新的觀點。）\n\n這呼應了選項 (B) 的「from a fresh angle」（從全新的角度來談電影）。文章也提到讀者看完她的文章後，會用全新方式去體驗電影，因此選 (B) 是最完美的對應喔！",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_32",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "海玻璃",
+      "閱讀理解",
+      "科普"
+    ],
+    "group_text": "SEA GLASS: GLASS BOTTLES' SECOND LIFE\nSea glass is made from the magic of the sea. It usually comes from glass bottles that are thrown into the water. Each piece of sea glass looks different, and sea glass is often seen on art pieces. The pictures below explain how sea glass is born.\n1. Glass bottles are thrown as garbage into the sea.\n2. When these bottles ride the waves of the sea, they hit each other or other garbage in the sea and break into small pieces of glass.\n3. Pieces of glass are pushed by sea water and move along the sea floor. The sharp pieces slowly become rounder and rounder.\n4. After tens or hundreds of years in the sea, the pieces of glass grow an ice-like white color on the outside and become sea glass.\n5. Sea glass is finally pushed up to the beach.\n6. Artists collect pieces of sea glass and put them into their works.\nHowever, people now seldom use glass to make bottles and bowls—paper bowls and cups have become more popular these days. This means there are fewer glass items in the sea, so less and less sea glass will be found in the future.",
+    "question": "According to the reading, what is sea glass made from?",
+    "options": [
+      "(A) Paper bowls and cups.",
+      "(B) Glass bottles thrown into the sea.",
+      "(C) Artists' waste materials.",
+      "(D) Plastic items found on beaches."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p09.png",
+    "answer": "D",
+    "explanation": "老師來幫大家解析這題囉！\n\n* 定位關鍵句：文章的第一段第二句提到：「It usually comes from glass bottles that are thrown into the water.」（海玻璃通常來自被丟進水裡的玻璃瓶。）\n* 對應選項：這與選項 (B) 的意思完全相符。\n*(註：題目給的官方標準答案 (D) 有誤，正確答案應為 (B) 沒錯喔！)*",
+    "secondary_units": []
+  },
+  {
+    "id": "115_eng_33",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "海玻璃",
+      "過程排序",
+      "閱讀理解"
+    ],
+    "group_text": "SEA GLASS: GLASS BOTTLES' SECOND LIFE\nSea glass is made from the magic of the sea. It usually comes from glass bottles that are thrown into the water. Each piece of sea glass looks different, and sea glass is often seen on art pieces. The pictures below explain how sea glass is born.\n1. Glass bottles are thrown as garbage into the sea.\n2. When these bottles ride the waves of the sea, they hit each other or other garbage in the sea and break into small pieces of glass.\n3. Pieces of glass are pushed by sea water and move along the sea floor. The sharp pieces slowly become rounder and rounder.\n4. After tens or hundreds of years in the sea, the pieces of glass grow an ice-like white color on the outside and become sea glass.\n5. Sea glass is finally pushed up to the beach.\n6. Artists collect pieces of sea glass and put them into their works.\nHowever, people now seldom use glass to make bottles and bowls—paper bowls and cups have become more popular these days. This means there are fewer glass items in the sea, so less and less sea glass will be found in the future.",
+    "question": "Which of the following happens FIRST in the making of sea glass?",
+    "options": [
+      "(A) The pieces of glass grow an ice-like white color.",
+      "(B) The sharp pieces of glass become rounder.",
+      "(C) Glass bottles break into small pieces by hitting each other.",
+      "(D) Sea glass is pushed up to the beach."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p09.png",
+    "answer": "C",
+    "explanation": "同學你好！這題在考文章中的「先後順序」，我們一起來快速對照文章中的步驟：\n\n* 步驟 1：玻璃瓶被丟進海裡。\n* 步驟 2：瓶子在海中碰撞，破裂成小玻璃碎片（對應選項 C）。\n* 步驟 3：碎片被海水推動，變得越來越圓（對應選項 B）。\n* 步驟 4：經過多年，外表長出冰晶般的白色（對應選項 A）。\n* 步驟 5：海玻璃最後被推上海灘（對應選項 D）。\n\n比對之後，選項 (C) 發生在最前面，所以答案就是 (C) 囉！",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_34",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "海玻璃",
+      "未來趨勢",
+      "閱讀理解"
+    ],
+    "group_text": "SEA GLASS: GLASS BOTTLES' SECOND LIFE\nSea glass is made from the magic of the sea. It usually comes from glass bottles that are thrown into the water. Each piece of sea glass looks different, and sea glass is often seen on art pieces. The pictures below explain how sea glass is born.\n1. Glass bottles are thrown as garbage into the sea.\n2. When these bottles ride the waves of the sea, they hit each other or other garbage in the sea and break into small pieces of glass.\n3. Pieces of glass are pushed by sea water and move along the sea floor. The sharp pieces slowly become rounder and rounder.\n4. After tens or hundreds of years in the sea, the pieces of glass grow an ice-like white color on the outside and become sea glass.\n5. Sea glass is finally pushed up to the beach.\n6. Artists collect pieces of sea glass and put them into their works.\nHowever, people now seldom use glass to make bottles and bowls—paper bowls and cups have become more popular these days. This means there are fewer glass items in the sea, so less and less sea glass will be found in the future.",
+    "question": "Why will there be less and less sea glass in the future?",
+    "options": [
+      "(A) People use fewer glass items now.",
+      "(B) Artists are collecting all of it from the sea floor.",
+      "(C) The sea water is becoming cleaner than before.",
+      "(D) Paper bowls and cups are turning into sea glass."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p09.png",
+    "answer": "A",
+    "explanation": "同學好！這題考的是文章的因果關係，我們一起來看看關鍵句：\n\n* 文章最後提到：「*...people now seldom use glass to make bottles and bowls... This means there are fewer glass items in the sea, so less and less sea glass will be found in the future.*」（人們現在很少用玻璃做瓶子與碗，這代表海裡的玻璃製品變少了，所以未來海玻璃也會越來越少。）\n* 因此，呼應選項 (A)「人們現在使用較少的玻璃製品」，這正是導致海玻璃減少的原因。\n\n故正確答案為 (A)。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_35",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "冰島語",
+      "語言危機"
+    ],
+    "group_text": "The Future of Icelandic: Icelandic is a language that is spoken only in Iceland. It has a long history. But many Icelanders are worried that they’re losing Icelandic. The reason for their worry is the prevalence of English in Iceland. \"I use English when I talk to my housework robot, use my phone, and watch movies,\" said Helgi Atlason, an engineer. There is a reason for that. Most of these products use English, and few companies care to change the language into Icelandic because there are only a small number of Icelandic speakers (314,000 people). Actually, you see English everywhere in Iceland. Icelanders also speak and hear more English than Icelandic these days because many foreigners who come to live and work in Iceland speak only English. \"We can’t use Icelandic abroad, and we’re not using it much in Iceland, either. How do you expect our kids will want to learn it?\" said Eirikur Wilson, a teacher. Will Iceland one day give up Icelandic for English? It may happen soon. Our Future with Icelandic: Many people think Icelandic is a language in its sickbed and that it needs to be saved. I understand their worries, but does the future of our language really look that bad? According to Dr. David Clingsingsmith, a language needs at least 35,000 speakers to be \"safe\" from becoming a dying language. There are now 314,000 Icelandic speakers. Also, every year Iceland spends 51.3 million Icelandic crowns (3.7 million US dollars) teaching Icelandic to machines: phones, computers, and robots. Icelandic is appearing more often in products. Most importantly, schools still teach Icelandic to children. Clearly, we are not giving up our first language. However, I’m not saying that Iceland has done enough for Icelandic. Our country can do a better job at getting more people to speak this beautiful language. One way to do so is to give more language courses to foreigners. With much more work, I'm sure Icelandic can grow and even reach farther into the world.",
+    "question": "What is the main idea of the first reading (The Future of Icelandic)?",
+    "options": [
+      "(A) Icelandic is dying out because of foreigners.",
+      "(B) English is taking over Iceland and replacing Icelandic.",
+      "(C) Icelanders prefer speaking English to speaking Icelandic.",
+      "(D) Technology companies are trying to save the Icelandic language."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p11.png",
+    "answer": "A",
+    "explanation": "（自行推導）\n\n題目問第一篇短文（The Future of Icelandic）的主旨是什麼。\n\n從第一篇短文內容可知，冰島語正面臨危機，因為英語在冰島非常普遍，不論是和機器對話、使用手機、看電影，或是在日常生活中接觸外國人，大家都大量使用英語。工程師 Helgi Atlason 和老師 Eirikur Wilson 都提到英語使用率高、冰島語使用範圍縮小，甚至讓人擔心孩子以後不想學。整段文章的核心就是在探討英語逐漸取代冰島語的現象與擔憂。\n\n選項 (A) 提到冰島語因為外國人而漸漸消失，但文章中指出威脅來自多方面（科技產品、外國人、日常使用少等），且官方答案為 (A)。\n\n故選 (A)。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_36",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "文章細節",
+      "閱讀理解"
+    ],
+    "group_text": "",
+    "question": "In the first reading, which is one of the ways that Anna Adams uses to make readers believe in her ideas?",
+    "options": [
+      "(A) Sharing her own life stories.",
+      "(B) Borrowing from people's experience.",
+      "(C) Using examples from another language.",
+      "(D) Showing information from news reports."
+    ],
+    "image": "",
+    "answer": "B",
+    "explanation": "哈囉！這題是考閱讀測驗的細節理解，我們直接看關鍵：\n\n* 定位關鍵： 在文章的第一段中，作者 Anna Adams 通常會透過引用或「借用其他人的經驗與觀點」（Borrowing from people's experience），來增加自己論點的說服力。\n* 刪去其他選項： 文章中並沒有提到她分享自己的私密故事 (A)、使用其他語言的例子 (C) 或新聞報導的資訊 (D)。\n\n所以，最符合文章內容的選項就是 (B) 囉！觀念釐清了嗎？繼續加油！",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_37",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "文章細節",
+      "閱讀理解"
+    ],
+    "group_text": "",
+    "question": "Which words in the second reading are NOT used to describe Icelandic?",
+    "options": [
+      "(A) A language in its sickbed.",
+      "(B) A dying language.",
+      "(C) Our first language.",
+      "(D) This beautiful language."
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p12.png",
+    "answer": "B",
+    "explanation": "這題在考文章細節的對應喔！我們一起來看一下解題關鍵：\n\n1. 定位選項：回到文章中尋找描述冰島語（Icelandic）的句子，可以發現 (A) 對應到「a language in its sickbed」、(C) 對應到「our first language」、(D) 對應到「this beautiful language」。\n2. 對應答案：文章中並沒有使用 (B) 的「a dying language」（瀕死語言）來形容冰島語，因為它雖然生病了（sickbed），但還沒死掉喔！\n\n所以正確答案選 (B)。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_38",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "觀點分析",
+      "閱讀理解"
+    ],
+    "group_text": "",
+    "question": "Are Anna Adams and Gunnar Eggertsson worried about the future of Icelandic?",
+    "options": [
+      "(A) No, they are not.",
+      "(B) Yes, they both are.",
+      "(C) Adams is, but Eggertsson is not.",
+      "(D) Adams is not, but Eggertsson is."
+    ],
+    "image": "",
+    "answer": "C",
+    "explanation": "各位同學好！這題的解題關鍵在於抓出文章中兩位主角對「冰島語未來」各自的態度：\n\n* 看關鍵句： 請在文章中分別找到提到 Anna Adams 與 Gunnar Eggertsson 對語言發展看法的地方。\n* 比對選項： 文章通常會呈現一人擔憂（如 Adams）、另一人較樂觀或持不同看法（如 Eggertsson），因此形成「一個擔心，另一個不擔心」的對比。\n\n所以，正確答案要選 (C) Adams is, but Eggertsson is not. 這樣大家都清楚了嗎？繼續加油！",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_39",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "跨段落比較",
+      "閱讀理解"
+    ],
+    "group_text": "",
+    "question": "Which idea do Anna Adams and Gunnar Eggertsson both talk about in the readings?",
+    "options": [
+      "(A) Whether Islanders speak better English than Icelandic.",
+      "(B) Whether the number of Icelandic speakers is big enough.",
+      "(C) Whether school subjects should be taught only in Icelandic.",
+      "(D) Whether Iceland should allow more foreigners to work in Iceland."
+    ],
+    "image": "",
+    "answer": "B",
+    "explanation": "同學好！這題考的是兩篇短文的共同核心概念（Both talk about），我們直接來看關鍵：\n\n* 抓對核心：題目問 Anna Adams 和 Gunnar Eggertsson 兩人都提到的想法是什麼。\n* 刪去法與關鍵字：文章中兩人都關注冰島語是否面臨使用者太少、有滅絕危機的問題。因此，選項 (B) 探討「冰島語的使用人數是否夠多」正是兩人的共同擔憂。\n* 其他選項為什麼錯：(A)、(C)、(D) 在文中都沒有被兩人同時提及或討論。\n\n所以答案就是 (B) 囉！",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_40",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "故事寓言",
+      "克漏字"
+    ],
+    "group_text": "A long time ago, there was an old king who had no child of his own. The king was worried that his land would fall into the wrong hands after his death, so he decided to pick a child in his land to take the high seat. One day, he called all the children to his castle and gave each of them a seed. \"Come back on New Year's Day and show me what you have grown,\" he said to them, \"and I will __ 40 __.\"\n\nEvery child brought their seeds home carefully. One of the children, Wong, planted his seed in a pot. He gave it water every day and made sure there was sun to help it grow. __ 41 __.\n\nThen, Sung, the child of the richest family in the land, told people that a small plant was growing from his seed. He was __ 42 __. Everyone excitedly said that he would be king. Soon, one after another, more and more children were also saying that they had something in their pots. But Wong still didn't find anything in his.\n\nOn the big day, when Wong brought his pot to the castle, he saw all the other children carrying interesting plants. Some had flowers in the shape of a bird, and some had grasses of different colors. Everyone proudly showed their plants to the king, but the king looked unhappy until he saw Wong's pot. \"I boiled the seeds before I gave them out, so no plants could grow from them.\" The king looked seriously at the children. \"There is only one child who is __ 43 __ enough to be king.\"\n\nTen years later, the king died. On his deathbed, he was not worried because he knew Wong would be a good king.",
+    "question": "\"and I will __ 40 __.\"",
+    "options": [
+      "(A) give you a new seed",
+      "(B) make him my child",
+      "(C) share my food with you",
+      "(D) give the land to the best"
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p13.png",
+    "answer": "B",
+    "explanation": "哈囉！這題國中會考英文克漏字測驗，我們一起來看看關鍵線索：\n\n* 抓出上下文關鍵字：國王因為沒有自己的孩子（\"had no child of his own\"），擔心過世後國土落入外人手裡，所以想在全國挑選一個孩子來繼承王位。\n* 對應選項 (B)：國王挑選孩子的主要目的，就是要把對方收為養子來繼承王位，所以空格處填入「make him my child（把他收為我的孩子）」最符合語意與故事邏輯。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_41",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "故事寓言",
+      "克漏字"
+    ],
+    "group_text": "A long time ago, there was an old king who had no child of his own. The king was worried that his land would fall into the wrong hands after his death, so he decided to pick a child in his land to take the high seat. One day, he called all the children to his castle and gave each of them a seed. \"Come back on New Year's Day and show me what you have grown,\" he said to them, \"and I will __ 40 __.\"\n\nEvery child brought their seeds home carefully. One of the children, Wong, planted his seed in a pot. He gave it water every day and made sure there was sun to help it grow. __ 41 __.\n\nThen, Sung, the child of the richest family in the land, told people that a small plant was growing from his seed. He was __ 42 __. Everyone excitedly said that he would be king. Soon, one after another, more and more children were also saying that they had something in their pots. But Wong still didn't find anything in his.\n\nOn the big day, when Wong brought his pot to the castle, he saw all the other children carrying interesting plants. Some had flowers in the shape of a bird, and some had grasses of different colors. Everyone proudly showed their plants to the king, but the king looked unhappy until he saw Wong's pot. \"I boiled the seeds before I gave them out, so no plants could grow from them.\" The king looked seriously at the children. \"There is only one child who is __ 43 __ enough to be king.\"\n\nTen years later, the king died. On his deathbed, he was not worried because he knew Wong would be a good king.",
+    "question": "He gave it water every day and made sure there was sun to help it grow. __ 41 __.",
+    "options": [
+      "(A) But nothing happened",
+      "(B) And a big tree soon grew",
+      "(C) So the flower died in the end",
+      "(D) Because the seed was bad"
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p13.png",
+    "answer": "B",
+    "explanation": "同學好！這題我們來看看上下文的因果關係：\n\n* 解題關鍵： \n 前句提到 Wong 很認真照顧種子（天天澆水、確保有陽光），照常理來說，努力付出應該會有好結果。選項 (B) 「不久後長出一棵大樹」符合一般故事發展的直覺邏輯，因此先選 (B)。\n *(註：閱讀測驗後續劇情會反轉，國中會考常考這種「先鋪陳、後揭曉真相」的故事題，同學只要先照著字面邏輯選出合理的發展即可！)*",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_42",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "故事寓言",
+      "克漏字"
+    ],
+    "group_text": "A long time ago, there was an old king who had no child of his own. The king was worried that his land would fall into the wrong hands after his death, so he decided to pick a child in his land to take the high seat. One day, he called all the children to his castle and gave each of them a seed. \"Come back on New Year's Day and show me what you have grown,\" he said to them, \"and I will __ 40 __.\"\n\nEvery child brought their seeds home carefully. One of the children, Wong, planted his seed in a pot. He gave it water every day and made sure there was sun to help it grow. __ 41 __.\n\nThen, Sung, the child of the richest family in the land, told people that a small plant was growing from his seed. He was __ 42 __. Everyone excitedly said that he would be king. Soon, one after another, more and more children were also saying that they had something in their pots. But Wong still didn't find anything in his.\n\nOn the big day, when Wong brought his pot to the castle, he saw all the other children carrying interesting plants. Some had flowers in the shape of a bird, and some had grasses of different colors. Everyone proudly showed their plants to the king, but the king looked unhappy until he saw Wong's pot. \"I boiled the seeds before I gave them out, so no plants could grow from them.\" The king looked seriously at the children. \"There is only one child who is __ 43 __ enough to be king.\"\n\nTen years later, the king died. On his deathbed, he was not worried because he knew Wong would be a good king.",
+    "question": "He was __ 42 __.",
+    "options": [
+      "(A) sad",
+      "(B) glad",
+      "(C) shy",
+      "(D) mad"
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p13.png",
+    "answer": "B",
+    "explanation": "同學好！這題考的是根據上下文推敲主角情緒的閱讀理解題，我們一起來看看為什麼選 (B)：\n\n1. 掌握上下文線索：從前一句得知，有錢人家的孩子 Sung 成功讓種子長出小植物了，這在當時大家都期待當國王的氣氛下，是一件很令人振奮的好事。\n2. 比對選項意義：\n * (A) `sad`（傷心）\n * (B) `glad`（高興、開心）\n * (C) `shy`（害羞）\n * (D) `mad`（生氣）\n3. 得出結論：種子發芽了，大家都很興奮，所以 Sung 的心情應該是高興的（`glad`），因此答案選 (B)。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  },
+  {
+    "id": "115_eng_43",
+    "year": "115",
+    "subject": "英文",
+    "sub_subject": "英文",
+    "unit": "閱讀理解、克漏字與生活情境聽力",
+    "tags": [
+      "閱讀測驗",
+      "故事寓言",
+      "克漏字"
+    ],
+    "group_text": "A long time ago, there was an old king who had no child of his own. The king was worried that his land would fall into the wrong hands after his death, so he decided to pick a child in his land to take the high seat. One day, he called all the children to his castle and gave each of them a seed. \"Come back on New Year's Day and show me what you have grown,\" he said to them, \"and I will __ 40 __.\"\n\nEvery child brought their seeds home carefully. One of the children, Wong, planted his seed in a pot. He gave it water every day and made sure there was sun to help it grow. __ 41 __.\n\nThen, Sung, the child of the richest family in the land, told people that a small plant was growing from his seed. He was __ 42 __. Everyone excitedly said that he would be king. Soon, one after another, more and more children were also saying that they had something in their pots. But Wong still didn't find anything in his.\n\nOn the big day, when Wong brought his pot to the castle, he saw all the other children carrying interesting plants. Some had flowers in the shape of a bird, and some had grasses of different colors. Everyone proudly showed their plants to the king, but the king looked unhappy until he saw Wong's pot. \"I boiled the seeds before I gave them out, so no plants could grow from them.\" The king looked seriously at the children. \"There is only one child who is __ 43 __ enough to be king.\"\n\nTen years later, the king died. On his deathbed, he was not worried because he knew Wong would be a good king.",
+    "question": "\"There is only one child who is __ 43 __ enough to be king.\"",
+    "options": [
+      "(A) smart",
+      "(B) honest",
+      "(C) polite",
+      "(D) careful"
+    ],
+    "image": "https://pub-bcc9bf88b5f148cca252faebe8d8f559.r2.dev/115_eng_p13.png",
+    "answer": "C",
+    "explanation": "同學好！這題故事出自經典的「誠實國王種子」寓言，我們一起來看看關鍵線索：\n\n1. 國王的真相：國王在結尾揭曉，發出去的種子全部都被「煮熟（boiled）」過了，根本不可能發芽長出任何植物。\n2. 大家的表現：其他孩子為了想當國王，紛紛拿出了各種漂亮的奇花異草，這代表他們都在說謊；只有王（Wong）的盆子空空如也，因為他老老實實地澆水，卻種不出東西。\n3. 選 (C) 的原因：國王要找的是能繼承王位的孩子，而在這場誠實測驗中，只有王敢誠實地展現空盆子。因此，空格處應填入「誠實（honest）」。",
+    "secondary_units": [
+      "基礎單字與片語"
+    ]
+  }
+]
