@@ -48,7 +48,7 @@
       flex-wrap: wrap;
       gap: 10px;
     }
-    .title { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
+    .title { font-size: 1.15rem; font-weight: 700; color: var(--primary); cursor: pointer; }
     .sub-info { font-size: 0.85rem; color: var(--muted); }
     .header-right {
       display: flex;
@@ -89,6 +89,105 @@
       margin: 20px auto;
       padding: 0 16px 60px;
     }
+
+    /* 首頁三選項入口 */
+    .landing-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px 28px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+      text-align: center;
+      max-width: 640px;
+      margin: 24px auto;
+    }
+    .landing-card h1 {
+      margin: 0 0 10px;
+      font-size: 1.7rem;
+      color: var(--text);
+    }
+    .landing-card p {
+      margin: 0 auto 28px;
+      max-width: 480px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .landing-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 600px) {
+      .landing-actions { grid-template-columns: 1fr; }
+    }
+    .landing-btn {
+      padding: 16px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.02rem;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .landing-btn small {
+      font-weight: 400;
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    /* 五科分類大廳 */
+    .lobby-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .lobby-header h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .subj-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .subj-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08);
+    }
+    .subj-card-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .subj-card-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .subj-card-cta {
+      margin-top: auto;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
     .subject-tabs {
       display: flex;
       gap: 8px;
@@ -277,6 +376,7 @@
       padding: 40px 20px;
       color: var(--muted);
     }
+    .hidden { display: none !important; }
     footer {
       text-align: center;
       font-size: 0.82rem;
@@ -356,14 +456,14 @@
   <header>
     <div class="header-inner">
       <div>
-        <div class="title" id="header-title">國中會考五科刷題系統</div>
-        <div class="sub-info" id="subject-summary">載入題庫資訊中...</div>
+        <div class="title" id="header-title" onclick="goLanding()">國中會考五科刷題系統</div>
+        <div class="sub-info" id="subject-summary">選擇登入方式或進入五科分類</div>
       </div>
       <div class="header-right">
-        <span class="badge" id="stat-progress">已作答 0 / 0</span>
-        <span id="stat-wrong">錯題數：0</span>
+        <span class="badge hidden" id="stat-progress">已作答 0 / 0</span>
+        <span class="hidden" id="stat-wrong">錯題數：0</span>
         <div class="auth-bar" id="auth-bar">
-          <a href="login.html" class="btn-link primary">登入同步進度</a>
+          <a href="login.html" class="btn-link primary">登入</a>
         </div>
       </div>
     </div>
@@ -373,28 +473,87 @@
   </div>
 
   <main>
-    <div class="subject-tabs">
-      <button class="tab-btn active" data-subj="chi">國文</button>
-      <button class="tab-btn" data-subj="eng">英文</button>
-      <button class="tab-btn" data-subj="math">數學</button>
-      <button class="tab-btn" data-subj="sci">自然</button>
-      <button class="tab-btn" data-subj="soc">社會</button>
-    </div>
+    <!-- 1. 首頁：三選項入口 -->
+    <section id="landing-view" class="landing-card">
+      <h1>國中會考五科刷題系統</h1>
+      <p>請先選擇進入方式。登入帳號可雲端同步作答與錯題本；訪客試用可先體驗五科分類與刷題。</p>
+      <div class="landing-actions">
+        <a href="login.html" class="btn-link primary landing-btn">
+          <span>登入</span>
+          <small>同步雲端進度</small>
+        </a>
+        <a href="login.html#register" class="btn-link landing-btn">
+          <span>註冊</span>
+          <small>建立新帳號</small>
+        </a>
+        <button type="button" class="landing-btn" id="btn-guest-trial">
+          <span>訪客試用</span>
+          <small>免登入直接體驗</small>
+        </button>
+      </div>
+    </section>
 
-    <div class="controls">
-      <select id="filter-category">
-        <option value="ALL">全部領域</option>
-      </select>
-      <select id="filter-unit">
-        <option value="ALL">全部單元</option>
-      </select>
-      <button id="btn-wrong-mode">🔥 錯題本模式</button>
-      <button id="btn-mark-wrong" style="margin-left:auto;">加入錯題本</button>
-    </div>
+    <!-- 2. 五科分類大廳 -->
+    <section id="lobby-view" class="hidden">
+      <div class="lobby-header">
+        <h2>選擇科目分類</h2>
+        <button type="button" id="btn-back-landing">← 回首頁</button>
+      </div>
+      <div class="subject-grid">
+        <button type="button" class="subj-card" data-subj="chi">
+          <span class="subj-card-name">國文</span>
+          <span class="subj-card-meta" id="meta-chi">chi.json</span>
+          <span class="subj-card-cta">進入刷題 →</span>
+        </button>
+        <button type="button" class="subj-card" data-subj="eng">
+          <span class="subj-card-name">英文</span>
+          <span class="subj-card-meta" id="meta-eng">eng.json</span>
+          <span class="subj-card-cta">進入刷題 →</span>
+        </button>
+        <button type="button" class="subj-card" data-subj="math">
+          <span class="subj-card-name">數學</span>
+          <span class="subj-card-meta" id="meta-math">math.json</span>
+          <span class="subj-card-cta">進入刷題 →</span>
+        </button>
+        <button type="button" class="subj-card" data-subj="sci">
+          <span class="subj-card-name">自然</span>
+          <span class="subj-card-meta" id="meta-sci">sci.json</span>
+          <span class="subj-card-cta">進入刷題 →</span>
+        </button>
+        <button type="button" class="subj-card" data-subj="soc">
+          <span class="subj-card-name">社會</span>
+          <span class="subj-card-meta" id="meta-soc">soc.json</span>
+          <span class="subj-card-cta">進入刷題 →</span>
+        </button>
+      </div>
+    </section>
 
-    <div id="quiz-container" class="card">
-      <div class="empty">正在讀取題庫...</div>
-    </div>
+    <!-- 3. 刷題介面 -->
+    <section id="quiz-view" class="hidden">
+      <div class="subject-tabs">
+        <button class="tab-btn active" data-subj="chi">國文</button>
+        <button class="tab-btn" data-subj="eng">英文</button>
+        <button class="tab-btn" data-subj="math">數學</button>
+        <button class="tab-btn" data-subj="sci">自然</button>
+        <button class="tab-btn" data-subj="soc">社會</button>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="btn-back-lobby">← 五科分類</button>
+        <select id="filter-category">
+          <option value="ALL">全部領域</option>
+        </select>
+        <select id="filter-unit">
+          <option value="ALL">全部單元</option>
+        </select>
+        <button id="btn-wrong-mode">🔥 錯題本模式</button>
+        <button id="btn-mark-wrong" style="margin-left:auto;">加入錯題本</button>
+      </div>
+
+      <div id="quiz-container" class="card">
+        <div class="empty">正在讀取題庫...</div>
+      </div>
+    </section>
   </main>
 
   <footer id="storage-note">
@@ -419,6 +578,7 @@
     const API_BASE = "https://cap-exam-api.yunxingzhuang.workers.dev";
     const TOKEN_KEY = "cap_session_token";
     const USER_KEY = "cap_user_info";
+    const GUEST_KEY = "cap_guest_mode";
 
     const SUBJECT_NAMES = {
       chi: "國文科",
@@ -427,7 +587,9 @@
       sci: "自然科",
       soc: "社會科"
     };
+    const SUBJECT_ORDER = ["chi", "eng", "math", "sci", "soc"];
 
+    let currentView = "landing"; // landing | lobby | quiz
     let currentSubj = "chi";
     let allQuestions = [];
     let filteredQuestions = [];
@@ -441,6 +603,7 @@
     let sessionToken = localStorage.getItem(TOKEN_KEY) || "";
     let currentUser = null;
     try { currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null"); } catch (e) {}
+    let isGuestTrial = localStorage.getItem(GUEST_KEY) === "1";
 
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, c => ({
@@ -469,9 +632,55 @@
           ${currentUser.role === "admin" ? `<a href="admin.html" class="btn-link">後台</a>` : ""}
           <button type="button" onclick="logout()">登出</button>
         `;
+      } else if (isGuestTrial) {
+        bar.innerHTML = `
+          <span class="sync-status">訪客試用中</span>
+          <a href="login.html" class="btn-link primary">登入</a>
+        `;
       } else {
-        bar.innerHTML = `<a href="login.html" class="btn-link primary">登入同步進度</a>`;
+        bar.innerHTML = `<a href="login.html" class="btn-link primary">登入</a>`;
       }
+    }
+
+    function updateView(view) {
+      currentView = view;
+      document.getElementById("landing-view").classList.toggle("hidden", view !== "landing");
+      document.getElementById("lobby-view").classList.toggle("hidden", view !== "lobby");
+      document.getElementById("quiz-view").classList.toggle("hidden", view !== "quiz");
+
+      const showStats = view === "quiz";
+      document.getElementById("stat-progress").classList.toggle("hidden", !showStats);
+      document.getElementById("stat-wrong").classList.toggle("hidden", !showStats);
+
+      if (view === "landing") {
+        document.getElementById("header-title").textContent = "國中會考五科刷題系統";
+        document.getElementById("subject-summary").textContent = "請選擇登入、註冊或訪客試用";
+      } else if (view === "lobby") {
+        document.getElementById("header-title").textContent = "會考刷題系統｜五科分類";
+        document.getElementById("subject-summary").textContent = "點擊任一科目進入單元篩選與作答";
+        refreshLobbyMeta();
+      } else {
+        document.getElementById("header-title").textContent = `會考刷題系統｜${SUBJECT_NAMES[currentSubj]}`;
+      }
+    }
+
+    function goLanding() {
+      localStorage.removeItem(GUEST_KEY);
+      isGuestTrial = false;
+      renderAuthBar();
+      updateView("landing");
+    }
+
+    // [修正 #9] 已登入者點「訪客試用」時忽略寫入 guest 模式，直接進大廳
+    function enterGuestTrial() {
+      if (sessionToken && currentUser) {
+        updateView("lobby");
+        return;
+      }
+      localStorage.setItem(GUEST_KEY, "1");
+      isGuestTrial = true;
+      renderAuthBar();
+      updateView("lobby");
     }
 
     function clearSession() {
@@ -481,8 +690,10 @@
       currentUser = null;
       renderAuthBar();
       loadLocalState(currentSubj);
-      applyFilter();
-      updateStats();
+      if (currentView === "quiz") {
+        applyFilter();
+        updateStats();
+      }
     }
 
     async function logout() {
@@ -495,28 +706,55 @@
         } catch (e) {}
       }
       clearSession();
+      goLanding();
     }
 
     function getStorageKey(subj) {
       return `cap_exam_${subj}_state_v1`;
     }
 
+    // [修正 #1] wrongIds 統一轉字串
     function loadLocalState(subj) {
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(getStorageKey(subj))); } catch (e) {}
+      const rawWrong = Array.isArray(saved?.wrongIds) ? saved.wrongIds : [];
       state = {
-        wrongIds: Array.isArray(saved?.wrongIds) ? saved.wrongIds : [],
+        wrongIds: [...new Set(rawWrong.map(String))],
         answered: saved?.answered && typeof saved.answered === "object" ? saved.answered : {}
       };
     }
 
+    // [修正 #2] saveLocalState 只存當前科目子集，避免 Lobby 統計混入其他科目
     function saveLocalState() {
       if (allQuestions.length) {
-        localStorage.setItem(getStorageKey(currentSubj), JSON.stringify(state));
+        const subjIds = new Set(allQuestions.map(q => String(q.id)));
+        const subjWrong = [...new Set(state.wrongIds.map(String))].filter(id => subjIds.has(id));
+        const subjAnswered = {};
+        Object.keys(state.answered).forEach(id => {
+          const key = String(id);
+          if (subjIds.has(key)) subjAnswered[key] = state.answered[id];
+        });
+        localStorage.setItem(getStorageKey(currentSubj), JSON.stringify({
+          wrongIds: subjWrong,
+          answered: subjAnswered
+        }));
       }
       updateStats();
     }
 
+    function refreshLobbyMeta() {
+      SUBJECT_ORDER.forEach(subj => {
+        const el = document.getElementById(`meta-${subj}`);
+        if (!el) return;
+        let saved = null;
+        try { saved = JSON.parse(localStorage.getItem(getStorageKey(subj))); } catch (e) {}
+        const done = saved?.answered && typeof saved.answered === "object" ? Object.keys(saved.answered).length : 0;
+        const wrong = Array.isArray(saved?.wrongIds) ? [...new Set(saved.wrongIds.map(String))].length : 0;
+        el.textContent = done || wrong ? `已作答 ${done} 題・錯題 ${wrong}` : `${subj}.json`;
+      });
+    }
+
+    // [修正 #1 & #3] 合併雲端與本地紀錄（不覆蓋離線答案），並檢查 token 競態
     async function syncFromCloud() {
       if (!sessionToken) return;
       setSyncStatus("同步中...");
@@ -533,11 +771,25 @@
         if (!res.ok) throw new Error("無法讀取雲端狀態");
         const data = await res.json();
         if (token !== sessionToken) return;
-        state.wrongIds = Array.isArray(data.wrongIds) ? data.wrongIds : [];
-        state.answered = data.answered && typeof data.answered === "object" ? data.answered : {};
+
+        const cloudAnswered = data.answered && typeof data.answered === "object" ? data.answered : {};
+        const mergedAnswered = { ...cloudAnswered };
+        Object.keys(state.answered).forEach(id => {
+          const key = String(id);
+          if (!(key in mergedAnswered)) mergedAnswered[key] = state.answered[id];
+        });
+
+        const cloudWrong = Array.isArray(data.wrongIds) ? data.wrongIds.map(String) : [];
+        const localWrong = Array.isArray(state.wrongIds) ? state.wrongIds.map(String) : [];
+
+        state.answered = mergedAnswered;
+        state.wrongIds = [...new Set([...cloudWrong, ...localWrong])];
+
         saveLocalState();
         setSyncStatus("已同步 ✔");
-        if (wrongMode) applyFilter(); else renderQuestion();
+        if (currentView === "quiz") {
+          if (wrongMode) applyFilter(); else renderQuestion();
+        }
       } catch (err) {
         console.warn("雲端讀取失敗，暫用本地紀錄：", err);
         setSyncStatus("離線（本地暫存）");
@@ -598,22 +850,23 @@
 
     function updateStats() {
       const subjIds = new Set(allQuestions.map(q => String(q.id)));
-      const subjWrongCount = state.wrongIds.filter(id => subjIds.has(String(id))).length;
-      const subjDoneCount = Object.keys(state.answered).filter(id => subjIds.has(id)).length;
+      const wrongSet = new Set(state.wrongIds.map(String));
+      const subjWrongCount = [...subjIds].filter(id => wrongSet.has(id)).length;
+      const subjDoneCount = Object.keys(state.answered).filter(id => subjIds.has(String(id))).length;
       document.getElementById("stat-wrong").textContent = `錯題數：${subjWrongCount}`;
       document.getElementById("stat-progress").textContent = `已作答 ${subjDoneCount} / ${allQuestions.length}`;
     }
 
-    function loadSubject(subj) {
+    function loadSubject(subj, openQuizView = true) {
       const seq = ++loadSeq;
       currentSubj = subj;
       wrongMode = false;
+      submittingAnswer = false; // [修正 #5] 切換科目時重置作答鎖
       revealedNonChoice.clear();
       allQuestions = [];
       filteredQuestions = [];
       currentIndex = 0;
       document.getElementById("btn-wrong-mode").className = "";
-      document.getElementById("header-title").textContent = `會考刷題系統｜${SUBJECT_NAMES[subj]}`;
       document.getElementById("subject-summary").textContent = "載入題庫資訊中...";
       document.getElementById("quiz-container").innerHTML =
         `<div class="empty">正在讀取 <code>${escapeHtml(subj)}.json</code> 題庫...</div>`;
@@ -621,6 +874,8 @@
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.subj === subj);
       });
+
+      if (openQuizView) updateView("quiz");
 
       loadLocalState(subj);
       updateStats();
@@ -640,11 +895,22 @@
           populateUnitDropdown();
           applyFilter();
           updateStats();
+          const metaEl = document.getElementById(`meta-${subj}`);
+          if (metaEl) {
+            const subjIds = new Set(allQuestions.map(q => String(q.id)));
+            const wrongSet = new Set(state.wrongIds.map(String));
+            const done = Object.keys(state.answered).filter(id => subjIds.has(String(id))).length;
+            const wrong = [...subjIds].filter(id => wrongSet.has(id)).length;
+            metaEl.textContent = `共 ${allQuestions.length} 題・已作答 ${done}・錯題 ${wrong}`;
+          }
           if (sessionToken) syncFromCloud();
         })
         .catch(err => {
           if (seq !== loadSeq) return;
           allQuestions = [];
+          // [修正 #8] catch 分支重置篩選器下拉選單
+          document.getElementById("filter-category").innerHTML = `<option value="ALL">全部領域</option>`;
+          document.getElementById("filter-unit").innerHTML = `<option value="ALL">全部單元</option>`;
           document.getElementById("subject-summary").textContent = `${SUBJECT_NAMES[subj]}｜載入失敗`;
           updateStats();
           document.getElementById("quiz-container").innerHTML =
@@ -672,11 +938,13 @@
         units.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("");
     }
 
+    // [修正 #1] applyFilter 使用字串比對
     function applyFilter() {
       const cat = document.getElementById("filter-category").value;
       const unit = document.getElementById("filter-unit").value;
+      const wrongSet = new Set(state.wrongIds.map(String));
       filteredQuestions = allQuestions.filter(q => {
-        if (wrongMode && !state.wrongIds.includes(q.id)) return false;
+        if (wrongMode && !wrongSet.has(String(q.id))) return false;
         if (cat !== "ALL" && q.sub_subject !== cat) return false;
         if (unit !== "ALL" && q.unit !== unit) return false;
         return true;
@@ -711,7 +979,7 @@
       btnMark.style.display = "inline-block";
       const q = filteredQuestions[currentIndex];
       const qIdStr = String(q.id);
-      const isWrong = state.wrongIds.includes(q.id);
+      const isWrong = state.wrongIds.map(String).includes(qIdStr);
       btnMark.textContent = isWrong ? "移出錯題本" : "加入錯題本";
       btnMark.className = isWrong ? "active-tab" : "";
 
@@ -805,17 +1073,19 @@
       renderQuestion();
     }
 
+    // [修正 #1] wrongIds 統一存字串
     async function selectOption(qId, letter) {
       if (submittingAnswer) return;
       const q = allQuestions.find(item => String(item.id) === String(qId));
       if (!q) return;
+      const qIdStr = String(q.id);
       const hasAnswer = typeof q.answer === "string" && q.answer.trim() !== "";
       const isCorrect = hasAnswer ? (letter === q.answer.trim().toUpperCase()) : false;
 
       submittingAnswer = true;
-      state.answered[String(q.id)] = letter;
-      if (hasAnswer && !isCorrect && !state.wrongIds.includes(q.id)) {
-        state.wrongIds.push(q.id);
+      state.answered[qIdStr] = letter;
+      if (hasAnswer && !isCorrect && !state.wrongIds.map(String).includes(qIdStr)) {
+        state.wrongIds.push(qIdStr);
       }
 
       saveLocalState();
@@ -837,7 +1107,7 @@
       }
     }
 
-    // 放大燈箱：滾輪縮放、拖曳平移、雙指捏合、雙擊切換、HD 重載
+    // 放大燈箱：滾輪縮放、拖曳平移（含邊界 clamp）、雙指捏合、雙擊切換、HD 重載
     const imgModal = document.getElementById("img-modal");
     const zoomViewport = document.getElementById("zoom-viewport");
     const modalImg = document.getElementById("modal-img");
@@ -854,7 +1124,25 @@
     let lastPanPoint = null;
     let lastTapTime = 0;
 
+    // [修正 #10] 計算平移邊界並 clamp
+    function clampPan() {
+      if (scale <= 1) {
+        tx = 0;
+        ty = 0;
+        return;
+      }
+      const vpRect = zoomViewport.getBoundingClientRect();
+      const imgRect = modalImg.getBoundingClientRect();
+      const baseW = imgRect.width / scale;
+      const baseH = imgRect.height / scale;
+      const maxX = Math.max(0, (baseW * scale - vpRect.width) / 2 + 40);
+      const maxY = Math.max(0, (baseH * scale - vpRect.height) / 2 + 40);
+      tx = Math.min(maxX, Math.max(-maxX, tx));
+      ty = Math.min(maxY, Math.max(-maxY, ty));
+    }
+
     function applyZoomTransform() {
+      clampPan();
       modalImg.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
       zoomViewport.classList.toggle("zoomed", scale > 1 || tx !== 0 || ty !== 0);
       zoomLabel.textContent = `${Math.round(scale * 100)}%`;
@@ -881,9 +1169,11 @@
       applyZoomTransform();
     }
 
+    // [修正 #6] 開啟燈箱時重置 lastTapTime
     function openModal(src) {
       const safe = sanitizeImageUrl(src);
       if (!safe) return;
+      lastTapTime = 0;
       baseImgSrc = safe;
       modalImg.src = safe;
       resetZoom();
@@ -991,8 +1281,15 @@
       if (e.key === "Escape" && imgModal.classList.contains("open")) closeModal();
     });
 
+    document.getElementById("btn-guest-trial").addEventListener("click", enterGuestTrial);
+    document.getElementById("btn-back-landing").addEventListener("click", goLanding);
+    document.getElementById("btn-back-lobby").addEventListener("click", () => updateView("lobby"));
+
+    document.querySelectorAll(".subj-card").forEach(card => {
+      card.addEventListener("click", () => loadSubject(card.dataset.subj, true));
+    });
     document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => loadSubject(btn.dataset.subj));
+      btn.addEventListener("click", () => loadSubject(btn.dataset.subj, true));
     });
     document.getElementById("filter-category").addEventListener("change", () => {
       populateUnitDropdown();
@@ -1005,13 +1302,20 @@
       e.currentTarget.className = wrongMode ? "active-tab" : "";
       applyFilter();
     });
+    // [修正 #1] btn-mark-wrong 統一用字串比對
     document.getElementById("btn-mark-wrong").addEventListener("click", () => {
       const q = filteredQuestions[currentIndex];
       if (!q) return;
-      const idx = state.wrongIds.indexOf(q.id);
+      const qIdStr = String(q.id);
+      const strIds = state.wrongIds.map(String);
+      const idx = strIds.indexOf(qIdStr);
       const nowWrong = idx === -1;
-      if (nowWrong) state.wrongIds.push(q.id);
-      else state.wrongIds.splice(idx, 1);
+      if (nowWrong) {
+        state.wrongIds = [...strIds, qIdStr];
+      } else {
+        strIds.splice(idx, 1);
+        state.wrongIds = strIds;
+      }
       saveLocalState();
       if (wrongMode && !nowWrong) {
         filteredQuestions.splice(currentIndex, 1);
@@ -1023,8 +1327,22 @@
 
     window.addEventListener("load", renderMath);
 
-    renderAuthBar();
-    loadSubject("chi");
+    // [修正 #4 & #7] 檢查登入狀態一致性，且只由 loadSubject 內觸發一次 syncFromCloud
+    if (sessionToken && !currentUser) {
+      clearSession();
+    } else {
+      renderAuthBar();
+    }
+
+    if (sessionToken && currentUser) {
+      updateView("lobby");
+      loadSubject("chi", false);
+    } else if (isGuestTrial) {
+      updateView("lobby");
+      loadSubject("chi", false);
+    } else {
+      updateView("landing");
+    }
   </script>
 </body>
 </html>
