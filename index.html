@@ -194,16 +194,21 @@
     .image-box {
       margin-bottom: 18px;
       text-align: center;
-      background: #fafafa;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 10px;
+      padding: 12px;
     }
     .image-box img {
       max-width: 100%;
       max-height: 460px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
       border-radius: 6px;
       cursor: zoom-in;
+      image-rendering: auto;
+      -webkit-font-smoothing: antialiased;
     }
     .options {
       display: flex;
@@ -278,22 +283,72 @@
       color: var(--muted);
       padding: 18px 16px 32px;
     }
-    .modal {
+
+    /* 支援縮放與拖曳的放大燈箱 */
+    .img-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.85);
+      background: rgba(15, 23, 42, 0.86);
       z-index: 100;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
+      flex-direction: column;
     }
-    .modal.open { display: flex; }
-    .modal img {
-      max-width: 95%;
-      max-height: 95%;
+    .img-modal.open { display: flex; }
+    .img-modal-toolbar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+    }
+    .img-modal-toolbar button {
+      padding: 6px 12px;
       border-radius: 8px;
-      background: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 0.88rem;
+    }
+    .img-modal-toolbar button:hover:not(:disabled) {
+      background: #334155;
+    }
+    .zoom-label {
+      min-width: 56px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.9rem;
+    }
+    .zoom-viewport {
+      flex: 1;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      touch-action: none;
+      cursor: grab;
+    }
+    .zoom-viewport.dragging { cursor: grabbing; }
+    #modal-img {
+      max-width: 94vw;
+      max-height: 84vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 8px;
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-drag: none;
+      backface-visibility: hidden;
+    }
+    .zoom-viewport.zoomed #modal-img {
+      will-change: transform;
     }
   </style>
 </head>
@@ -346,8 +401,18 @@
     作答進度與錯題本僅儲存於目前裝置與瀏覽器，更換裝置或清除瀏覽器資料後不會保留。登入帳號後將自動同步至雲端。
   </footer>
 
-  <div id="img-modal" class="modal" onclick="this.classList.remove('open')">
-    <img id="modal-img" src="" alt="放大考卷圖片" />
+  <div id="img-modal" class="img-modal" aria-hidden="true">
+    <div class="img-modal-toolbar">
+      <button type="button" id="zoom-out-btn" title="縮小">－</button>
+      <span class="zoom-label" id="zoom-label">100%</span>
+      <button type="button" id="zoom-in-btn" title="放大">＋</button>
+      <button type="button" id="zoom-reset-btn">重設</button>
+      <button type="button" id="zoom-reload-btn" title="重新載入原圖以排除快取模糊">HD 重載</button>
+      <button type="button" id="zoom-close-btn">✕ 關閉</button>
+    </div>
+    <div id="zoom-viewport" class="zoom-viewport">
+      <img id="modal-img" src="" alt="放大考卷圖片" draggable="false" decoding="async" />
+    </div>
   </div>
 
   <script>
@@ -383,6 +448,13 @@
       }[c]));
     }
 
+    function sanitizeImageUrl(url) {
+      const s = String(url || "").trim();
+      if (!s) return "";
+      if (/^https?:\/\//i.test(s) || s.startsWith("./") || s.startsWith("/")) return s;
+      return "";
+    }
+
     function setSyncStatus(msg) {
       const el = document.getElementById("sync-status");
       if (el) el.textContent = msg;
@@ -395,7 +467,7 @@
           <span>👤 ${escapeHtml(currentUser.username)}</span>
           <span class="sync-status" id="sync-status">雲端已連線</span>
           ${currentUser.role === "admin" ? `<a href="admin.html" class="btn-link">後台</a>` : ""}
-          <button onclick="logout()">登出</button>
+          <button type="button" onclick="logout()">登出</button>
         `;
       } else {
         bar.innerHTML = `<a href="login.html" class="btn-link primary">登入同步進度</a>`;
@@ -544,7 +616,7 @@
       document.getElementById("header-title").textContent = `會考刷題系統｜${SUBJECT_NAMES[subj]}`;
       document.getElementById("subject-summary").textContent = "載入題庫資訊中...";
       document.getElementById("quiz-container").innerHTML =
-        `<div class="empty">正在讀取 <code>${subj}.json</code> 題庫...</div>`;
+        `<div class="empty">正在讀取 <code>${escapeHtml(subj)}.json</code> 題庫...</div>`;
 
       document.querySelectorAll(".tab-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.subj === subj);
@@ -638,12 +710,13 @@
 
       btnMark.style.display = "inline-block";
       const q = filteredQuestions[currentIndex];
+      const qIdStr = String(q.id);
       const isWrong = state.wrongIds.includes(q.id);
       btnMark.textContent = isWrong ? "移出錯題本" : "加入錯題本";
       btnMark.className = isWrong ? "active-tab" : "";
 
       const isChoice = Array.isArray(q.options) && q.options.length > 0;
-      const userChoice = state.answered[String(q.id)];
+      const userChoice = state.answered[qIdStr];
       const hasAnswer = typeof q.answer === "string" && q.answer.trim() !== "";
 
       let html = `
@@ -658,12 +731,12 @@
       if (q.group_text) html += `<div class="group-text">${escapeHtml(q.group_text)}</div>`;
       html += `<div class="question-text">${escapeHtml(q.question)}</div>`;
 
-      if (q.image) {
-        const safeImg = escapeHtml(q.image);
+      const safeImg = sanitizeImageUrl(q.image);
+      if (safeImg) {
         html += `
           <div class="image-box">
-            <img src="${safeImg}" alt="考題圖片" onclick="openModal(this.src)" />
-            <div style="font-size:0.8rem;color:#6b7280;margin-top:4px;">點擊圖片可放大檢視</div>
+            <img src="${escapeHtml(safeImg)}" alt="考題圖片" loading="eager" decoding="async" data-zoom-src="${escapeHtml(safeImg)}" />
+            <div style="font-size:0.8rem;color:#6b7280;margin-top:6px;">點擊圖片可放大、滾輪／雙指捏合縮放與拖曳檢視</div>
           </div>
         `;
       }
@@ -681,7 +754,7 @@
               cls += " selected-neutral";
             }
           }
-          html += `<button class="${cls}" ${submittingAnswer ? "disabled" : ""} onclick="selectOption('${escapeHtml(q.id)}', '${letter}')">${escapeHtml(opt)}</button>`;
+          html += `<button type="button" class="${cls}" ${submittingAnswer ? "disabled" : ""} data-qid="${escapeHtml(qIdStr)}" data-letter="${letter}">${escapeHtml(opt)}</button>`;
         });
         html += `</div>`;
 
@@ -691,7 +764,7 @@
       } else {
         html += `<div class="notice">此題為非選擇題，請先自行思考作答後再展開參考詳解。</div>`;
         const isShown = revealedNonChoice.has(q.id);
-        html += `<button class="primary" onclick="toggleNonChoice('${escapeHtml(q.id)}')">${isShown ? "隱藏答案／詳解" : "顯示答案／詳解"}</button>`;
+        html += `<button type="button" class="primary" data-toggle-qid="${escapeHtml(qIdStr)}">${isShown ? "隱藏答案／詳解" : "顯示答案／詳解"}</button>`;
         if (isShown) {
           html += `<div class="explanation"><strong>答案／詳解：</strong><br>${escapeHtml(q.explanation || q.answer || "本題尚未提供答案。")}</div>`;
         }
@@ -699,13 +772,28 @@
 
       html += `
         <div class="nav-bar">
-          <button onclick="move(-1)" ${currentIndex === 0 ? "disabled" : ""}>← 上一題</button>
+          <button type="button" id="btn-prev" ${currentIndex === 0 ? "disabled" : ""}>← 上一題</button>
           <span style="color:#6b7280;font-size:0.9rem;">第 ${currentIndex + 1} / ${filteredQuestions.length} 題</span>
-          <button class="primary" onclick="move(1)" ${currentIndex === filteredQuestions.length - 1 ? "disabled" : ""}>下一題 →</button>
+          <button type="button" class="primary" id="btn-next" ${currentIndex === filteredQuestions.length - 1 ? "disabled" : ""}>下一題 →</button>
         </div>
       `;
 
       box.innerHTML = html;
+
+      const cardImg = box.querySelector(".image-box img");
+      if (cardImg) {
+        cardImg.addEventListener("click", () => openModal(cardImg.dataset.zoomSrc || cardImg.src));
+      }
+      box.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => selectOption(btn.dataset.qid, btn.dataset.letter));
+      });
+      const toggleBtn = box.querySelector("[data-toggle-qid]");
+      if (toggleBtn) {
+        toggleBtn.addEventListener("click", () => toggleNonChoice(toggleBtn.dataset.toggleQid));
+      }
+      document.getElementById("btn-prev")?.addEventListener("click", () => move(-1));
+      document.getElementById("btn-next")?.addEventListener("click", () => move(1));
+
       renderMath();
     }
 
@@ -749,13 +837,158 @@
       }
     }
 
-    function openModal(src) {
-      document.getElementById("modal-img").src = src;
-      document.getElementById("img-modal").classList.add("open");
+    // 放大燈箱：滾輪縮放、拖曳平移、雙指捏合、雙擊切換、HD 重載
+    const imgModal = document.getElementById("img-modal");
+    const zoomViewport = document.getElementById("zoom-viewport");
+    const modalImg = document.getElementById("modal-img");
+    const zoomLabel = document.getElementById("zoom-label");
+
+    const MIN_SCALE = 1;
+    const MAX_SCALE = 5;
+    let baseImgSrc = "";
+    let scale = 1;
+    let tx = 0;
+    let ty = 0;
+    const pointers = new Map();
+    let lastPinchDist = null;
+    let lastPanPoint = null;
+    let lastTapTime = 0;
+
+    function applyZoomTransform() {
+      modalImg.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      zoomViewport.classList.toggle("zoomed", scale > 1 || tx !== 0 || ty !== 0);
+      zoomLabel.textContent = `${Math.round(scale * 100)}%`;
     }
 
+    function resetZoom() {
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      applyZoomTransform();
+    }
+
+    function zoomAt(nextScale, clientX, clientY) {
+      const clamped = Math.min(MAX_SCALE, Math.max(MIN_SCALE, nextScale));
+      if (clamped === scale) return;
+      const rect = zoomViewport.getBoundingClientRect();
+      const cx = clientX - rect.left - rect.width / 2;
+      const cy = clientY - rect.top - rect.height / 2;
+      const ratio = clamped / scale;
+      tx = cx - (cx - tx) * ratio;
+      ty = cy - (cy - ty) * ratio;
+      scale = clamped;
+      if (scale === 1) { tx = 0; ty = 0; }
+      applyZoomTransform();
+    }
+
+    function openModal(src) {
+      const safe = sanitizeImageUrl(src);
+      if (!safe) return;
+      baseImgSrc = safe;
+      modalImg.src = safe;
+      resetZoom();
+      imgModal.classList.add("open");
+      imgModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeModal() {
+      pointers.clear();
+      lastPinchDist = null;
+      lastPanPoint = null;
+      zoomViewport.classList.remove("dragging");
+      imgModal.classList.remove("open");
+      imgModal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("zoom-close-btn").addEventListener("click", closeModal);
+    document.getElementById("zoom-reset-btn").addEventListener("click", resetZoom);
+    document.getElementById("zoom-reload-btn").addEventListener("click", () => {
+      if (!baseImgSrc) return;
+      const sep = baseImgSrc.includes("?") ? "&" : "?";
+      modalImg.src = `${baseImgSrc}${sep}hd=${Date.now()}`;
+      resetZoom();
+    });
+    document.getElementById("zoom-in-btn").addEventListener("click", () => {
+      const r = zoomViewport.getBoundingClientRect();
+      zoomAt(scale + 0.5, r.left + r.width / 2, r.top + r.height / 2);
+    });
+    document.getElementById("zoom-out-btn").addEventListener("click", () => {
+      const r = zoomViewport.getBoundingClientRect();
+      zoomAt(scale - 0.5, r.left + r.width / 2, r.top + r.height / 2);
+    });
+
+    zoomViewport.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.3 : -0.3;
+      zoomAt(scale + delta, e.clientX, e.clientY);
+    }, { passive: false });
+
+    zoomViewport.addEventListener("pointerdown", (e) => {
+      zoomViewport.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      zoomViewport.classList.add("dragging");
+      if (pointers.size === 1) {
+        lastPanPoint = { x: e.clientX, y: e.clientY };
+      } else if (pointers.size === 2) {
+        const [p1, p2] = [...pointers.values()];
+        lastPinchDist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+        lastPanPoint = null;
+      }
+    });
+
+    zoomViewport.addEventListener("pointermove", (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 2) {
+        const [p1, p2] = [...pointers.values()];
+        const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+        if (lastPinchDist) {
+          const midX = (p1.x + p2.x) / 2;
+          const midY = (p1.y + p2.y) / 2;
+          zoomAt(scale * (dist / lastPinchDist), midX, midY);
+        }
+        lastPinchDist = dist;
+      } else if (pointers.size === 1 && lastPanPoint && scale > 1) {
+        tx += e.clientX - lastPanPoint.x;
+        ty += e.clientY - lastPanPoint.y;
+        lastPanPoint = { x: e.clientX, y: e.clientY };
+        applyZoomTransform();
+      }
+    });
+
+    function onZoomPointerEnd(e) {
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) lastPinchDist = null;
+      if (pointers.size === 1) {
+        const [only] = [...pointers.values()];
+        lastPanPoint = { x: only.x, y: only.y };
+      } else {
+        lastPanPoint = null;
+        zoomViewport.classList.remove("dragging");
+      }
+    }
+
+    zoomViewport.addEventListener("pointerup", onZoomPointerEnd);
+    zoomViewport.addEventListener("pointercancel", onZoomPointerEnd);
+
+    zoomViewport.addEventListener("dblclick", (e) => {
+      if (scale > 1) resetZoom();
+      else zoomAt(2.5, e.clientX, e.clientY);
+    });
+
+    modalImg.addEventListener("touchend", (e) => {
+      if (e.changedTouches.length !== 1) return;
+      const now = Date.now();
+      if (now - lastTapTime < 280) {
+        const t = e.changedTouches[0];
+        if (scale > 1) resetZoom();
+        else zoomAt(2.5, t.clientX, t.clientY);
+      }
+      lastTapTime = now;
+    }, { passive: true });
+
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") document.getElementById("img-modal").classList.remove("open");
+      if (e.key === "Escape" && imgModal.classList.contains("open")) closeModal();
     });
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
