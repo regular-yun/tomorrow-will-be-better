@@ -24,6 +24,70 @@
       --error-border: #ef4444;
     }
     * { box-sizing: border-box; }
+    <!-- 用法：把本文件全部内容贴到 index.html 的 </body> 之前（原有 <script> 之后） -->
+<style>
+  :root {
+    --morandi: linear-gradient(135deg, #A7B6A8 0%, #C9B8A8 50%, #D6C6C0 100%);
+    --morandi-soft: linear-gradient(135deg, rgba(167,182,168,.7), rgba(201,184,168,.7), rgba(214,198,192,.7));
+  }
+  body.on-landing::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--morandi);
+  }
+  body.on-landing .landing-card {
+    border: 6px solid transparent;
+    background: linear-gradient(#fff, #fff) padding-box, var(--morandi) border-box;
+  }
+  body.on-landing footer { color: #1f2937; }
+  .landing-btn.primary, a.btn-link.primary.landing-btn,
+  #auth-bar a.btn-link.primary {
+    background: var(--morandi-soft);
+    border-color: #7f917f;
+    color: #1f2937;
+  }
+  a.btn-link.primary.landing-btn:hover,
+  #auth-bar a.btn-link.primary:hover {
+    background: var(--morandi);
+  }
+  a.btn-link:focus-visible, button:focus-visible {
+    outline: 3px solid #4f6350;
+    outline-offset: 2px;
+  }
+</style>
+<script>
+  // 认证页默认 tab（待确认）：null = 不指定；也可填 "login" 或 "register"
+  const AUTH_DEFAULT_TAB = null;
+  const authUrl = () => AUTH_DEFAULT_TAB ? `login.html#${AUTH_DEFAULT_TAB}` : "login.html";
+  const isLoggedIn = () => Boolean(sessionToken && currentUser);
+
+  const baseRenderAuthBar = renderAuthBar;
+  renderAuthBar = function () {
+    if (isLoggedIn()) return baseRenderAuthBar();
+    // 首页已有入口，顶部不再重复显示
+    document.getElementById("auth-bar").innerHTML = currentView === "landing" ? "" : `
+      ${isGuestTrial ? '<span class="sync-status">訪客試用中</span>' : ""}
+      <a href="${authUrl()}" class="btn-link primary">登入 / 註冊</a>`;
+  };
+
+  const baseUpdateView = updateView;
+  updateView = function (view) {
+    // 已登录用户不进入带“登入／註冊”的首页
+    if (view === "landing" && isLoggedIn()) view = "lobby";
+    baseUpdateView(view);
+    document.body.classList.toggle("on-landing", view === "landing");
+    document.getElementById("btn-back-landing").classList.toggle("hidden", isLoggedIn());
+    if (!isLoggedIn()) renderAuthBar();
+  };
+
+  // 首页按钮是明确选择「登入」；顶部「登入 / 註冊」维持不预设
+  document.querySelector("#landing-view a.btn-link.primary").href = "login.html#login";
+
+  renderAuthBar();
+  updateView(currentView);
+</script>
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
