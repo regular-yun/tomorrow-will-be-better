@@ -22,72 +22,10 @@
       --error-bg: #fef2f2;
       --error-text: #991b1b;
       --error-border: #ef4444;
+      --morandi: linear-gradient(135deg, #A7B6A8 0%, #C9B8A8 50%, #D6C6C0 100%);
+      --morandi-soft: linear-gradient(135deg, rgba(167,182,168,.7), rgba(201,184,168,.7), rgba(214,198,192,.7));
     }
     * { box-sizing: border-box; }
-    <!-- 用法：把本文件全部内容贴到 index.html 的 </body> 之前（原有 <script> 之后） -->
-<style>
-  :root {
-    --morandi: linear-gradient(135deg, #A7B6A8 0%, #C9B8A8 50%, #D6C6C0 100%);
-    --morandi-soft: linear-gradient(135deg, rgba(167,182,168,.7), rgba(201,184,168,.7), rgba(214,198,192,.7));
-  }
-  body.on-landing::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background: var(--morandi);
-  }
-  body.on-landing .landing-card {
-    border: 6px solid transparent;
-    background: linear-gradient(#fff, #fff) padding-box, var(--morandi) border-box;
-  }
-  body.on-landing footer { color: #1f2937; }
-  .landing-btn.primary, a.btn-link.primary.landing-btn,
-  #auth-bar a.btn-link.primary {
-    background: var(--morandi-soft);
-    border-color: #7f917f;
-    color: #1f2937;
-  }
-  a.btn-link.primary.landing-btn:hover,
-  #auth-bar a.btn-link.primary:hover {
-    background: var(--morandi);
-  }
-  a.btn-link:focus-visible, button:focus-visible {
-    outline: 3px solid #4f6350;
-    outline-offset: 2px;
-  }
-</style>
-<script>
-  // 认证页默认 tab（待确认）：null = 不指定；也可填 "login" 或 "register"
-  const AUTH_DEFAULT_TAB = null;
-  const authUrl = () => AUTH_DEFAULT_TAB ? `login.html#${AUTH_DEFAULT_TAB}` : "login.html";
-  const isLoggedIn = () => Boolean(sessionToken && currentUser);
-
-  const baseRenderAuthBar = renderAuthBar;
-  renderAuthBar = function () {
-    if (isLoggedIn()) return baseRenderAuthBar();
-    // 首页已有入口，顶部不再重复显示
-    document.getElementById("auth-bar").innerHTML = currentView === "landing" ? "" : `
-      ${isGuestTrial ? '<span class="sync-status">訪客試用中</span>' : ""}
-      <a href="${authUrl()}" class="btn-link primary">登入 / 註冊</a>`;
-  };
-
-  const baseUpdateView = updateView;
-  updateView = function (view) {
-    // 已登录用户不进入带“登入／註冊”的首页
-    if (view === "landing" && isLoggedIn()) view = "lobby";
-    baseUpdateView(view);
-    document.body.classList.toggle("on-landing", view === "landing");
-    document.getElementById("btn-back-landing").classList.toggle("hidden", isLoggedIn());
-    if (!isLoggedIn()) renderAuthBar();
-  };
-
-  // 首页按钮是明确选择「登入」；顶部「登入 / 註冊」维持不预设
-  document.querySelector("#landing-view a.btn-link.primary").href = "login.html#login";
-
-  renderAuthBar();
-  updateView(currentView);
-</script>
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
@@ -153,7 +91,6 @@
       margin: 20px auto;
       padding: 0 16px 60px;
     }
-
     /* 首頁三選項入口 */
     .landing-card {
       background: var(--card);
@@ -198,7 +135,6 @@
       font-size: 0.78rem;
       opacity: 0.85;
     }
-
     /* 五科分類大廳 */
     .lobby-header {
       display: flex;
@@ -251,7 +187,6 @@
       font-weight: 600;
       color: var(--text);
     }
-
     .subject-tabs {
       display: flex;
       gap: 8px;
@@ -447,7 +382,6 @@
       color: var(--muted);
       padding: 18px 16px 32px;
     }
-
     /* 支援縮放與拖曳的放大燈箱 */
     .img-modal {
       display: none;
@@ -513,6 +447,35 @@
     }
     .zoom-viewport.zoomed #modal-img {
       will-change: transform;
+    }
+
+    /* ===== Morandi 主題（landing 頁面，覆蓋前面樣式）===== */
+    body.on-landing::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: var(--morandi);
+    }
+    body.on-landing .landing-card {
+      border: 6px solid transparent;
+      background: linear-gradient(#fff, #fff) padding-box, var(--morandi) border-box;
+    }
+    body.on-landing footer { color: #1f2937; }
+    .landing-btn.primary,
+    a.btn-link.primary.landing-btn,
+    #auth-bar a.btn-link.primary {
+      background: var(--morandi-soft);
+      border-color: #7f917f;
+      color: #1f2937;
+    }
+    a.btn-link.primary.landing-btn:hover,
+    #auth-bar a.btn-link.primary:hover {
+      background: var(--morandi);
+    }
+    a.btn-link:focus-visible, button:focus-visible {
+      outline: 3px solid #4f6350;
+      outline-offset: 2px;
     }
   </style>
 </head>
@@ -735,7 +698,6 @@
       updateView("landing");
     }
 
-    // [修正 #9] 已登入者點「訪客試用」時忽略寫入 guest 模式，直接進大廳
     function enterGuestTrial() {
       if (sessionToken && currentUser) {
         updateView("lobby");
@@ -777,7 +739,6 @@
       return `cap_exam_${subj}_state_v1`;
     }
 
-    // [修正 #1] wrongIds 統一轉字串
     function loadLocalState(subj) {
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(getStorageKey(subj))); } catch (e) {}
@@ -788,7 +749,6 @@
       };
     }
 
-    // [修正 #2] saveLocalState 只存當前科目子集，避免 Lobby 統計混入其他科目
     function saveLocalState() {
       if (allQuestions.length) {
         const subjIds = new Set(allQuestions.map(q => String(q.id)));
@@ -818,7 +778,6 @@
       });
     }
 
-    // [修正 #1 & #3] 合併雲端與本地紀錄（不覆蓋離線答案），並檢查 token 競態
     async function syncFromCloud() {
       if (!sessionToken) return;
       setSyncStatus("同步中...");
@@ -925,7 +884,7 @@
       const seq = ++loadSeq;
       currentSubj = subj;
       wrongMode = false;
-      submittingAnswer = false; // [修正 #5] 切換科目時重置作答鎖
+      submittingAnswer = false;
       revealedNonChoice.clear();
       allQuestions = [];
       filteredQuestions = [];
@@ -972,7 +931,6 @@
         .catch(err => {
           if (seq !== loadSeq) return;
           allQuestions = [];
-          // [修正 #8] catch 分支重置篩選器下拉選單
           document.getElementById("filter-category").innerHTML = `<option value="ALL">全部領域</option>`;
           document.getElementById("filter-unit").innerHTML = `<option value="ALL">全部單元</option>`;
           document.getElementById("subject-summary").textContent = `${SUBJECT_NAMES[subj]}｜載入失敗`;
@@ -1002,7 +960,6 @@
         units.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("");
     }
 
-    // [修正 #1] applyFilter 使用字串比對
     function applyFilter() {
       const cat = document.getElementById("filter-category").value;
       const unit = document.getElementById("filter-unit").value;
@@ -1137,7 +1094,6 @@
       renderQuestion();
     }
 
-    // [修正 #1] wrongIds 統一存字串
     async function selectOption(qId, letter) {
       if (submittingAnswer) return;
       const q = allQuestions.find(item => String(item.id) === String(qId));
@@ -1171,7 +1127,7 @@
       }
     }
 
-    // 放大燈箱：滾輪縮放、拖曳平移（含邊界 clamp）、雙指捏合、雙擊切換、HD 重載
+    /* 放大燈箱：滾輪縮放、拖曳平移、雙指捏合、雙擊切換、HD 重載 */
     const imgModal = document.getElementById("img-modal");
     const zoomViewport = document.getElementById("zoom-viewport");
     const modalImg = document.getElementById("modal-img");
@@ -1188,7 +1144,6 @@
     let lastPanPoint = null;
     let lastTapTime = 0;
 
-    // [修正 #10] 計算平移邊界並 clamp
     function clampPan() {
       if (scale <= 1) {
         tx = 0;
@@ -1233,7 +1188,6 @@
       applyZoomTransform();
     }
 
-    // [修正 #6] 開啟燈箱時重置 lastTapTime
     function openModal(src) {
       const safe = sanitizeImageUrl(src);
       if (!safe) return;
@@ -1366,7 +1320,6 @@
       e.currentTarget.className = wrongMode ? "active-tab" : "";
       applyFilter();
     });
-    // [修正 #1] btn-mark-wrong 統一用字串比對
     document.getElementById("btn-mark-wrong").addEventListener("click", () => {
       const q = filteredQuestions[currentIndex];
       if (!q) return;
@@ -1391,7 +1344,35 @@
 
     window.addEventListener("load", renderMath);
 
-    // [修正 #4 & #7] 檢查登入狀態一致性，且只由 loadSubject 內觸發一次 syncFromCloud
+    /* ===== 補丁：登入狀態與大廳流程調整（原 head 內補丁搬到這裡）===== */
+    const AUTH_DEFAULT_TAB = null; // null = 不指定；可填 "login" 或 "register"
+    const authUrl = () => AUTH_DEFAULT_TAB ? `login.html#${AUTH_DEFAULT_TAB}` : "login.html";
+    const isLoggedIn = () => Boolean(sessionToken && currentUser);
+
+    const baseRenderAuthBar = renderAuthBar;
+    renderAuthBar = function () {
+      if (isLoggedIn()) return baseRenderAuthBar();
+      // 首頁已有入口，頂部不再重複顯示
+      document.getElementById("auth-bar").innerHTML = currentView === "landing" ? "" : `
+        ${isGuestTrial ? '<span class="sync-status">訪客試用中</span>' : ""}
+        <a href="${authUrl()}" class="btn-link primary">登入 / 註冊</a>`;
+    };
+
+    const baseUpdateView = updateView;
+    updateView = function (view) {
+      // 已登入使用者不進入帶「登入／註冊」的首頁
+      if (view === "landing" && isLoggedIn()) view = "lobby";
+      baseUpdateView(view);
+      document.body.classList.toggle("on-landing", view === "landing");
+      document.getElementById("btn-back-landing").classList.toggle("hidden", isLoggedIn());
+      if (!isLoggedIn()) renderAuthBar();
+    };
+
+    // 首頁按鈕是明確選擇「登入」；頂部「登入 / 註冊」維持不預設
+    document.querySelector("#landing-view a.btn-link.primary").href = "login.html#login";
+
+    /* ===== 初始化 ===== */
+    // 檢查登入狀態一致性，且只由 loadSubject 內觸發一次 syncFromCloud
     if (sessionToken && !currentUser) {
       clearSession();
     } else {
