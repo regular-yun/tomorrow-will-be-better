@@ -17,80 +17,16 @@
       --err-text: #991b1b;
       --ok-bg: #ecfdf5;
       --ok-text: #065f46;
+      --morandi: linear-gradient(135deg, #A7B6A8 0%, #C9B8A8 50%, #D6C6C0 100%);
     }
     * { box-sizing: border-box; }
-    <!-- 用法：把本文件全部内容贴到 login.html 的 </body> 之前（原有 <script> 之后） -->
-<style>
-  :root { --morandi: linear-gradient(135deg, #A7B6A8 0%, #C9B8A8 50%, #D6C6C0 100%); --primary: #4f6350; }
-  body { background: var(--morandi) fixed; }
-  .card { border: 6px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--morandi) border-box; }
-  button, button:hover { background: var(--morandi); color: #1f2937; border: 1px solid #7f917f; }
-  button:hover:not(:disabled) { filter: brightness(1.05); }
-  input:focus { box-shadow: 0 0 0 3px rgba(79, 99, 80, .25); }
-  .tab:focus-visible, button:focus-visible, .guest-link:focus-visible { outline: 3px solid #4f6350; outline-offset: 2px; }
-  .guest-link { display: block; margin-top: 14px; text-align: center; color: #4f6350; font-weight: 600; }
-</style>
-<script>
-  const tabs = { login: document.getElementById("tab-login"), register: document.getElementById("tab-register") };
-  const authForm = document.getElementById("auth-form");
-  const msgBox = document.getElementById("msg-box");
-  msgBox.setAttribute("role", "alert");
-  document.querySelector(".tabs").setAttribute("role", "tablist");
-
-  function showNoTab() {
-    currentMode = null;
-    clearMsg();
-    authForm.classList.add("hidden");
-    Object.values(tabs).forEach(t => { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
-    document.getElementById("mode-hint").textContent = "請先選擇「登入」或「註冊」。";
-  }
-
-  const baseSwitchTab = switchTab;
-  switchTab = function (mode) {
-    // 保留「註冊成功」訊息（原本會在切換 tab 時被清掉）
-    const keep = currentMode === "register" && mode === "login" && msgBox.classList.contains("ok") ? msgBox.textContent : "";
-    baseSwitchTab(mode);
-    if (keep) showMsg(keep, "ok");
-    authForm.classList.remove("hidden");
-    Object.entries(tabs).forEach(([key, t]) => t.setAttribute("aria-selected", String(key === mode)));
-    document.getElementById("password").autocomplete = mode === "login" ? "current-password" : "new-password";
-    history.replaceState(null, "", `#${mode}`);
-  };
-
-  Object.entries(tabs).forEach(([mode, t]) => {
-    t.setAttribute("role", "tab");
-    t.tabIndex = 0;
-    t.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchTab(mode); }
-      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-        const other = mode === "login" ? "register" : "login";
-        e.preventDefault(); switchTab(other); tabs[other].focus();
-      }
-    });
-  });
-
-  const guest = document.createElement("a");
-  guest.href = "index.html";
-  guest.className = "guest-link";
-  guest.textContent = "以訪客身分試用";
-  guest.addEventListener("click", () => localStorage.setItem("cap_guest_mode", "1"));
-  document.querySelector(".card").appendChild(guest);
-
-  function applyHash() {
-    const mode = location.hash.slice(1);
-    if (mode === "login" || mode === "register") switchTab(mode);
-    else showNoTab();
-  }
-  window.addEventListener("hashchange", applyHash);
-  applyHash();
-</script>
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: var(--bg);
+      background: var(--morandi) fixed;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
       padding: 16px;
@@ -98,94 +34,46 @@
     .card {
       width: 100%;
       max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--border);
+      border: 6px solid transparent;
+      background: linear-gradient(#fff, #fff) padding-box, var(--morandi) border-box;
       border-radius: 16px;
       padding: 28px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 1.4rem;
-      text-align: center;
-      color: var(--primary);
-    }
-    .subtitle {
-      margin: 0 0 20px;
-      font-size: 0.9rem;
-      color: var(--muted);
-      text-align: center;
-    }
-    .tabs {
-      display: flex;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 20px;
-    }
+    h1 { margin: 0 0 6px; font-size: 1.4rem; text-align: center; color: var(--primary); }
+    .subtitle { margin: 0 0 20px; font-size: 0.9rem; color: var(--muted); text-align: center; }
+    .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
     .tab {
-      flex: 1;
-      text-align: center;
-      padding: 10px 0;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--muted);
-      border-bottom: 2px solid transparent;
+      flex: 1; text-align: center; padding: 10px 0; cursor: pointer;
+      font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent;
       transition: 0.15s;
     }
-    .tab.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-    label {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
+    .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
     input {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      margin-bottom: 14px;
-      outline: none;
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.95rem; margin-bottom: 14px; outline: none;
     }
-    input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
+    input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 99, 80, .25); }
     button {
-      width: 100%;
-      padding: 11px;
-      border: none;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
+      width: 100%; padding: 11px; border: 1px solid #7f917f;
+      border-radius: 8px; background: var(--morandi);
+      color: #1f2937; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.15s;
     }
-    button:hover { background: var(--primary-hover); }
+    button:hover:not(:disabled) { filter: brightness(1.05); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .msg {
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      line-height: 1.5;
-      display: none;
-    }
+    .msg { margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; line-height: 1.5; display: none; }
     .msg.error { display: block; background: var(--err-bg); color: var(--err-text); }
     .msg.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
-    .hint {
-      margin-top: 16px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      text-align: center;
-      line-height: 1.5;
-    }
+    .hint { margin-top: 16px; font-size: 0.82rem; color: var(--muted); text-align: center; line-height: 1.5; }
     .hidden { display: none; }
+    .tab:focus-visible, button:focus-visible, .guest-link:focus-visible {
+      outline: 3px solid #4f6350; outline-offset: 2px;
+    }
+    .guest-link {
+      display: block; margin-top: 14px; text-align: center;
+      color: #4f6350; font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -250,7 +138,64 @@
           : "每個邀請碼僅能註冊一次，註冊後帳號預設為一般學生權限。";
     }
 
-    // 若已有有效 Session，直接導向對應頁面
+    /* ---- 以下為原本 head 裡的補丁邏輯，移到 DOM 就緒後執行 ---- */
+    const tabs = { login: document.getElementById("tab-login"), register: document.getElementById("tab-register") };
+    const authForm = document.getElementById("auth-form");
+    const msgBox = document.getElementById("msg-box");
+    msgBox.setAttribute("role", "alert");
+    document.querySelector(".tabs").setAttribute("role", "tablist");
+
+    function showNoTab() {
+      currentMode = null;
+      clearMsg();
+      authForm.classList.add("hidden");
+      Object.values(tabs).forEach(t => {
+        t.classList.remove("active");
+        t.setAttribute("aria-selected", "false");
+      });
+      document.getElementById("mode-hint").textContent = "請先選擇「登入」或「註冊」。";
+    }
+
+    const baseSwitchTab = switchTab;
+    switchTab = function (mode) {
+      const keep = currentMode === "register" && mode === "login" && msgBox.classList.contains("ok")
+        ? msgBox.textContent : "";
+      baseSwitchTab(mode);
+      if (keep) showMsg(keep, "ok");
+      authForm.classList.remove("hidden");
+      Object.entries(tabs).forEach(([key, t]) => t.setAttribute("aria-selected", String(key === mode)));
+      document.getElementById("password").autocomplete = mode === "login" ? "current-password" : "new-password";
+      history.replaceState(null, "", `#${mode}`);
+    };
+
+    Object.entries(tabs).forEach(([mode, t]) => {
+      t.setAttribute("role", "tab");
+      t.tabIndex = 0;
+      t.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchTab(mode); }
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          const other = mode === "login" ? "register" : "login";
+          e.preventDefault(); switchTab(other); tabs[other].focus();
+        }
+      });
+    });
+
+    const guest = document.createElement("a");
+    guest.href = "index.html";
+    guest.className = "guest-link";
+    guest.textContent = "以訪客身分試用";
+    guest.addEventListener("click", () => localStorage.setItem("cap_guest_mode", "1"));
+    document.querySelector(".card").appendChild(guest);
+
+    function applyHash() {
+      const mode = location.hash.slice(1);
+      if (mode === "login" || mode === "register") switchTab(mode);
+      else showNoTab();
+    }
+    window.addEventListener("hashchange", applyHash);
+    applyHash();
+    /* ---- 補丁結束 ---- */
+
     async function checkExistingSession() {
       const token = localStorage.getItem(TOKEN_KEY);
       if (!token) return;
