@@ -21,9 +21,11 @@
       --success-border: #10b981;
       --error-bg: #fef2f2;
       --error-text: #991b1b;
-      --error-border: #ef4444;
-          --morandi: linear-gradient(135deg, #A6B7C4 0%, #B8C4BC 50%, #D0C7C1 100%);
+     --error-border: #ef4444;
+      --morandi: linear-gradient(135deg, #A6B7C4 0%, #B8C4BC 50%, #D0C7C1 100%);
       --morandi-soft: linear-gradient(135deg, rgba(166,183,196,.7), rgba(184,196,188,.7), rgba(208,199,193,.7));
+      --champagne: linear-gradient(135deg, #f9f1dc 0%, #e8cc93 50%, #c9a45c 100%);
+      --champagne-soft: linear-gradient(135deg, rgba(249,241,220,.88), rgba(232,204,147,.85), rgba(201,164,92,.88));
     }
     * { box-sizing: border-box; }
     body {
@@ -449,29 +451,29 @@
       will-change: transform;
     }
 
-    /* ===== Morandi 主題（landing 頁面，覆蓋前面樣式）===== */
+/* ===== 香檳金主題（landing 頁面，覆蓋前面樣式）===== */
     body.on-landing::before {
       content: "";
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: var(--morandi);
+      background: var(--champagne);
     }
     body.on-landing .landing-card {
       border: 6px solid transparent;
-      background: linear-gradient(#fff, #fff) padding-box, var(--morandi) border-box;
+      background: linear-gradient(#fff, #fff) padding-box, var(--champagne) border-box;
     }
     body.on-landing footer { color: #1f2937; }
     .landing-btn.primary,
     a.btn-link.primary.landing-btn,
     #auth-bar a.btn-link.primary {
-      background: var(--morandi-soft);
-      border-color: #7f917f;
+      background: var(--champagne-soft);
+      border-color: #b89246;
       color: #1f2937;
     }
     a.btn-link.primary.landing-btn:hover,
     #auth-bar a.btn-link.primary:hover {
-      background: var(--morandi);
+      background: var(--champagne);
     }
     a.btn-link:focus-visible, button:focus-visible {
       outline: 3px solid #4f6350;
