@@ -22,8 +22,6 @@
       --error-bg: #fef2f2;
       --error-text: #991b1b;
       --error-border: #ef4444;
-          --morandi: linear-gradient(135deg, #A6B7C4 0%, #B8C4BC 50%, #D0C7C1 100%);
-      --morandi-soft: linear-gradient(135deg, rgba(166,183,196,.7), rgba(184,196,188,.7), rgba(208,199,193,.7));
     }
     * { box-sizing: border-box; }
     body {
@@ -91,6 +89,7 @@
       margin: 20px auto;
       padding: 0 16px 60px;
     }
+
     /* 首頁三選項入口 */
     .landing-card {
       background: var(--card);
@@ -135,6 +134,7 @@
       font-size: 0.78rem;
       opacity: 0.85;
     }
+
     /* 五科分類大廳 */
     .lobby-header {
       display: flex;
@@ -187,6 +187,7 @@
       font-weight: 600;
       color: var(--text);
     }
+
     .subject-tabs {
       display: flex;
       gap: 8px;
@@ -382,6 +383,7 @@
       color: var(--muted);
       padding: 18px 16px 32px;
     }
+
     /* 支援縮放與拖曳的放大燈箱 */
     .img-modal {
       display: none;
@@ -447,35 +449,6 @@
     }
     .zoom-viewport.zoomed #modal-img {
       will-change: transform;
-    }
-
-    /* ===== Morandi 主題（landing 頁面，覆蓋前面樣式）===== */
-    body.on-landing::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: var(--morandi);
-    }
-    body.on-landing .landing-card {
-      border: 6px solid transparent;
-      background: linear-gradient(#fff, #fff) padding-box, var(--morandi) border-box;
-    }
-    body.on-landing footer { color: #1f2937; }
-    .landing-btn.primary,
-    a.btn-link.primary.landing-btn,
-    #auth-bar a.btn-link.primary {
-      background: var(--morandi-soft);
-      border-color: #7f917f;
-      color: #1f2937;
-    }
-    a.btn-link.primary.landing-btn:hover,
-    #auth-bar a.btn-link.primary:hover {
-      background: var(--morandi);
-    }
-    a.btn-link:focus-visible, button:focus-visible {
-      outline: 3px solid #4f6350;
-      outline-offset: 2px;
     }
   </style>
 </head>
@@ -699,10 +672,6 @@
     }
 
     function enterGuestTrial() {
-      if (sessionToken && currentUser) {
-        updateView("lobby");
-        return;
-      }
       localStorage.setItem(GUEST_KEY, "1");
       isGuestTrial = true;
       renderAuthBar();
@@ -742,26 +711,15 @@
     function loadLocalState(subj) {
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(getStorageKey(subj))); } catch (e) {}
-      const rawWrong = Array.isArray(saved?.wrongIds) ? saved.wrongIds : [];
       state = {
-        wrongIds: [...new Set(rawWrong.map(String))],
+        wrongIds: Array.isArray(saved?.wrongIds) ? saved.wrongIds : [],
         answered: saved?.answered && typeof saved.answered === "object" ? saved.answered : {}
       };
     }
 
     function saveLocalState() {
       if (allQuestions.length) {
-        const subjIds = new Set(allQuestions.map(q => String(q.id)));
-        const subjWrong = [...new Set(state.wrongIds.map(String))].filter(id => subjIds.has(id));
-        const subjAnswered = {};
-        Object.keys(state.answered).forEach(id => {
-          const key = String(id);
-          if (subjIds.has(key)) subjAnswered[key] = state.answered[id];
-        });
-        localStorage.setItem(getStorageKey(currentSubj), JSON.stringify({
-          wrongIds: subjWrong,
-          answered: subjAnswered
-        }));
+        localStorage.setItem(getStorageKey(currentSubj), JSON.stringify(state));
       }
       updateStats();
     }
@@ -773,7 +731,7 @@
         let saved = null;
         try { saved = JSON.parse(localStorage.getItem(getStorageKey(subj))); } catch (e) {}
         const done = saved?.answered && typeof saved.answered === "object" ? Object.keys(saved.answered).length : 0;
-        const wrong = Array.isArray(saved?.wrongIds) ? [...new Set(saved.wrongIds.map(String))].length : 0;
+        const wrong = Array.isArray(saved?.wrongIds) ? saved.wrongIds.length : 0;
         el.textContent = done || wrong ? `已作答 ${done} 題・錯題 ${wrong}` : `${subj}.json`;
       });
     }
@@ -794,20 +752,8 @@
         if (!res.ok) throw new Error("無法讀取雲端狀態");
         const data = await res.json();
         if (token !== sessionToken) return;
-
-        const cloudAnswered = data.answered && typeof data.answered === "object" ? data.answered : {};
-        const mergedAnswered = { ...cloudAnswered };
-        Object.keys(state.answered).forEach(id => {
-          const key = String(id);
-          if (!(key in mergedAnswered)) mergedAnswered[key] = state.answered[id];
-        });
-
-        const cloudWrong = Array.isArray(data.wrongIds) ? data.wrongIds.map(String) : [];
-        const localWrong = Array.isArray(state.wrongIds) ? state.wrongIds.map(String) : [];
-
-        state.answered = mergedAnswered;
-        state.wrongIds = [...new Set([...cloudWrong, ...localWrong])];
-
+        state.wrongIds = Array.isArray(data.wrongIds) ? data.wrongIds : [];
+        state.answered = data.answered && typeof data.answered === "object" ? data.answered : {};
         saveLocalState();
         setSyncStatus("已同步 ✔");
         if (currentView === "quiz") {
@@ -873,9 +819,8 @@
 
     function updateStats() {
       const subjIds = new Set(allQuestions.map(q => String(q.id)));
-      const wrongSet = new Set(state.wrongIds.map(String));
-      const subjWrongCount = [...subjIds].filter(id => wrongSet.has(id)).length;
-      const subjDoneCount = Object.keys(state.answered).filter(id => subjIds.has(String(id))).length;
+      const subjWrongCount = state.wrongIds.filter(id => subjIds.has(String(id))).length;
+      const subjDoneCount = Object.keys(state.answered).filter(id => subjIds.has(id)).length;
       document.getElementById("stat-wrong").textContent = `錯題數：${subjWrongCount}`;
       document.getElementById("stat-progress").textContent = `已作答 ${subjDoneCount} / ${allQuestions.length}`;
     }
@@ -884,7 +829,6 @@
       const seq = ++loadSeq;
       currentSubj = subj;
       wrongMode = false;
-      submittingAnswer = false;
       revealedNonChoice.clear();
       allQuestions = [];
       filteredQuestions = [];
@@ -920,10 +864,8 @@
           updateStats();
           const metaEl = document.getElementById(`meta-${subj}`);
           if (metaEl) {
-            const subjIds = new Set(allQuestions.map(q => String(q.id)));
-            const wrongSet = new Set(state.wrongIds.map(String));
-            const done = Object.keys(state.answered).filter(id => subjIds.has(String(id))).length;
-            const wrong = [...subjIds].filter(id => wrongSet.has(id)).length;
+            const done = Object.keys(state.answered).length;
+            const wrong = state.wrongIds.length;
             metaEl.textContent = `共 ${allQuestions.length} 題・已作答 ${done}・錯題 ${wrong}`;
           }
           if (sessionToken) syncFromCloud();
@@ -931,8 +873,6 @@
         .catch(err => {
           if (seq !== loadSeq) return;
           allQuestions = [];
-          document.getElementById("filter-category").innerHTML = `<option value="ALL">全部領域</option>`;
-          document.getElementById("filter-unit").innerHTML = `<option value="ALL">全部單元</option>`;
           document.getElementById("subject-summary").textContent = `${SUBJECT_NAMES[subj]}｜載入失敗`;
           updateStats();
           document.getElementById("quiz-container").innerHTML =
@@ -963,9 +903,8 @@
     function applyFilter() {
       const cat = document.getElementById("filter-category").value;
       const unit = document.getElementById("filter-unit").value;
-      const wrongSet = new Set(state.wrongIds.map(String));
       filteredQuestions = allQuestions.filter(q => {
-        if (wrongMode && !wrongSet.has(String(q.id))) return false;
+        if (wrongMode && !state.wrongIds.includes(q.id)) return false;
         if (cat !== "ALL" && q.sub_subject !== cat) return false;
         if (unit !== "ALL" && q.unit !== unit) return false;
         return true;
@@ -1000,7 +939,7 @@
       btnMark.style.display = "inline-block";
       const q = filteredQuestions[currentIndex];
       const qIdStr = String(q.id);
-      const isWrong = state.wrongIds.map(String).includes(qIdStr);
+      const isWrong = state.wrongIds.includes(q.id);
       btnMark.textContent = isWrong ? "移出錯題本" : "加入錯題本";
       btnMark.className = isWrong ? "active-tab" : "";
 
@@ -1098,14 +1037,13 @@
       if (submittingAnswer) return;
       const q = allQuestions.find(item => String(item.id) === String(qId));
       if (!q) return;
-      const qIdStr = String(q.id);
       const hasAnswer = typeof q.answer === "string" && q.answer.trim() !== "";
       const isCorrect = hasAnswer ? (letter === q.answer.trim().toUpperCase()) : false;
 
       submittingAnswer = true;
-      state.answered[qIdStr] = letter;
-      if (hasAnswer && !isCorrect && !state.wrongIds.map(String).includes(qIdStr)) {
-        state.wrongIds.push(qIdStr);
+      state.answered[String(q.id)] = letter;
+      if (hasAnswer && !isCorrect && !state.wrongIds.includes(q.id)) {
+        state.wrongIds.push(q.id);
       }
 
       saveLocalState();
@@ -1127,7 +1065,7 @@
       }
     }
 
-    /* 放大燈箱：滾輪縮放、拖曳平移、雙指捏合、雙擊切換、HD 重載 */
+    // 放大燈箱：滾輪縮放、拖曳平移、雙指捏合、雙擊切換、HD 重載
     const imgModal = document.getElementById("img-modal");
     const zoomViewport = document.getElementById("zoom-viewport");
     const modalImg = document.getElementById("modal-img");
@@ -1144,24 +1082,7 @@
     let lastPanPoint = null;
     let lastTapTime = 0;
 
-    function clampPan() {
-      if (scale <= 1) {
-        tx = 0;
-        ty = 0;
-        return;
-      }
-      const vpRect = zoomViewport.getBoundingClientRect();
-      const imgRect = modalImg.getBoundingClientRect();
-      const baseW = imgRect.width / scale;
-      const baseH = imgRect.height / scale;
-      const maxX = Math.max(0, (baseW * scale - vpRect.width) / 2 + 40);
-      const maxY = Math.max(0, (baseH * scale - vpRect.height) / 2 + 40);
-      tx = Math.min(maxX, Math.max(-maxX, tx));
-      ty = Math.min(maxY, Math.max(-maxY, ty));
-    }
-
     function applyZoomTransform() {
-      clampPan();
       modalImg.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
       zoomViewport.classList.toggle("zoomed", scale > 1 || tx !== 0 || ty !== 0);
       zoomLabel.textContent = `${Math.round(scale * 100)}%`;
@@ -1191,7 +1112,6 @@
     function openModal(src) {
       const safe = sanitizeImageUrl(src);
       if (!safe) return;
-      lastTapTime = 0;
       baseImgSrc = safe;
       modalImg.src = safe;
       resetZoom();
@@ -1323,16 +1243,10 @@
     document.getElementById("btn-mark-wrong").addEventListener("click", () => {
       const q = filteredQuestions[currentIndex];
       if (!q) return;
-      const qIdStr = String(q.id);
-      const strIds = state.wrongIds.map(String);
-      const idx = strIds.indexOf(qIdStr);
+      const idx = state.wrongIds.indexOf(q.id);
       const nowWrong = idx === -1;
-      if (nowWrong) {
-        state.wrongIds = [...strIds, qIdStr];
-      } else {
-        strIds.splice(idx, 1);
-        state.wrongIds = strIds;
-      }
+      if (nowWrong) state.wrongIds.push(q.id);
+      else state.wrongIds.splice(idx, 1);
       saveLocalState();
       if (wrongMode && !nowWrong) {
         filteredQuestions.splice(currentIndex, 1);
@@ -1344,44 +1258,11 @@
 
     window.addEventListener("load", renderMath);
 
-    /* ===== 補丁：登入狀態與大廳流程調整（原 head 內補丁搬到這裡）===== */
-    const AUTH_DEFAULT_TAB = null; // null = 不指定；可填 "login" 或 "register"
-    const authUrl = () => AUTH_DEFAULT_TAB ? `login.html#${AUTH_DEFAULT_TAB}` : "login.html";
-    const isLoggedIn = () => Boolean(sessionToken && currentUser);
-
-    const baseRenderAuthBar = renderAuthBar;
-    renderAuthBar = function () {
-      if (isLoggedIn()) return baseRenderAuthBar();
-      // 首頁已有入口，頂部不再重複顯示
-      document.getElementById("auth-bar").innerHTML = currentView === "landing" ? "" : `
-        ${isGuestTrial ? '<span class="sync-status">訪客試用中</span>' : ""}
-        <a href="${authUrl()}" class="btn-link primary">登入 / 註冊</a>`;
-    };
-
-    const baseUpdateView = updateView;
-    updateView = function (view) {
-      // 已登入使用者不進入帶「登入／註冊」的首頁
-      if (view === "landing" && isLoggedIn()) view = "lobby";
-      baseUpdateView(view);
-      document.body.classList.toggle("on-landing", view === "landing");
-      document.getElementById("btn-back-landing").classList.toggle("hidden", isLoggedIn());
-      if (!isLoggedIn()) renderAuthBar();
-    };
-
-    // 首頁按鈕是明確選擇「登入」；頂部「登入 / 註冊」維持不預設
-    document.querySelector("#landing-view a.btn-link.primary").href = "login.html#login";
-
-    /* ===== 初始化 ===== */
-    // 檢查登入狀態一致性，且只由 loadSubject 內觸發一次 syncFromCloud
-    if (sessionToken && !currentUser) {
-      clearSession();
-    } else {
-      renderAuthBar();
-    }
-
+    renderAuthBar();
     if (sessionToken && currentUser) {
       updateView("lobby");
       loadSubject("chi", false);
+      syncFromCloud();
     } else if (isGuestTrial) {
       updateView("lobby");
       loadSubject("chi", false);
@@ -1391,3 +1272,6 @@
   </script>
 </body>
 </html>
+```[cite: 2]
+
+如果你要回到這個穩定起點、再安全加上香檳金首頁背景，建議先用這份覆蓋測試確認不會卡住，再只改首頁背景樣式。
