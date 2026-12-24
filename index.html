@@ -22,10 +22,8 @@
       --error-bg: #fef2f2;
       --error-text: #991b1b;
       --error-border: #ef4444;
-      --morandi: linear-gradient(135deg, #A6B7C4 0%, #B8C4BC 50%, #D0C7C1 100%);
+          --morandi: linear-gradient(135deg, #A6B7C4 0%, #B8C4BC 50%, #D0C7C1 100%);
       --morandi-soft: linear-gradient(135deg, rgba(166,183,196,.7), rgba(184,196,188,.7), rgba(208,199,193,.7));
-      --champagne: linear-gradient(135deg, #f9f1dc 0%, #e8cc93 50%, #c9a45c 100%);
-      --champagne-soft: linear-gradient(135deg, rgba(249,241,220,.88), rgba(232,204,147,.85), rgba(201,164,92,.88));
     }
     * { box-sizing: border-box; }
     body {
@@ -451,32 +449,32 @@
       will-change: transform;
     }
 
-    /* ===== 香檳金主題（landing 頁面，覆蓋前面樣式）===== */
+    /* ===== Morandi 主題（landing 頁面，覆蓋前面樣式）===== */
     body.on-landing::before {
       content: "";
       position: fixed;
       inset: 0;
       z-index: -1;
-      background: var(--champagne);
+      background: var(--morandi);
     }
     body.on-landing .landing-card {
       border: 6px solid transparent;
-      background: linear-gradient(#fff, #fff) padding-box, var(--champagne) border-box;
+      background: linear-gradient(#fff, #fff) padding-box, var(--morandi) border-box;
     }
     body.on-landing footer { color: #1f2937; }
     .landing-btn.primary,
     a.btn-link.primary.landing-btn,
     #auth-bar a.btn-link.primary {
-      background: var(--champagne-soft);
-      border-color: #b89246;
+      background: var(--morandi-soft);
+      border-color: #7f917f;
       color: #1f2937;
     }
     a.btn-link.primary.landing-btn:hover,
     #auth-bar a.btn-link.primary:hover {
-      background: var(--champagne);
+      background: var(--morandi);
     }
     a.btn-link:focus-visible, button:focus-visible {
-      outline: 3px solid #8a6a2a;
+      outline: 3px solid #4f6350;
       outline-offset: 2px;
     }
   </style>
@@ -1354,6 +1352,7 @@
     const baseRenderAuthBar = renderAuthBar;
     renderAuthBar = function () {
       if (isLoggedIn()) return baseRenderAuthBar();
+      // 首頁已有入口，頂部不再重複顯示
       document.getElementById("auth-bar").innerHTML = currentView === "landing" ? "" : `
         ${isGuestTrial ? '<span class="sync-status">訪客試用中</span>' : ""}
         <a href="${authUrl()}" class="btn-link primary">登入 / 註冊</a>`;
@@ -1361,6 +1360,7 @@
 
     const baseUpdateView = updateView;
     updateView = function (view) {
+      // 已登入使用者不進入帶「登入／註冊」的首頁
       if (view === "landing" && isLoggedIn()) view = "lobby";
       baseUpdateView(view);
       document.body.classList.toggle("on-landing", view === "landing");
@@ -1368,9 +1368,11 @@
       if (!isLoggedIn()) renderAuthBar();
     };
 
+    // 首頁按鈕是明確選擇「登入」；頂部「登入 / 註冊」維持不預設
     document.querySelector("#landing-view a.btn-link.primary").href = "login.html#login";
 
     /* ===== 初始化 ===== */
+    // 檢查登入狀態一致性，且只由 loadSubject 內觸發一次 syncFromCloud
     if (sessionToken && !currentUser) {
       clearSession();
     } else {
