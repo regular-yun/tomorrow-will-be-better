@@ -605,6 +605,13 @@
     try { currentUser = JSON.parse(localStorage.getItem(USER_KEY) || "null"); } catch (e) {}
     let isGuestTrial = localStorage.getItem(GUEST_KEY) === "1";
 
+    // 修正 4：若 token 有值但 currentUser 為 null，直接清除無效登入態
+    if (sessionToken && !currentUser) {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(USER_KEY);
+      sessionToken = "";
+    }
+
     function escapeHtml(s) {
       return String(s).replace(/[&<>"']/g, c => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -672,6 +679,11 @@
     }
 
     function enterGuestTrial() {
+      // 修正 9：已登入者點訪客試用不寫入 guest flag，直接進入五科分類大廳
+      if (sessionToken && currentUser) {
+        updateView("lobby");
+        return;
+      }
       localStorage.setItem(GUEST_KEY, "1");
       isGuestTrial = true;
       renderAuthBar();
@@ -711,15 +723,26 @@
     function loadLocalState(subj) {
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(getStorageKey(subj))); } catch (e) {}
+      // 修正 1：wrongIds 統一轉為字串陣列
       state = {
-        wrongIds: Array.isArray(saved?.wrongIds) ? saved.wrongIds : [],
+        wrongIds: Array.isArray(saved?.wrongIds) ? [...new Set(saved.wrongIds.map(String))] : [],
         answered: saved?.answered && typeof saved.answered === "object" ? saved.answered : {}
       };
     }
 
     function saveLocalState() {
+      // 修正 2：只存當前科目的子集，避免污染各科 Lobby 統計
       if (allQuestions.length) {
-        localStorage.setItem(getStorageKey(currentSubj), JSON.stringify(state));
+        const subjIds = new Set(allQuestions.map(q => String(q.id)));
+        const subjWrong = [...new Set(state.wrongIds.map(String).filter(id => subjIds.has(id)))];
+        const subjAnswered = {};
+        Object.keys(state.answered).forEach(id => {
+          if (subjIds.has(String(id))) subjAnswered[String(id)] = state.answered[id];
+        });
+        localStorage.setItem(getStorageKey(currentSubj), JSON.stringify({
+          wrongIds: subjWrong,
+          answered: subjAnswered
+        }));
       }
       updateStats();
     }
@@ -752,8 +775,17 @@
         if (!res.ok) throw new Error("無法讀取雲端狀態");
         const data = await res.json();
         if (token !== sessionToken) return;
-        state.wrongIds = Array.isArray(data.wrongIds) ? data.wrongIds : [];
-        state.answered = data.answered && typeof data.answered === "object" ? data.answered : {};
+
+        // 修正 3：雲端與本地合併而非直接覆蓋，保留離線作答紀錄
+        const cloudAnswered = data.answered && typeof data.answered === "object" ? data.answered : {};
+        const mergedAnswered = { ...cloudAnswered };
+        Object.keys(state.answered).forEach(id => {
+          if (!(id in mergedAnswered)) mergedAnswered[id] = state.answered[id];
+        });
+        const cloudWrong = Array.isArray(data.wrongIds) ? data.wrongIds.map(String) : [];
+        state.answered = mergedAnswered;
+        state.wrongIds = [...new Set([...cloudWrong, ...state.wrongIds.map(String)])];
+
         saveLocalState();
         setSyncStatus("已同步 ✔");
         if (currentView === "quiz") {
@@ -778,7 +810,7 @@
           },
           body: JSON.stringify({
             request_id: requestId,
-            question_id: questionId,
+            question_id: String(questionId),
             user_answer: userAnswer,
             is_correct: isCorrect ? 1 : 0
           })
@@ -803,7 +835,7 @@
             "Authorization": `Bearer ${sessionToken}`
           },
           body: JSON.stringify({
-            question_id: questionId,
+            question_id: String(questionId),
             field: "is_wrong",
             value: isWrong ? 1 : 0
           })
@@ -820,13 +852,15 @@
     function updateStats() {
       const subjIds = new Set(allQuestions.map(q => String(q.id)));
       const subjWrongCount = state.wrongIds.filter(id => subjIds.has(String(id))).length;
-      const subjDoneCount = Object.keys(state.answered).filter(id => subjIds.has(id)).length;
+      const subjDoneCount = Object.keys(state.answered).filter(id => subjIds.has(String(id))).length;
       document.getElementById("stat-wrong").textContent = `錯題數：${subjWrongCount}`;
       document.getElementById("stat-progress").textContent = `已作答 ${subjDoneCount} / ${allQuestions.length}`;
     }
 
     function loadSubject(subj, openQuizView = true) {
       const seq = ++loadSeq;
+      // 修正 5：切換科目時重置提交狀態
+      submittingAnswer = false;
       currentSubj = subj;
       wrongMode = false;
       revealedNonChoice.clear();
@@ -864,8 +898,9 @@
           updateStats();
           const metaEl = document.getElementById(`meta-${subj}`);
           if (metaEl) {
-            const done = Object.keys(state.answered).length;
-            const wrong = state.wrongIds.length;
+            const subjIds = new Set(allQuestions.map(q => String(q.id)));
+            const done = Object.keys(state.answered).filter(id => subjIds.has(String(id))).length;
+            const wrong = state.wrongIds.filter(id => subjIds.has(String(id))).length;
             metaEl.textContent = `共 ${allQuestions.length} 題・已作答 ${done}・錯題 ${wrong}`;
           }
           if (sessionToken) syncFromCloud();
@@ -873,6 +908,9 @@
         .catch(err => {
           if (seq !== loadSeq) return;
           allQuestions = [];
+          // 修正 8：載入失敗時重置下拉篩選器
+          document.getElementById("filter-category").innerHTML = `<option value="ALL">全部領域</option>`;
+          document.getElementById("filter-unit").innerHTML = `<option value="ALL">全部單元</option>`;
           document.getElementById("subject-summary").textContent = `${SUBJECT_NAMES[subj]}｜載入失敗`;
           updateStats();
           document.getElementById("quiz-container").innerHTML =
@@ -904,7 +942,7 @@
       const cat = document.getElementById("filter-category").value;
       const unit = document.getElementById("filter-unit").value;
       filteredQuestions = allQuestions.filter(q => {
-        if (wrongMode && !state.wrongIds.includes(q.id)) return false;
+        if (wrongMode && !state.wrongIds.includes(String(q.id))) return false;
         if (cat !== "ALL" && q.sub_subject !== cat) return false;
         if (unit !== "ALL" && q.unit !== unit) return false;
         return true;
@@ -939,7 +977,7 @@
       btnMark.style.display = "inline-block";
       const q = filteredQuestions[currentIndex];
       const qIdStr = String(q.id);
-      const isWrong = state.wrongIds.includes(q.id);
+      const isWrong = state.wrongIds.includes(qIdStr);
       btnMark.textContent = isWrong ? "移出錯題本" : "加入錯題本";
       btnMark.className = isWrong ? "active-tab" : "";
 
@@ -1037,19 +1075,20 @@
       if (submittingAnswer) return;
       const q = allQuestions.find(item => String(item.id) === String(qId));
       if (!q) return;
+      const qIdStr = String(q.id);
       const hasAnswer = typeof q.answer === "string" && q.answer.trim() !== "";
       const isCorrect = hasAnswer ? (letter === q.answer.trim().toUpperCase()) : false;
 
       submittingAnswer = true;
-      state.answered[String(q.id)] = letter;
-      if (hasAnswer && !isCorrect && !state.wrongIds.includes(q.id)) {
-        state.wrongIds.push(q.id);
+      state.answered[qIdStr] = letter;
+      if (hasAnswer && !isCorrect && !state.wrongIds.includes(qIdStr)) {
+        state.wrongIds.push(qIdStr);
       }
 
       saveLocalState();
       renderQuestion();
       try {
-        await pushAnswerToCloud(q.id, letter, isCorrect);
+        await pushAnswerToCloud(qIdStr, letter, isCorrect);
       } finally {
         submittingAnswer = false;
         renderQuestion();
@@ -1082,7 +1121,17 @@
     let lastPanPoint = null;
     let lastTapTime = 0;
 
+    // 修正 10：限制圖片拖曳邊界，避免完全拖出視窗
+    function clampPan() {
+      const maxTx = Math.max(0, (modalImg.clientWidth * (scale - 1)) / 2 + 120);
+      const maxTy = Math.max(0, (modalImg.clientHeight * (scale - 1)) / 2 + 120);
+      tx = Math.min(maxTx, Math.max(-maxTx, tx));
+      ty = Math.min(maxTy, Math.max(-maxTy, ty));
+    }
+
     function applyZoomTransform() {
+      if (scale <= 1) { tx = 0; ty = 0; }
+      else clampPan();
       modalImg.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
       zoomViewport.classList.toggle("zoomed", scale > 1 || tx !== 0 || ty !== 0);
       zoomLabel.textContent = `${Math.round(scale * 100)}%`;
@@ -1105,7 +1154,6 @@
       tx = cx - (cx - tx) * ratio;
       ty = cy - (cy - ty) * ratio;
       scale = clamped;
-      if (scale === 1) { tx = 0; ty = 0; }
       applyZoomTransform();
     }
 
@@ -1114,6 +1162,8 @@
       if (!safe) return;
       baseImgSrc = safe;
       modalImg.src = safe;
+      // 修正 6：開啟燈箱時重置雙擊計時器
+      lastTapTime = 0;
       resetZoom();
       imgModal.classList.add("open");
       imgModal.setAttribute("aria-hidden", "false");
@@ -1243,9 +1293,10 @@
     document.getElementById("btn-mark-wrong").addEventListener("click", () => {
       const q = filteredQuestions[currentIndex];
       if (!q) return;
-      const idx = state.wrongIds.indexOf(q.id);
+      const qIdStr = String(q.id);
+      const idx = state.wrongIds.indexOf(qIdStr);
       const nowWrong = idx === -1;
-      if (nowWrong) state.wrongIds.push(q.id);
+      if (nowWrong) state.wrongIds.push(qIdStr);
       else state.wrongIds.splice(idx, 1);
       saveLocalState();
       if (wrongMode && !nowWrong) {
@@ -1253,16 +1304,16 @@
         currentIndex = Math.max(0, Math.min(currentIndex, filteredQuestions.length - 1));
       }
       renderQuestion();
-      pushToggleWrongToCloud(q.id, nowWrong);
+      pushToggleWrongToCloud(qIdStr, nowWrong);
     });
 
     window.addEventListener("load", renderMath);
 
     renderAuthBar();
+    // 修正 7：移除外部重複的 syncFromCloud()，交由 loadSubject 內統一執行
     if (sessionToken && currentUser) {
       updateView("lobby");
       loadSubject("chi", false);
-      syncFromCloud();
     } else if (isGuestTrial) {
       updateView("lobby");
       loadSubject("chi", false);
@@ -1272,6 +1323,3 @@
   </script>
 </body>
 </html>
-```[cite: 2]
-
-如果你要回到這個穩定起點、再安全加上香檳金首頁背景，建議先用這份覆蓋測試確認不會卡住，再只改首頁背景樣式。
