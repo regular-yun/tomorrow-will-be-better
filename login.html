@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>登入／註冊｜國中會考刷題系統</title>
-      :root {
+  <style>
+    :root {
       --bg: #f3f6fb;
       --card: #ffffff;
       --text: #1f2937;
@@ -24,56 +25,147 @@
       margin: 0;
       min-height: 100vh;
       display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: center;
+      padding: 16px;
       background: var(--morandi) fixed;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
-      padding: 16px;
     }
     .card {
       width: 100%;
       max-width: 420px;
-      border: 6px solid transparent;
+      border: 4px solid transparent;
       background: linear-gradient(#fff, #fff) padding-box, var(--morandi) border-box;
       border-radius: 16px;
       padding: 28px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 8px 24px rgba(90, 109, 120, 0.18);
     }
-    h1 { margin: 0 0 6px; font-size: 1.4rem; text-align: center; color: var(--primary-morandi); }
-    .subtitle { margin: 0 0 20px; font-size: 0.9rem; color: var(--muted); text-align: center; }
-    .tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.45rem;
+      color: var(--primary-morandi);
+      text-align: center;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
     .tab {
-      flex: 1; text-align: center; padding: 10px 0; cursor: pointer;
-      font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent;
+      flex: 1;
+      padding: 10px 0;
+      text-align: center;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
       transition: 0.15s;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      font-size: 0.95rem;
+      font-family: inherit;
     }
-    .tab.active { color: var(--primary-morandi); border-bottom-color: var(--primary-morandi); }
-    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; }
+    .tab.active {
+      color: var(--primary-morandi);
+      border-bottom-color: var(--primary-morandi);
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
     input {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 0.95rem; margin-bottom: 14px; outline: none;
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+      font-family: inherit;
     }
-    input:focus { border-color: var(--primary-morandi); box-shadow: 0 0 0 3px rgba(90, 109, 120, .25); }
-    button {
-      width: 100%; padding: 11px; border: 1px solid #8fa3ad;
-      border-radius: 8px; background: var(--morandi);
-      color: #1f2937; font-size: 1rem; font-weight: 600; cursor: pointer; transition: 0.15s;
+    input:focus {
+      outline: none;
+      border-color: var(--primary-morandi);
+      box-shadow: 0 0 0 3px rgba(90, 109, 120, 0.25);
     }
-    button:hover:not(:disabled) { filter: brightness(1.05); }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .msg { margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; line-height: 1.5; display: none; }
-    .msg.error { display: block; background: var(--err-bg); color: var(--err-text); }
-    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
-    .hint { margin-top: 16px; font-size: 0.82rem; color: var(--muted); text-align: center; line-height: 1.5; }
-    .hidden { display: none; }
-    .tab:focus-visible, button:focus-visible, .guest-link:focus-visible {
-      outline: 3px solid #5a6d78; outline-offset: 2px;
+    button[type="submit"] {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #8fa399;
+      border-radius: 8px;
+      background: var(--primary-morandi);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: inherit;
+    }
+    button[type="submit"]:hover:not(:disabled) {
+      filter: brightness(1.05);
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .msg {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      display: none;
+    }
+    .msg.error {
+      display: block;
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+    .msg.ok {
+      display: block;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .hidden {
+      display: none !important;
+    }
+    .hint {
+      margin-top: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.5;
     }
     .guest-link {
-      display: block; margin-top: 14px; text-align: center;
-      color: #5a6d78; font-weight: 600;
+      display: block;
+      margin-top: 14px;
+      text-align: center;
+      color: var(--primary-morandi);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.9rem;
     }
+    .guest-link:hover {
+      text-decoration: underline;
+    }
+    .tab:focus-visible,
+    button:focus-visible,
+    .guest-link:focus-visible {
+      outline: 2px solid var(--primary-morandi);
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 <body>
   <div class="card">
@@ -81,194 +173,106 @@
     <p class="subtitle">個人作答紀錄與錯題本雲端同步</p>
 
     <div class="tabs">
-      <div class="tab active" id="tab-login" onclick="switchTab('login')">登入</div>
-      <div class="tab" id="tab-register" onclick="switchTab('register')">註冊（需邀請碼）</div>
+      <button type="button" class="tab active" id="tab-login" onclick="switchTab('login')">登入</button>
+      <button type="button" class="tab" id="tab-register" onclick="switchTab('register')">註冊（需邀請碼）</button>
     </div>
 
     <form id="auth-form">
       <label for="username">帳號（3～20 碼英數字或底線）</label>
-      <input type="text" id="username" placeholder="例如 student01" autocomplete="username" required />
+      <input type="text" id="username" placeholder="例如 student01" required autocomplete="username" />
 
       <label for="password">密碼（至少 6 碼）</label>
-      <input type="password" id="password" placeholder="請輸入密碼" autocomplete="current-password" required />
+      <input type="password" id="password" placeholder="請輸入密碼" required minlength="6" autocomplete="current-password" />
 
       <div id="invite-wrap" class="hidden">
         <label for="invite-code">邀請碼（一碼一用）</label>
-        <input type="text" id="invite-code" placeholder="例如 CAP2026-A1" />
+        <input type="text" id="invite-code" placeholder="例如 CAP2026-A1" autocomplete="off" />
       </div>
 
       <button type="submit" id="submit-btn">登入</button>
     </form>
 
-    <div id="msg-box" class="msg"></div>
-    <p class="hint" id="mode-hint">還沒有帳號嗎？請點上方「註冊」並輸入管理員發放的邀請碼。</p>
+    <div id="msg" class="msg"></div>
+    <p class="hint" id="mode-hint">請先選擇「登入」或「註冊」。</p>
+    <a href="index.html" class="guest-link" onclick="localStorage.setItem('cap_guest_mode','1')">以訪客身分試用</a>
   </div>
 
   <script>
     const API_BASE = "https://cap-exam-api.yunxingzhuang.workers.dev";
     const TOKEN_KEY = "cap_session_token";
     const USER_KEY = "cap_user_info";
+    const GUEST_KEY = "cap_guest_mode";
 
-    let currentMode = "login";
+    let mode = "login";
 
-    function showMsg(text, type = "error") {
-      const box = document.getElementById("msg-box");
-      box.textContent = text;
-      box.className = "msg " + type;
+    function showMsg(text, type) {
+      const el = document.getElementById("msg");
+      el.textContent = text;
+      el.className = "msg " + type;
     }
 
-    function clearMsg() {
-      const box = document.getElementById("msg-box");
-      box.className = "msg";
-      box.textContent = "";
-    }
-
-    function switchTab(mode) {
-      currentMode = mode;
-      clearMsg();
+    function switchTab(nextMode) {
+      mode = nextMode;
       document.getElementById("tab-login").classList.toggle("active", mode === "login");
       document.getElementById("tab-register").classList.toggle("active", mode === "register");
-      document.getElementById("invite-wrap").classList.toggle("hidden", mode === "login");
-      document.getElementById("submit-btn").textContent = mode === "login" ? "登入" : "建立帳號";
+      document.getElementById("invite-wrap").classList.toggle("hidden", mode !== "register");
       document.getElementById("invite-code").required = (mode === "register");
-      document.getElementById("mode-hint").textContent =
-        mode === "login"
-          ? "還沒有帳號嗎？請點上方「註冊」並輸入管理員發放的邀請碼。"
-          : "每個邀請碼僅能註冊一次，註冊後帳號預設為一般學生權限。";
-    }
-
-    /* ---- 以下為原本 head 裡的補丁邏輯，移到 DOM 就緒後執行 ---- */
-    const tabs = { login: document.getElementById("tab-login"), register: document.getElementById("tab-register") };
-    const authForm = document.getElementById("auth-form");
-    const msgBox = document.getElementById("msg-box");
-    msgBox.setAttribute("role", "alert");
-    document.querySelector(".tabs").setAttribute("role", "tablist");
-
-    function showNoTab() {
-      currentMode = null;
-      clearMsg();
-      authForm.classList.add("hidden");
-      Object.values(tabs).forEach(t => {
-        t.classList.remove("active");
-        t.setAttribute("aria-selected", "false");
-      });
-      document.getElementById("mode-hint").textContent = "請先選擇「登入」或「註冊」。";
-    }
-
-    const baseSwitchTab = switchTab;
-    switchTab = function (mode) {
-      const keep = currentMode === "register" && mode === "login" && msgBox.classList.contains("ok")
-        ? msgBox.textContent : "";
-      baseSwitchTab(mode);
-      if (keep) showMsg(keep, "ok");
-      authForm.classList.remove("hidden");
-      Object.entries(tabs).forEach(([key, t]) => t.setAttribute("aria-selected", String(key === mode)));
+      document.getElementById("submit-btn").textContent = mode === "login" ? "登入" : "建立帳號";
       document.getElementById("password").autocomplete = mode === "login" ? "current-password" : "new-password";
-      history.replaceState(null, "", `#${mode}`);
-    };
-
-    Object.entries(tabs).forEach(([mode, t]) => {
-      t.setAttribute("role", "tab");
-      t.tabIndex = 0;
-      t.addEventListener("keydown", e => {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); switchTab(mode); }
-        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-          const other = mode === "login" ? "register" : "login";
-          e.preventDefault(); switchTab(other); tabs[other].focus();
-        }
-      });
-    });
-
-    const guest = document.createElement("a");
-    guest.href = "index.html";
-    guest.className = "guest-link";
-    guest.textContent = "以訪客身分試用";
-    guest.addEventListener("click", () => localStorage.setItem("cap_guest_mode", "1"));
-    document.querySelector(".card").appendChild(guest);
-
-    function applyHash() {
-      const mode = location.hash.slice(1);
-      if (mode === "login" || mode === "register") switchTab(mode);
-      else showNoTab();
+      document.getElementById("mode-hint").textContent =
+        mode === "login" ? "登入後將自動同步雲端作答紀錄與錯題本。" : "註冊成功後請使用剛建立的帳號登入。";
+      document.getElementById("msg").className = "msg";
     }
-    window.addEventListener("hashchange", applyHash);
-    applyHash();
-    /* ---- 補丁結束 ---- */
 
-    async function checkExistingSession() {
-      const token = localStorage.getItem(TOKEN_KEY);
-      if (!token) return;
-      try {
-        const res = await fetch(`${API_BASE}/api/auth/me`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (res.ok) {
-          const data = await res.json();
-          localStorage.setItem(USER_KEY, JSON.stringify(data.user));
-          window.location.href = data.user.role === "admin" ? "admin.html" : "index.html";
-        } else {
-          localStorage.removeItem(TOKEN_KEY);
-          localStorage.removeItem(USER_KEY);
-        }
-      } catch (_) {}
+    if (window.location.hash === "#register") {
+      switchTab("register");
     }
 
     document.getElementById("auth-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      clearMsg();
-
       const btn = document.getElementById("submit-btn");
       const username = document.getElementById("username").value.trim();
       const password = document.getElementById("password").value;
-      const inviteCode = document.getElementById("invite-code").value.trim().toUpperCase();
+      const inviteCode = document.getElementById("invite-code").value.trim();
 
       btn.disabled = true;
-      btn.textContent = currentMode === "login" ? "登入中..." : "註冊中...";
+      showMsg(mode === "login" ? "登入中..." : "註冊中...", "ok");
 
       try {
-        if (currentMode === "register") {
-          const res = await fetch(`${API_BASE}/api/auth/register`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ username, password, invite_code: inviteCode }),
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            showMsg(data.error || "註冊失敗，請檢查欄位", "error");
-          } else {
-            showMsg("註冊成功！請直接使用剛建立的帳號密碼登入。", "ok");
-            switchTab("login");
-            document.getElementById("username").value = username;
-            document.getElementById("password").value = "";
-            document.getElementById("invite-code").value = "";
-          }
+        const endpoint = mode === "login" ? "/api/login" : "/api/register";
+        const body = mode === "login"
+          ? { username, password }
+          : { username, password, invite_code: inviteCode };
+
+        const res = await fetch(`${API_BASE}${endpoint}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          throw new Error(data.error || data.message || `請求失敗 (${res.status})`);
+        }
+
+        if (mode === "register") {
+          showMsg("註冊成功！正在切換至登入...", "ok");
+          setTimeout(() => switchTab("login"), 900);
         } else {
-          const res = await fetch(`${API_BASE}/api/auth/login`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ username, password }),
-          });
-          const data = await res.json().catch(() => ({}));
-          if (!res.ok) {
-            showMsg(data.error || "帳號或密碼錯誤", "error");
-          } else {
-            localStorage.setItem(TOKEN_KEY, data.token);
-            localStorage.setItem(USER_KEY, JSON.stringify(data.user));
-            showMsg("登入成功，正在進入系統...", "ok");
-            setTimeout(() => {
-              window.location.href = data.user.role === "admin" ? "admin.html" : "index.html";
-            }, 400);
-          }
+          if (data.token) localStorage.setItem(TOKEN_KEY, data.token);
+          if (data.user) localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+          localStorage.removeItem(GUEST_KEY);
+          showMsg("登入成功，正在跳轉...", "ok");
+          setTimeout(() => {
+            window.location.href = (data.user && data.user.role === "admin") ? "admin.html" : "index.html";
+          }, 500);
         }
       } catch (err) {
-        showMsg("無法連線至伺服器，請稍後再試", "error");
+        showMsg(err.message || "發生錯誤，請稍後再試。", "error");
       } finally {
         btn.disabled = false;
-        btn.textContent = currentMode === "login" ? "登入" : "建立帳號";
       }
     });
-
-    checkExistingSession();
   </script>
 </body>
 </html>
